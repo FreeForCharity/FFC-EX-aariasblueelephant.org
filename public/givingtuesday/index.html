@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GivingTuesday · Aaria's Blue Elephant</title>
+<meta name="description" content="Everything we run is free for families and run entirely by volunteers. Help keep it that way in 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aariasblueelephant.org/givingtuesday/">
+<meta property="og:title" content="GivingTuesday · Aaria's Blue Elephant 💙">
+<meta property="og:description" content="Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.">
+<meta property="og:image" content="https://aariasblueelephant.org/givingtuesday/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="#GivingTuesday, Tuesday, December 1. Help keep every program free for families in 2027. Aaria's Blue Elephant: our elephant Nilu made of event photos.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C4A6E">
+<link rel="icon" href="/favicon.png">
+<!-- © 2026 Aaria's Blue Elephant · aariasblueelephant.org
+     GivingTuesday page: navy banner (GivingTuesday + match, logo, mosaic Nilu), then the
+     headline and videos on the left with the donate panel on the right (sticky on tall
+     screens). On phones the donate panel comes straight after the banner, with a give bar.
+     Bilingual EN/ES via localStorage 'abe.lang'; Spanish is AI-translated (see the general
+     disclosure). English text is also written into the HTML so the page works without JS.
+     Only approved facts; PayPal's match wording is PayPal's own. Photos with children are
+     used with the families' consent (AJ, Nov 2026); our own text never names a child
+     (published news clippings are shown as printed). -->
+<style>
+  :root { --ink: #16255c; --ink2: #34457e; --navy: #0C4A6E; --navy2: #082f49; --cyan: #00AEEF; --sky: #e0f2fe;
+          --gold: #F5C542; --amber: #F2AE3F; --pp: #FFC439; --muted: #64748b; --line: #e2e8f0; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: #fff; }
+  body { margin: 0; color: var(--ink); line-height: 1.55; background: transparent;
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, "Segoe UI", system-ui, sans-serif; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+  /* faint hearts drifting and linking up behind the page (like a community connecting),
+     and a little burst of hearts that fall when you tap an empty spot. Both canvases ignore the pointer. */
+  #bgnet { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .8; }
+  #burst { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+  /* ── hero: one navy banner. GivingTuesday and the PayPal match on the left, the logo
+     in the middle, the mosaic Nilu (photo collage, drawn by the script from PHOTOS) on the other.
+     Phones stack it: brand, GivingTuesday, Nilu, match + give. ── */
+  .hero { position: relative; color: #fff; padding: 66px 14px 24px; overflow: hidden;
+    background: #0b2238 radial-gradient(rgba(255, 255, 255, .08) 1.5px, transparent 1.7px) 0 0 / 18px 18px; }
+  .heroIn { max-width: 1200px; margin: 0 auto; display: grid; gap: 16px; grid-template-areas: "brand" "gt" "art" "cta"; }
+  .brand { grid-area: brand; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .brandTxt { text-align: left; min-width: 0; }
+  .hero .name { margin: 0; font-size: 1.4rem; line-height: 1.1; font-weight: 900; letter-spacing: -.01em; }
+  .hero .tag { margin: 3px 0 9px; font-weight: 800; font-size: .92rem; color: #ffd98a; }
+  .gt { grid-area: gt; text-align: center; }
+  .gtName { margin: 0; font-size: clamp(2.2rem, 11vw, 4rem); line-height: 1; font-weight: 900; letter-spacing: -.025em; }
+  .gtName span { color: #FFD43B; }
+  .gtDate { margin: 6px 0 10px; font-size: 1.15rem; font-weight: 800; color: #bfe3ff; }
+  .collage { grid-area: art; position: relative; min-width: 0; }
+  .mosaic { display: block; width: 100%; max-width: 760px; margin: 0 auto; overflow: visible; }
+  .mosaic .sticker, .byeNilu .sticker { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)); }
+  /* the photos in Nilu are deliberately small, low-resolution and not clickable: no zoom,
+     no photo gallery, so people are hard to recognize (AJ, Nov 28, 2026). The lightbox
+     below is only for the news clippings and certificates in the carousel. */
+  .mosaic .star, .byeNilu .star { fill: #FFD43B; transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out infinite; }
+  .mosaic .star:nth-of-type(2n) { animation-delay: -1.1s; } .mosaic .star:nth-of-type(3n) { animation-delay: -1.9s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.7); } }
+  /* Nilu is happy: a little breathing, then every 7 seconds a hop and a wiggle, with hearts from the trunk */
+  .mosaic .nilu { transform-box: fill-box; transform-origin: 50% 100%; animation: niluHappy 7s ease-in-out infinite; }
+  @keyframes niluHappy {
+    0%, 52%, 100% { transform: translateY(0) rotate(0) scale(1); }
+    26% { transform: translateY(0) rotate(0) scale(1.012, .992); }
+    58% { transform: translateY(0) rotate(0) scale(1.04, .95); }
+    64% { transform: translateY(-7%) rotate(-3deg) scale(.97, 1.04); }
+    70% { transform: translateY(0) rotate(0) scale(1.04, .95); }
+    75% { transform: translateY(-3%) rotate(3deg) scale(1); }
+    80% { transform: translateY(0) rotate(0) scale(1.02, .98); }
+    85% { transform: translateY(0) rotate(-2deg) scale(1); }
+    90% { transform: translateY(0) rotate(2deg) scale(1); }
+    95% { transform: translateY(0) rotate(0) scale(1); }
+  }
+  .mosaic .heart { transform-box: fill-box; transform-origin: center; animation: heartUp 2.6s ease-out forwards; }
+  @keyframes heartUp {
+    0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+    18% { opacity: 1; transform: translate(0, -40px) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx, 0px), -150px) scale(.8) rotate(var(--rot, 0deg)); }
+  }
+
+  /* on PayPal / Zeffy: Nilu pops up, hops, then zooms away into the distance before the payment page opens */
+  body.gtOver .match, body.gtOver .matchtag, body.gtOver .fine { display: none; }   /* the match is over */
+  .bye { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 24, 44, 0); transition: background .25s ease; pointer-events: none; }
+  .bye[hidden] { display: none; }
+  .bye.go { background: rgba(8, 24, 44, .93); pointer-events: auto; }
+  .byeIn { display: grid; justify-items: center; gap: 14px; }
+  .byeNilu { width: min(78vw, 440px); overflow: visible; }
+  .byeNilu .nilu { animation: none; }
+  .bye.go .byeNilu { animation: byeZoom 1.15s cubic-bezier(.3, .7, .4, 1) forwards; }
+  @keyframes byeZoom {
+    0% { opacity: 0; transform: scale(.3); }
+    18% { opacity: 1; transform: scale(1.06); }
+    28% { transform: scale(1); }
+    40% { transform: translateY(-6%) rotate(-3deg); }
+    52% { transform: translateY(0) rotate(2deg); }
+    62% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-18%) scale(.04); }
+  }
+  .byeT { margin: 0; color: #fff; font-weight: 900; font-size: 1.3rem; text-align: center; opacity: 0; }
+  .bye.go .byeT { animation: byeText 1.15s ease forwards; }
+  @keyframes byeText { 0%, 15% { opacity: 0; transform: translateY(8px); } 30%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .lang { position: absolute; z-index: 3; top: 12px; right: 12px; border: 0; background: rgba(255, 255, 255, .92); color: var(--ink); border-radius: 999px;
+    padding: 8px 14px; font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; min-height: 40px; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .5); }
+  /* the logo in a polished gold ring */
+  .badge { position: relative; flex: none; width: 104px; height: 104px; border-radius: 50%; padding: 6px;
+    background: conic-gradient(from 210deg, #fff1b8, #f2c14e, #d99a1e, #f8d66d, #b9780f, #fff1b8);
+    box-shadow: 0 0 0 3px rgba(255, 241, 184, .6), 0 0 26px 4px rgba(255, 215, 106, .45), 0 14px 26px -12px rgba(0, 0, 0, .55); }
+  .badge img { width: 100%; height: 100%; border-radius: 50%; background: #fff; padding: 4px; display: block; object-fit: contain; }
+  .badge::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(from 0deg, transparent 0 82%, rgba(255, 255, 255, .85) 88%, transparent 94%); -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%);
+    mask: radial-gradient(circle, transparent 62%, #000 63%); animation: shine 5s linear infinite; }
+  @keyframes shine { to { transform: rotate(360deg); } }
+  /* Every Star Shines ribbon */
+  .ribbon { position: relative; display: inline-block; white-space: nowrap; margin: 0 12px; padding: 5px 16px; background: #F2AE3F; color: #16255c; border-radius: 8px;
+    font-weight: 900; font-size: .95rem; letter-spacing: .02em; box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .6); }
+  .ribbon::before, .ribbon::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+  .ribbon::before { left: -11px; border-right: 12px solid #c25a2c; }
+  .ribbon::after { right: -11px; border-left: 12px solid #c25a2c; }
+  /* the PayPal match sign + give button */
+  .cta { grid-area: cta; display: grid; gap: 14px; justify-items: center; }
+  .match { display: flex; gap: 12px; align-items: center; max-width: 470px; padding: 12px 18px; border-radius: 18px; text-decoration: none; text-align: left;
+    background: var(--pp); color: var(--ink); box-shadow: 0 0 0 4px rgba(255, 196, 57, .28), 0 16px 30px -16px rgba(0, 0, 0, .7); }
+  .match .mi { font-size: 2rem; line-height: 1; }
+  .match b { display: block; font-size: 1.2rem; font-weight: 900; line-height: 1.15; }
+  .match small { display: block; font-size: .9rem; font-weight: 700; line-height: 1.3; margin-top: 2px; }
+  .ctaRow { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .give { display: inline-flex; align-items: center; min-height: 50px; padding: 0 28px; border-radius: 999px; background: #fff; color: var(--ink);
+    font-weight: 900; font-size: 1.08rem; text-decoration: none; box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .7); }
+  .give:hover { background: #e0f2fe; }
+  @media (max-width: 959px) { .give { display: none; } }   /* phones already have the sticky PayPal bar */
+  .icons { display: flex; justify-content: center; gap: 10px; }
+  .icons a, .icons button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .22);
+    color: #fff; border: 0; cursor: pointer; text-decoration: none; }
+  .icons svg { width: 18px; height: 18px; fill: currentColor; }
+  /* countdown pill (filled by the script) */
+  .strip { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+    font-weight: 800; font-size: .95rem; }
+  .strip b { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .strip .sep { opacity: .5; margin: 0 8px; }
+
+  /* ── page grid ── */
+  .page { max-width: 1120px; margin: 0 auto; padding: 20px 16px 0; display: grid; gap: 22px; }
+  .main { min-width: 0; }
+  h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 6.6vw, 2.3rem); line-height: 1.12; font-weight: 900; letter-spacing: -.015em; }
+  .lede { margin: 0 0 16px; color: var(--ink2); font-size: 1.05rem; }
+  h2.first { margin-top: 4px; }
+  h2 { margin: 28px 0 10px; font-size: 1.4rem; line-height: 1.2; font-weight: 900; }
+  p { margin: 0 0 12px; }
+
+  /* carousel */
+  .car { position: relative; border-radius: 18px; overflow: hidden; background: #0b2238; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; position: relative; aspect-ratio: 4 / 3; cursor: zoom-in; }
+  .slide img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .slide.cert { background: radial-gradient(80% 80% at 50% 40%, #fff9e6, #f1e3bd); }
+  .slide.cert img { object-fit: contain; padding: 14px 14px 50px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .25)); }
+  .slide.news { background: radial-gradient(80% 80% at 50% 40%, #f8fafc, #dbe4ee); }
+  .slide.news img { object-fit: contain; object-position: 50% 0; padding: 14px 14px 64px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .25)); }
+  .slide figcaption { position: absolute; left: 10px; bottom: 10px; right: 70px; width: fit-content; padding: 6px 11px; border-radius: 12px;
+    background: rgba(8, 47, 73, .8); color: #fff; font-size: .82rem; font-weight: 800; line-height: 1.25; }
+  .slide figcaption small { display: block; font-weight: 600; opacity: .85; }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255, 255, 255, .94); color: var(--navy); font-size: 1.8rem; font-weight: 900; line-height: 1; display: grid; place-items: center;
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); }
+  .arrow.prev { left: 10px; } .arrow.next { right: 10px; }
+  .dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 0; }
+  .dots { gap: 0; } .dots button { box-sizing: content-box; width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 10px 8px; background-clip: content-box; background: rgba(12, 74, 110, .25); cursor: pointer; transition: width .2s ease; }
+  .dots button.on { width: 22px; background: var(--navy); }
+
+  /* full-screen view for the news clippings and certificates (photos of people are never enlarged) */
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(4, 16, 28, .94); display: grid; place-items: center; padding: 56px 12px 40px; }
+  .lb[hidden] { display: none; }
+  .lb figure { margin: 0; max-width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); object-fit: contain; border-radius: 10px; background: #fff; }
+  .lb figcaption { color: #fff; font-weight: 800; text-align: center; font-size: .95rem; max-width: 760px; }
+  .lb figcaption small { display: block; font-weight: 600; opacity: .8; }
+  .lb .x { position: absolute; top: 10px; right: 12px; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.7rem; line-height: 1;
+    background: rgba(255, 255, 255, .94); color: var(--navy); font-weight: 900; }
+  .lb .n { position: absolute; top: 20px; left: 16px; color: #fff; font-weight: 800; font-size: .9rem; opacity: .85; }
+  body.lbopen { overflow: hidden; }
+  body.lbopen .sticky { display: none; }
+
+  .story p { color: var(--ink2); font-size: 1.04rem; }
+  .mission { margin: 14px 0; padding: 14px 16px; border-left: 5px solid var(--cyan); background: #f0f9ff; border-radius: 0 14px 14px 0;
+    font-size: 1.15rem; line-height: 1.4; font-weight: 900; color: var(--navy); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+  .chip { padding: 7px 11px; border-radius: 999px; background: var(--sky); color: var(--navy); font-weight: 800; font-size: .86rem; }
+  .plan { font-weight: 900; color: var(--navy); }
+
+  .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 16px; overflow: hidden; cursor: pointer;
+    background: #000 center / cover no-repeat; }
+  .video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .35), transparent 40%); }
+  .video .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 50px; border-radius: 14px; background: #ff0033;
+    display: grid; place-items: center; z-index: 2; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6); }
+  .video .play::before { content: ""; border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 4px; }
+  .video .vt { position: absolute; left: 14px; top: 12px; z-index: 2; color: #fff; font-weight: 800; text-align: left; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* April Speaker Series: Dr. Kerry Magro (one of the 2027 programs, no separate goal) (self-hosted 49-second video, captions in both languages) */
+  .stretch { margin: 30px 0 6px; padding: 20px 18px; border-radius: 20px; background: linear-gradient(160deg, #fff8e1, #fdeccb);
+    box-shadow: inset 0 0 0 2px #f6cf55; display: grid; gap: 18px; scroll-margin-top: 16px; }
+  .stretch h2 { margin: 10px 0 8px; }
+  .stTag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--ink); color: #FFD43B; font-weight: 900; font-size: .85rem; letter-spacing: .03em; }
+  .stLinks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
+  .stLink { font-weight: 800; color: var(--navy); }
+  .stCap a { color: var(--navy); }
+  .kerryGo { position: relative; display: block; width: 100%; max-width: 220px; margin: 0 auto; padding: 0; border: 0; border-radius: 18px; overflow: hidden;
+    cursor: pointer; background: #000; box-shadow: 0 18px 34px -20px rgba(0, 0, 0, .7); }
+  .kerryGo img { display: block; width: 100%; height: auto; }
+  .kerryGo .play, .vids .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 50px; border-radius: 14px;
+    background: #ff0033; display: grid; place-items: center; z-index: 2; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6); }
+  .kerryGo .play::before { content: ""; border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 4px; }
+  .stCap { text-align: center; font-size: .85rem; color: var(--muted); margin: 8px 0 0; font-weight: 700; }
+  .stretchLink { display: block; margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; background: #f1f5f9; color: var(--ink); font-weight: 800; font-size: .88rem;
+    text-decoration: none; line-height: 1.3; }
+  .stretchLink:hover { background: #e0f2fe; }
+  @media (min-width: 640px) { .stretch { grid-template-columns: minmax(0, 1fr) 250px; align-items: center; padding: 24px; } }
+
+  /* big video carousel */
+  .vids { grid-area: vids; min-width: 0; width: 100%; max-width: 1000px; justify-self: center; }
+  .vidsH { margin: 4px 0 10px; }
+  .vcar { background: #000; }
+  .vslide { flex: 0 0 100%; scroll-snap-align: center; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .vslide .video { height: 100%; border-radius: 0; }
+  .kerryV, .vshort { display: grid; place-items: center; }
+  .kerryV::before, .vshort::before { content: ""; position: absolute; inset: -40px; background: url("kerry_poster.webp") center / cover; filter: blur(26px) brightness(.5); }
+  .vshort::before { background-image: var(--bg); }
+  .vshort .video { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: auto; height: 100%; aspect-ratio: 9 / 16; }
+  .kerryV video { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; aspect-ratio: 9 / 16; background: #000; }
+  @media (max-width: 639px) { .vslide { aspect-ratio: 1 / 1; } }
+  .kerryV .vt, .vshort .vt { position: absolute; left: 14px; right: 14px; top: 12px; z-index: 2; color: #fff; font-weight: 800; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+  .vcar .arrow { top: 50%; }
+
+  .voices { display: grid; gap: 12px; }
+  .voice { margin: 0; padding: 16px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .voice q { quotes: none; display: block; font-weight: 600; color: var(--ink); }
+  .voice q::before { content: "\201C"; font-family: Georgia, serif; color: var(--cyan); font-size: 1.6rem; line-height: 0; margin-right: 2px; vertical-align: -.35em; }
+  .who { margin-top: 8px; font-size: .88rem; color: var(--muted); } .who b { color: var(--ink); }
+
+  /* ── donate panel ── */
+  .panel { border-radius: 20px; padding: 18px 16px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 18px 40px -26px rgba(12, 74, 110, .55); }
+  .matchtag { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: #fff7da; box-shadow: inset 0 0 0 1.5px #f6cf55;
+    font-weight: 800; color: #7c5300; font-size: .92rem; line-height: 1.3; }
+  .matchtag span:first-child { font-size: 1.4rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; text-align: center; }
+  .stats div { padding: 8px 4px; border-radius: 12px; background: #f8fafc; }
+  .stats b { display: block; font-size: 1.25rem; line-height: 1.1; color: var(--navy); font-weight: 900; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: .72rem; color: var(--muted); font-weight: 700; }
+  .lbl { margin: 14px 0 8px; font-weight: 900; font-size: .95rem; }
+  .amts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .amt { position: relative; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; text-align: left; background: #fff; font: inherit;
+    box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow .12s ease, transform .12s ease; display: flex; flex-direction: column; }
+  .amt img { width: 100%; height: 64px; object-fit: cover; display: block; }
+  .amt .v { padding: 6px 10px 0; font-size: 1.35rem; font-weight: 900; color: var(--navy); }
+  .amt .d { padding: 0 10px 10px; font-size: .78rem; color: var(--ink2); line-height: 1.3; }
+  .amt.on { box-shadow: inset 0 0 0 3px var(--navy), 0 10px 20px -14px rgba(12, 74, 110, .8); transform: translateY(-1px); }
+  .amt.on::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff;
+    display: grid; place-items: center; font-size: .85rem; font-weight: 900; }
+  .own { margin-top: 10px; width: 100%; padding: 11px; border-radius: 12px; border: 0; cursor: pointer; font: inherit; font-weight: 800; background: #f1f5f9; color: var(--navy); }
+  .own.on { box-shadow: inset 0 0 0 3px var(--navy); background: #fff; }
+  .chosen { margin: 12px 0 0; font-size: .85rem; color: var(--muted); text-align: center; min-height: 1.3em; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 14px 16px; margin-top: 10px;
+    border-radius: 999px; font-weight: 900; font-size: 1.08rem; text-decoration: none; text-align: center; border: 0; cursor: pointer;
+    transition: transform .12s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.paypal { background: var(--pp); color: #111827; box-shadow: 0 12px 24px -12px rgba(160, 110, 0, .9), inset 0 -3px 0 rgba(0, 0, 0, .12); }
+  .btn.zeffy { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 2.5px var(--navy); }
+  .fine { margin: 10px 2px 0; font-size: .74rem; color: var(--muted); line-height: 1.45; }
+  .fine a { font-weight: 700; }
+  .nofee { margin: 10px 2px 0; font-size: .88rem; font-weight: 800; color: #166534; text-align: center; }
+  .share { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .share .t { font-size: .78rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .share a, .share button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 0; cursor: pointer; background: #f1f5f9; color: var(--navy); }
+  .share svg { width: 18px; height: 18px; fill: currentColor; }
+  .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 65; margin: 0; padding: 10px 18px; border-radius: 999px;
+    background: #0b2238; color: #fff; font-weight: 800; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6); max-width: 92vw; text-align: center; }
+  .toast[hidden] { display: none; }
+
+  footer { max-width: 1120px; margin: 34px auto 0; padding: 20px 16px 110px; font-size: .86rem; color: var(--muted); text-align: center; line-height: 1.6; border-top: 1px solid var(--line); }
+  footer a { color: var(--navy); font-weight: 700; }
+
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); box-shadow: 0 -6px 20px -10px rgba(15, 23, 42, .35);
+    transform: translateY(110%); transition: transform .25s ease; z-index: 20; }
+  .sticky.show { transform: none; }
+  .sticky .btn { margin: 0 auto; max-width: 520px; min-height: 52px; }
+
+  /* phones: donate panel straight after the banner, then the story */
+  .page { grid-template-areas: "head" "panel" "vids" "main"; }
+  .head { grid-area: head; } .main { grid-area: main; } .aside { grid-area: panel; }
+
+  /* ── laptops: story left, donate panel right and in view ── */
+  @media (min-width: 960px) {
+    /* laptops: GivingTuesday + match on the left, the logo in the middle, Nilu on the right */
+    .hero { padding: 70px 28px 36px; }
+    .heroIn { max-width: 1400px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.05fr); grid-template-areas: "gt brand art" "cta brand art";
+      column-gap: clamp(36px, 5.5vw, 110px); row-gap: 22px; align-items: center; }
+    .brand { flex-direction: column; text-align: center; gap: 14px; } .brandTxt { text-align: center; max-width: 340px; }
+    .badge { width: clamp(150px, 14.5vw, 210px); height: clamp(150px, 14.5vw, 210px); padding: 9px; }
+    .hero .name { font-size: clamp(1.6rem, 2.2vw, 2rem); } .hero .tag { font-size: 1.05rem; margin-bottom: 12px; }
+    .gt { text-align: left; align-self: end; } .gtName { font-size: clamp(2.6rem, 3.9vw, 3.8rem); }
+    .cta { justify-items: start; align-self: start; } .ctaRow { justify-content: flex-start; }
+    .mosaic { max-height: 540px; }
+    .page { grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "head aside" "vids aside" "main aside"; gap: 8px 40px; padding-top: 32px; }
+    .vids { margin: 4px 0 10px; max-width: none; }
+    .head { grid-area: head; } .main { grid-area: main; } .aside { grid-area: aside; }
+    .aside .panel { position: sticky; top: 16px; }
+    h1 { font-size: 2.3rem; }
+    .voices { grid-template-columns: 1fr 1fr; }
+    .sticky { display: none; }
+    footer { padding-bottom: 40px; }
+  }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 80; padding: 10px 16px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 900; }
+  .skip:focus { top: 12px; }
+  /* ── gold where it matters: the give buttons, the chosen gift, the donate panel ──
+     Gentle motion only (a slow shine and glow); all of it stops with prefers-reduced-motion. */
+  :root { --foil: linear-gradient(135deg, #fff4b8 0%, #f8d457 24%, #e3a521 50%, #fbe08a 72%, #cf8e12 100%); }
+  .btn.paypal, .give, .match { position: relative; overflow: hidden; isolation: isolate; }
+  .btn.paypal, .give { background: var(--foil); color: #16255c; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+  .btn.paypal { box-shadow: 0 14px 26px -12px rgba(170, 110, 0, .9), inset 0 -3px 0 rgba(120, 70, 0, .18); animation: goldGlow 3.2s ease-in-out infinite; }
+  .give { box-shadow: 0 0 0 3px rgba(255, 228, 140, .35), 0 14px 26px -14px rgba(0, 0, 0, .7); }
+  .give:hover { background: var(--foil); filter: brightness(1.06); }
+  .match { background: var(--foil); box-shadow: 0 0 0 4px rgba(255, 215, 110, .3), 0 16px 30px -16px rgba(0, 0, 0, .7); }
+  /* a soft light sweeps across every few seconds */
+  .btn.paypal::after, .give::after, .match::after { content: ""; position: absolute; z-index: -1; top: -30%; bottom: -30%; left: -60%; width: 40%;
+    transform: skewX(-22deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .8), transparent); animation: sweep 4.8s ease-in-out infinite; }
+  .give::after { animation-delay: 1.2s; } .match::after { animation-delay: 2.4s; }
+  .btn.paypal > *, .give > *, .match > * { position: relative; }
+  @keyframes sweep { 0%, 68% { left: -60%; } 100% { left: 130%; } }
+  @keyframes goldGlow { 0%, 100% { box-shadow: 0 14px 26px -12px rgba(170, 110, 0, .9), 0 0 0 0 rgba(245, 197, 66, 0); }
+    50% { box-shadow: 0 14px 26px -12px rgba(170, 110, 0, .9), 0 0 0 9px rgba(245, 197, 66, .3); } }
+  /* "Tuesday" in gold foil that shimmers */
+  .gtName span { background: linear-gradient(100deg, #FFD43B 0%, #fff6c2 16%, #f2b632 34%, #FFD43B 60%, #FFD43B 100%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: foilText 6s linear infinite; }
+  @keyframes foilText { to { background-position: -250% 0; } }
+  /* the donate panel gets a slowly turning gold ring, like the logo */
+  @property --ga { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .panel { border: 3px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--ga), #fff1b8, #f2c14e, #d99a1e, #f8d66d, #b9780f, #fff1b8) border-box;
+    box-shadow: 0 22px 44px -24px rgba(201, 139, 18, .6); animation: goldRing 10s linear infinite; }
+  @keyframes goldRing { to { --ga: 360deg; } }
+  .matchtag { background: linear-gradient(135deg, #fffbea, #fff1c4); box-shadow: inset 0 0 0 1.5px #ecc04a; }
+  /* the chosen gift glows gold */
+  .amt.on { box-shadow: inset 0 0 0 3px #d99a1e, 0 0 0 4px rgba(245, 197, 66, .32), 0 12px 22px -14px rgba(201, 139, 18, .9); }
+  .amt.on::after { background: var(--foil); color: #16255c; }
+  .amt.on .v { color: #a86b00; }
+  .own.on { box-shadow: inset 0 0 0 3px #d99a1e; }
+  /* a little hand points at the PayPal button */
+  .pointer { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 14px 0 -2px; font-weight: 900; color: #8a5a00; font-size: .95rem; }
+  .pointer .hand { display: inline-block; font-size: 1.35rem; animation: nudge 1.5s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+  /* gold accent under section headings */
+  .main h2::after, .vidsH::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 8px; border-radius: 3px; background: var(--foil); }
+  .stTxt h2::after { display: none; }
+
+  @media (max-width: 374px) {
+    .brandTxt { min-width: 0; } .hero .name { font-size: 1.2rem; } .ribbon { white-space: normal; font-size: .85rem; }
+    .gtName { font-size: 1.95rem; } .badge { width: 84px; height: 84px; } .match { padding: 10px 12px; } .match b { font-size: 1.05rem; }
+  }
+  /* small laptops: keep the middle column slim so Nilu still gets room */
+  @media (min-width: 960px) and (max-width: 1199px) {
+    .heroIn { column-gap: 28px; }
+    .brandTxt { max-width: 220px; } .badge { width: 140px; height: 140px; padding: 7px; }
+    .hero .tag { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#panel" data-t="skip">Skip to the donation form</a>
+<header class="hero">
+  <button class="lang" id="lang" type="button"></button>
+  <div class="heroIn">
+    <div class="brand">
+      <div class="badge"><img src="logo.webp" alt="Aaria's Blue Elephant" width="440" height="440"></div>
+      <div class="brandTxt">
+        <p class="name">Aaria's Blue Elephant</p>
+        <p class="tag" data-t="tagline">Building a New Inclusive World</p>
+        <span class="ribbon">✦ <span data-t="shine">Every Star Shines</span> ✦</span>
+      </div>
+    </div>
+    <div class="gt">
+      <p class="gtName">#Giving<span>Tuesday</span></p>
+      <p class="gtDate" data-t="gtDate">Tuesday, December 1</p>
+      <div class="strip" id="strip"></div>
+    </div>
+    <div class="collage" id="collage" role="region">
+      <svg class="mosaic" id="mosaic" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="cta">
+      <a class="match" href="#panel"><span class="mi" aria-hidden="true">🎁</span><span><b data-t="matchHead">PayPal match on Dec. 1</b><small data-t="matchSub">Eligible gifts matched up to $250 per donor, while funds last.</small></span></a>
+      <div class="ctaRow">
+        <a class="give" href="#panel" data-t="giveNow">💙 Give now</a>
+        <div class="icons">
+          <a id="fbTop" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
+          <a id="xTop" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24H16.17l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25H8.08l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+          <button class="shareBtn" type="button" aria-label="Share" data-aria="shareT"><svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <!-- big video carousel: left column on laptops (under the headline, so the donate panel stays
+       at the top on the right), after the donate panel on phones. Covers are our own copies (yt_*.webp), so nothing from YouTube loads until
+       someone presses play; changing slides stops whatever is playing. -->
+  <section class="vids" id="vids">
+    <h2 class="vidsH" data-t="vidsH">Watch</h2>
+    <div class="car vcar" id="vcar" role="region" aria-roledescription="carousel">
+      <div class="track" id="vtrack">
+        <div class="vslide">
+          <button class="video" type="button" data-yt="K94hJg93mBQ" data-play="filmLen"
+            style="background-image:url('yt_K94hJg93mBQ.webp')">
+            <span class="vt" data-t="filmLen">How Aaria’s Blue Elephant began: an AI-dramatized retelling, inspired by real events · 2 min</span><span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="vslide vshort" style="--bg:url('yt_UTL8jdC-XCY.webp')">
+          <!-- excerpt from Dr. Tharoor's message to our Inclusion Festival (the full message is on /videos) -->
+          <button class="video" type="button" data-yt="UTL8jdC-XCY" data-play="thLen" data-short
+            style="background-image:url('yt_UTL8jdC-XCY.webp')"><span class="play" aria-hidden="true"></span></button>
+          <span class="vt" data-t="thLen">Dr. Shashi Tharoor on inclusion · from his message to our Inclusion Festival</span>
+        </div>
+        <div class="vslide">
+          <button class="video" type="button" data-yt="RU19wqmEDW4" data-play="ceoLen"
+            style="background-image:url('yt_RU19wqmEDW4.webp')">
+            <span class="vt" data-t="ceoLen">A word from our CEO</span><span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="vslide vshort" style="--bg:url('yt_HIgooH0_Dgs.webp')">
+          <button class="video" type="button" data-yt="HIgooH0_Dgs" data-play="sh6" data-short
+            style="background-image:url('yt_HIgooH0_Dgs.webp')"><span class="play" aria-hidden="true"></span></button>
+          <span class="vt" data-t="sh6">Special Olympics Softball Regionals · Sonora 2026</span>
+        </div>
+        <div class="vslide kerryV">
+          <!-- Dr. Magro gave permission to post this video (AJ, Nov 28, 2026) -->
+          <video id="kerryVid" controls playsinline preload="none" poster="kerry_poster.webp" width="720" height="1280">
+            <source src="kerry.mp4" type="video/mp4">
+            <track kind="captions" src="kerry_en.vtt" srclang="en" label="English">
+            <track kind="captions" src="kerry_es.vtt" srclang="es" label="Español">
+          </video>
+          <span class="vt" data-t="stCap">A message from Dr. Kerry Magro · 49 sec</span>
+        </div>
+        <!-- event Shorts from our YouTube channel (vertical), click-to-load like the others -->
+        <div class="vslide vshort" style="--bg:url('yt_i4NZC-RjKP0.webp')">
+          <button class="video" type="button" data-yt="i4NZC-RjKP0" data-play="sh1" data-short
+            style="background-image:url('yt_i4NZC-RjKP0.webp')"><span class="play" aria-hidden="true"></span></button>
+          <span class="vt" data-t="sh1">Build-a-snowman Christmas crafts · MH Library</span>
+        </div>
+        <div class="vslide vshort" style="--bg:url('yt_kw2kzFHFKc0.webp')">
+          <button class="video" type="button" data-yt="kw2kzFHFKc0" data-play="sh2" data-short
+            style="background-image:url('yt_kw2kzFHFKc0.webp')"><span class="play" aria-hidden="true"></span></button>
+          <span class="vt" data-t="sh2">Rock painting workshop · Tracy Library</span>
+        </div>
+        <div class="vslide vshort" style="--bg:url('yt_k-2nDei2M38.webp')">
+          <button class="video" type="button" data-yt="k-2nDei2M38" data-play="sh3" data-short
+            style="background-image:url('yt_k-2nDei2M38.webp')"><span class="play" aria-hidden="true"></span></button>
+          <span class="vt" data-t="sh3">Valentine’s flower-making workshop</span>
+        </div>
+        <div class="vslide vshort" style="--bg:url('yt_gEDECtYCe7w.webp')">
+          <button class="video" type="button" data-yt="gEDECtYCe7w" data-play="sh4" data-short
+            style="background-image:url('yt_gEDECtYCe7w.webp')"><span class="play" aria-hidden="true"></span></button>
+          <span class="vt" data-t="sh4">Sensory-friendly egg hunt · Wicklund Park</span>
+        </div>
+        <div class="vslide vshort" style="--bg:url('yt_zUx8v0DPcgE.webp')">
+          <button class="video" type="button" data-yt="zUx8v0DPcgE" data-play="sh5" data-short
+            style="background-image:url('yt_zUx8v0DPcgE.webp')"><span class="play" aria-hidden="true"></span></button>
+          <span class="vt" data-t="sh5">Tracy Celebrates Children · March 2026</span>
+        </div>
+      </div>
+      <button class="arrow prev" id="vprev" type="button">‹</button>
+      <button class="arrow next" id="vnext" type="button">›</button>
+    </div>
+    <div class="dots" id="vdots"></div>
+  </section>
+
+  <div class="head">
+    <h1 data-t="h1">This GivingTuesday, help keep every program free in 2027</h1>
+    <p class="lede" data-t="lede">Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.</p>
+  </div>
+
+  <!-- donate panel: right column on laptops, straight after the banner on phones -->
+  <aside class="aside">
+    <div class="panel" id="panel">
+      <div class="matchtag"><span aria-hidden="true">🎁</span><span data-t="matchTag">PayPal is matching eligible gifts on Dec. 1, up to $250 per donor, while funds last.</span></div>
+      <p class="lbl" data-t="pick">Choose your gift</p>
+      <div class="amts" id="amts">
+        <button class="amt" type="button" aria-pressed="false" data-amt="20"><img src="t_jersey.webp" alt=""><span class="v">$20</span><span class="d" data-t="g20">puts a jersey on one Special Olympics athlete or coach</span></button>
+        <button class="amt on" type="button" data-amt="94"><img src="t_family.webp" alt=""><span class="v">$94</span><span class="d" data-t="g94">gives one family a sensory safety pack</span></button>
+        <button class="amt" type="button" aria-pressed="false" data-amt="223"><img src="t_responder.webp" alt=""><span class="v">$223</span><span class="d" data-t="g223">gives a first-responder unit a sensory kit</span></button>
+        <button class="amt" type="button" aria-pressed="false" data-amt="500"><img src="t_gold.webp" alt="" style="object-position:50% 30%"><span class="v">$500</span><span class="d" data-t="g500">sponsors a program as a Gold sponsor</span></button>
+      </div>
+      <button class="own" id="own" type="button" aria-pressed="false" data-t="own">Choose your own amount</button>
+      <p class="chosen" id="chosen" aria-live="polite"></p>
+      <p class="pointer" aria-hidden="true"><span class="hand">👇</span><span data-t="giveHere">Your gift starts here</span></p>
+      <a class="btn paypal" id="giveTop" href="https://www.paypal.com/us/fundraiser/charity/5767054" data-href="paypal"><span data-t="paypal">Give with PayPal</span></a>
+      <a class="btn zeffy" href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" data-href="zeffy"><span data-t="zeffy">Give on our Zeffy page</span></a>
+      <p class="nofee" data-t="nofee">✅ Neither one charges us a fee, so your whole gift goes to our 2027 programs. (Zeffy may suggest an optional tip for Zeffy; you can change it.)</p>
+      <div class="stats">
+        <div><b>100%</b><span data-t="s1">free for families</span></div>
+        <div><b>150+</b><span data-t="s2">at our last festival</span></div>
+        <div><b id="daysLeft">–</b><span id="daysLbl"></span></div>
+      </div>
+      <a class="stretchLink" href="#kerry" data-t="stPanel">🗣️ We hope to bring autistic speaker Dr. Kerry Magro to our April Speaker Series. Watch his message →</a>
+      <p class="fine"><span data-t="paypalFine">PayPal has committed $1 million to match eligible donations to support charities. Beginning on December 1st, eligible donations can be matched up to $250 USD per donor, with each charity eligible to receive up to $10,000 USD in additional matching funds.</span> <a href="https://www.paypal.com/fundraiser/128347937940251433" data-href="ppterms" target="_blank" rel="noopener" data-t="terms">Terms and conditions apply.</a></p>
+      <div class="share">
+        <span class="t" data-t="shareT">Share</span>
+        <a id="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg></a>
+        <a id="fb" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
+        <a id="li" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <button class="shareBtn" type="button" aria-label="Copy link" data-aria="copyL"><svg viewBox="0 0 24 24"><path d="M10.59 13.41a1 1 0 0 0 1.41 1.41l4.95-4.95a3 3 0 0 0-4.24-4.24l-2.12 2.12a1 1 0 1 0 1.41 1.41l2.12-2.12a1 1 0 0 1 1.42 1.42zm2.82-2.82a1 1 0 0 0-1.41-1.41l-4.95 4.95a3 3 0 0 0 4.24 4.24l2.12-2.12a1 1 0 0 0-1.41-1.41l-2.12 2.12a1 1 0 0 1-1.42-1.42z"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="story">
+      <h2 data-t="storyH">Our story</h2>
+      <p class="mission" data-t="mission">“We envision a world where neurodivergent and neurotypical children grow together.”</p>
+      <p data-t="story1">That is why everything we run is free for families, and why it is run entirely by volunteers.</p>
+      <p data-t="story2">More than 150 people came to our last festival, and more than 20 providers took part. In 2027 we want to do even more:</p>
+      <div class="chips">
+        <span class="chip">🏅 <span data-t="c1">Special Olympics juniors</span></span><span class="chip">🥾 <span data-t="c2">Family hikes</span></span>
+        <span class="chip">🏖️ <span data-t="c3">Beach days</span></span><span class="chip">⛺ <span data-t="c4">Camping</span></span>
+        <span class="chip">🧺 <span data-t="c5">Family picnic</span></span><span class="chip">🤝 <span data-t="c6">Circle of Friends</span></span>
+        <span class="chip">🎤 <span data-t="c7">Parent seminars</span></span><span class="chip">🎨 <span data-t="c8">Sensory art</span></span>
+        <span class="chip">🧸 <span data-t="c9">HERO sensory kits</span></span><span class="chip">🎉 <span data-t="c10">Community celebrations</span></span>
+      </div>
+      <a class="plan" href="/events/2027" data-t="planLink">See our 2027 plan →</a>
+    </div>
+
+    <section class="stretch" id="kerry">
+      <div class="stTxt">
+        <span class="stTag" data-t="stTag">🗣️ April 2027 · Speaker Series</span>
+        <h2 data-t="stH">We hope to bring Dr. Kerry Magro to our families</h2>
+        <p data-t="st1">Dr. Kerry Magro is an autistic professional speaker and author who travels to schools and companies to share his autism journey and the importance of inclusion. He sent a video message for our Inclusion Festival, and he is excited about the possibility of speaking with our community in person during Autism Acceptance Month.</p>
+        <p data-t="st2">Our 2027 plan includes an Autism Acceptance Month Speaker Series in April, and we hope Dr. Magro can be part of it. Your GivingTuesday gift supports all of our 2027 programs, including this one. Dates aren’t set yet.</p>
+        <p class="stLinks"><a class="stLink" href="https://kerrymagro.com" target="_blank" rel="noopener">kerrymagro.com ↗</a></p>
+      </div>
+      <div class="stVid">
+        <!-- plays big in the video carousel (scrolls up to it) -->
+        <button class="kerryGo" id="kerryGo" type="button"><img src="kerry_poster.webp" alt="" width="540" height="960"><span class="play" aria-hidden="true"></span></button>
+        <p class="stCap"><span data-t="stCap">A message from Dr. Kerry Magro · 49 sec</span><br><a href="https://youtube.com/shorts/LK3S7Xf4L2c" target="_blank" rel="noopener" data-t="stYT">Watch on YouTube ↗</a></p>
+      </div>
+    </section>
+
+    <h2 data-t="recH">Recognized and in the news</h2>
+    <!-- certificates and news clippings; arrows on both sides, swipe on phones, tap to read full size -->
+    <div class="car" id="car" role="region" aria-roledescription="carousel">
+      <div class="track" id="track">
+        <figure class="slide news"><img src="n_softball.webp" alt="Newspaper story: Mountain House’s First Special Needs Softball Team Takes 4th at Special Olympics Regionals." data-alt="an1" loading="lazy"><figcaption><span data-t="n1">Mountain House’s First Special Needs Softball Team Takes 4th at Special Olympics Regionals</span><small>Mountain House Observer · Sept. 22</small></figcaption></figure>
+        <figure class="slide cert"><img src="/recognition/congress-harder.webp" alt="Certificate of Congressional Recognition for Aaria&#x27;s Blue Elephant from Congressman Josh Harder." data-alt="ac1" loading="lazy"><figcaption>Congressman Josh Harder<small data-t="r1">U.S. House of Representatives</small></figcaption></figure>
+        <figure class="slide news"><img src="n_festival.webp" alt="Newspaper story: Aaria’s Blue Elephant hosts first Inclusion Festival." data-alt="an2" loading="lazy"><figcaption><span data-t="n2">Aaria’s Blue Elephant hosts first Inclusion Festival</span><small>Mountain House Matters · Nov. 17</small></figcaption></figure>
+        <figure class="slide cert"><img src="/recognition/ca-assembly-ransom.webp" alt="Certificate of recognition for Aaria&#x27;s Blue Elephant from the California State Assembly." data-alt="ac2" loading="lazy"><figcaption>Assemblymember Rhodesia Ransom<small data-t="r2">California State Assembly, 13th District</small></figcaption></figure>
+        <figure class="slide news"><img src="n_inclusive.webp" alt="Newspaper story: MH celebrates new era of inclusive play." data-alt="an3" loading="lazy"><figcaption><span data-t="n3">MH celebrates new era of inclusive play</span><small>Mountain House Matters</small></figcaption></figure>
+        <figure class="slide cert"><img src="/recognition/sj-county-supervisor-rickman.webp" alt="Certificate of recognition for Aaria&#x27;s Blue Elephant from San Joaquin County Supervisor Robert Rickman." data-alt="ac3" loading="lazy"><figcaption>Supervisor Robert Rickman<small data-t="r3">San Joaquin County Board of Supervisors</small></figcaption></figure>
+        <figure class="slide news"><img src="n_egghunt.webp" alt="Newspaper story: Sensory-friendly egg hunt a hit." data-alt="an4" loading="lazy"><figcaption><span data-t="n4">Sensory-friendly egg hunt a hit</span><small>Mountain House Matters</small></figcaption></figure>
+        <figure class="slide cert"><img src="/recognition/mountain-house-city-council.webp" alt="Certificate of recognition for Aaria&#x27;s Blue Elephant from the Mountain House City Council." data-alt="ac4" loading="lazy"><figcaption>Mayor Andy Su<small data-t="r4">Mountain House City Council</small></figcaption></figure>
+        <figure class="slide news"><img src="n_autism.webp" alt="Newspaper story: April is Autism Acceptance Month, about our April events, the Circle of Inclusion project and our autism webinar series." data-alt="an5" loading="lazy"><figcaption><span data-t="n5">April is Autism Acceptance Month</span><small>Mountain House Matters · April 6</small></figcaption></figure>
+      </div>
+      <button class="arrow prev" id="prev" type="button">‹</button>
+      <button class="arrow next" id="next" type="button">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+
+
+    <h2 data-t="voiceH">What families and friends say</h2>
+    <!-- exact excerpts from approved community stories (testimonials_public); kept as written, no child named -->
+    <div class="voices">
+      <figure class="voice" lang="en"><q>I was so excited that someone was offering our special-needs kids something all of their own.</q><figcaption class="who"><b>Ronna Green</b> · <span data-t="vm">Vice Mayor</span></figcaption></figure>
+      <figure class="voice" lang="en"><q>My child really enjoyed the activity, and it was thoughtfully designed for kids with spectrum. Thank you for creating such meaningful and inclusive programs.</q><figcaption class="who"><b>Mekha</b> · <span data-t="parent">Parent</span></figcaption></figure>
+      <figure class="voice" lang="en"><q>I am truly grateful for the wonderful work that Liji and her organization are doing for autistic and special needs children in our community.</q><figcaption class="who"><b>Goli</b> · <span data-t="parent">Parent</span></figcaption></figure>
+      <figure class="voice" lang="en"><q>Kids enjoyed so much and so did the parents! As a high-schooler passionate about Inclusion and Awareness, this meant a lot to me!</q><figcaption class="who"><b data-t="hsv">High-school volunteer</b> · <span data-t="egg">Sensory-friendly Easter egg hunt</span></figcaption></figure>
+    </div>
+    <p class="fine" data-t="giftsNote">Gift examples show what a gift can do. Every gift goes toward our 2027 programs.</p>
+  </main>
+</div>
+
+<footer>
+  <p data-t="tax">ABE is a 501(c)(3) nonprofit. Gifts are tax-deductible as the law allows.</p>
+  <p>EIN 39-4799956 · <span data-t="questions">Questions?</span> <a href="mailto:info@aariasblueelephant.org">info@aariasblueelephant.org</a></p>
+  <p><a href="/">aariasblueelephant.org</a> · <a href="/legal/disclosure.html" target="_blank" rel="noopener">General Disclosure / Aviso general</a></p>
+  <p data-t="ai"></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" hidden>
+  <span class="n" id="lbN"></span>
+  <button class="x" id="lbX" type="button">×</button>
+  <button class="arrow prev" id="lbPrev" type="button">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="arrow next" id="lbNext" type="button">›</button>
+</div>
+
+<canvas id="bgnet" aria-hidden="true"></canvas>
+<canvas id="burst" aria-hidden="true"></canvas>
+<div class="bye" id="bye" hidden><div class="byeIn"><div id="byeArt"></div><p class="byeT" id="byeT" role="status"></p></div></div>
+<p class="toast" id="toast" role="status" hidden></p>
+<div class="sticky" id="sticky">
+  <a class="btn paypal" href="https://www.paypal.com/us/fundraiser/charity/5767054" data-href="paypal" tabindex="-1"><span data-t="paypal">Give with PayPal</span></a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var LINKS = {
+    paypal: 'https://www.paypal.com/us/fundraiser/charity/5767054',
+    // PayPal's own campaign page for the match (from PayPal's email), where the terms live
+    ppterms: 'https://www.paypal.com/fundraiser/128347937940251433',
+    // the site's existing Zeffy donation form (same link the home page uses; confirmed by AJ, Nov 29, 2026)
+    zeffy: 'https://www.zeffy.com/en-US/donation-form/aariasblueelephant'
+  };
+  var URL_SELF = 'https://aariasblueelephant.org/givingtuesday';
+  var START = Date.parse('2026-12-01T00:00:00-08:00'), END = Date.parse('2026-12-02T00:00:00-08:00');   // Pacific time
+
+  /* The collage: Nilu (our elephant from the Thanksgiving card) filled with
+     small 40-unit colored tiles, with 117 photos from our event albums set in as
+     multi-tile pieces (groups wider, singles 2x2), and colored tiles in the gaps
+     and on the tiles touching the eyes and blush. Nilu's own lines, eyes and cheeks are drawn
+     on top (nilu_lines.webp); nilu_mask.png is the shape. cell = [column, row,
+     width, height] in tiles. Keep photos off the face so Nilu stays Nilu.
+     The m*.webp files are deliberately tiny (26px per 40-unit cell) and not clickable.
+     Everyone pictured gave consent (AJ, Nov 2026); never name a child. */
+  var PHOTOS = [
+    { f: 'm001.webp', cell: [10, 3, 3, 2] },   // a5_141
+    { f: 'm002.webp', cell: [21, 3, 3, 2] },   // a4_095
+    { f: 'm003.webp', cell: [24, 3, 3, 2] },   // a7_290
+    { f: 'm004.webp', cell: [6, 4, 3, 2] },   // a5_234
+    { f: 'm005.webp', cell: [18, 4, 3, 2] },   // a5_121
+    { f: 'm006.webp', cell: [11, 5, 3, 2] },   // a1_002
+    { f: 'm007.webp', cell: [14, 5, 2, 2] },   // a6_273
+    { f: 'm008.webp', cell: [22, 5, 3, 2] },   // a5_225
+    { f: 'm009.webp', cell: [25, 5, 3, 2] },   // a5_144
+    { f: 'm010.webp', cell: [28, 5, 3, 2] },   // a7_282
+    { f: 'm011.webp', cell: [7, 6, 3, 2] },   // a5_180
+    { f: 'm012.webp', cell: [16, 6, 3, 2] },   // a5_125
+    { f: 'm013.webp', cell: [19, 6, 3, 2] },   // a7_288
+    { f: 'm014.webp', cell: [4, 7, 3, 2] },   // a5_131
+    { f: 'm015.webp', cell: [10, 7, 3, 2] },   // a1_049
+    { f: 'm016.webp', cell: [13, 7, 3, 2] },   // a5_124
+    { f: 'm017.webp', cell: [22, 7, 3, 2] },   // a3_081
+    { f: 'm018.webp', cell: [25, 7, 3, 2] },   // a2_067
+    { f: 'm019.webp', cell: [29, 7, 3, 2] },   // a6_263
+    { f: 'm020.webp', cell: [7, 8, 3, 2] },   // a5_213
+    { f: 'm021.webp', cell: [16, 8, 3, 2] },   // a5_258
+    { f: 'm022.webp', cell: [19, 8, 3, 2] },   // a4_090
+    { f: 'm023.webp', cell: [12, 9, 3, 2] },   // a2_073
+    { f: 'm024.webp', cell: [22, 9, 2, 2] },   // a5_192
+    { f: 'm025.webp', cell: [24, 9, 3, 2] },   // a5_255
+    { f: 'm026.webp', cell: [28, 9, 3, 2] },   // a5_243
+    { f: 'm027.webp', cell: [36, 9, 3, 2] },   // a5_139
+    { f: 'm028.webp', cell: [3, 10, 3, 2] },   // a5_259
+    { f: 'm029.webp', cell: [6, 10, 6, 4] },   // a5_122
+    { f: 'm030.webp', cell: [15, 10, 3, 2] },   // a3_078
+    { f: 'm031.webp', cell: [18, 10, 3, 2] },   // a6_265
+    { f: 'm032.webp', cell: [27, 11, 3, 2] },   // a5_236
+    { f: 'm033.webp', cell: [37, 11, 3, 2] },   // a4_088
+    { f: 'm034.webp', cell: [4, 12, 2, 2] },   // a1_004
+    { f: 'm035.webp', cell: [12, 12, 3, 2] },   // a5_231
+    { f: 'm036.webp', cell: [16, 12, 3, 2] },   // a7_297
+    { f: 'm037.webp', cell: [27, 13, 3, 2] },   // a1_057
+    { f: 'm038.webp', cell: [36, 13, 3, 2] },   // a5_242
+    { f: 'm039.webp', cell: [6, 14, 3, 2] },   // a5_137
+    { f: 'm040.webp', cell: [9, 14, 3, 2] },   // a5_222
+    { f: 'm041.webp', cell: [13, 14, 3, 2] },   // a5_214
+    { f: 'm042.webp', cell: [17, 14, 3, 2] },   // a5_145
+    { f: 'm043.webp', cell: [28, 15, 3, 2] },   // a7_283
+    { f: 'm044.webp', cell: [36, 15, 3, 2] },   // a7_291
+    { f: 'm045.webp', cell: [8, 16, 3, 2] },   // a7_286
+    { f: 'm046.webp', cell: [11, 16, 3, 2] },   // a1_001
+    { f: 'm047.webp', cell: [14, 16, 3, 2] },   // a7_296
+    { f: 'm048.webp', cell: [17, 16, 2, 2] },   // a5_153
+    { f: 'm049.webp', cell: [25, 16, 3, 2] },   // a4_093
+    { f: 'm050.webp', cell: [28, 17, 3, 2] },   // a5_247
+    { f: 'm051.webp', cell: [32, 17, 3, 2] },   // a4_094
+    { f: 'm052.webp', cell: [35, 17, 3, 2] },   // a5_245
+    { f: 'm053.webp', cell: [7, 18, 3, 2] },   // a5_224
+    { f: 'm054.webp', cell: [10, 18, 3, 2] },   // a6_266
+    { f: 'm055.webp', cell: [13, 18, 3, 2] },   // a5_133
+    { f: 'm056.webp', cell: [16, 18, 3, 2] },   // a4_089
+    { f: 'm057.webp', cell: [25, 18, 3, 2] },   // a4_091
+    { f: 'm058.webp', cell: [29, 19, 3, 2] },   // a5_215
+    { f: 'm059.webp', cell: [32, 19, 3, 2] },   // a5_230
+    { f: 'm060.webp', cell: [5, 20, 3, 2] },   // a5_136
+    { f: 'm061.webp', cell: [8, 20, 3, 2] },   // a5_135
+    { f: 'm062.webp', cell: [12, 20, 3, 2] },   // a5_126
+    { f: 'm063.webp', cell: [16, 20, 3, 2] },   // a5_217
+    { f: 'm064.webp', cell: [19, 20, 3, 2] },   // a5_237
+    { f: 'm065.webp', cell: [23, 20, 3, 2] },   // a1_012
+    { f: 'm066.webp', cell: [26, 20, 3, 2] },   // a1_048
+    { f: 'm067.webp', cell: [0, 21, 3, 2] },   // a5_218
+    { f: 'm068.webp', cell: [29, 21, 2, 2] },   // a5_191
+    { f: 'm069.webp', cell: [5, 22, 3, 2] },   // a3_083
+    { f: 'm070.webp', cell: [10, 22, 3, 2] },   // a5_143
+    { f: 'm071.webp', cell: [14, 22, 3, 2] },   // a7_289
+    { f: 'm072.webp', cell: [18, 22, 3, 2] },   // a5_140
+    { f: 'm073.webp', cell: [21, 22, 3, 2] },   // a5_179
+    { f: 'm074.webp', cell: [24, 22, 2, 2] },   // a5_166
+    { f: 'm075.webp', cell: [26, 22, 3, 2] },   // a5_216
+    { f: 'm076.webp', cell: [6, 24, 5, 4] },   // a1_010
+    { f: 'm077.webp', cell: [11, 24, 2, 2] },   // a2_071
+    { f: 'm078.webp', cell: [13, 24, 5, 3] },   // a6_264
+    { f: 'm079.webp', cell: [18, 24, 3, 2] },   // a5_252
+    { f: 'm080.webp', cell: [21, 24, 3, 2] },   // a6_271
+    { f: 'm081.webp', cell: [26, 24, 3, 2] },   // a5_123
+    { f: 'm082.webp', cell: [24, 25, 2, 2] },   // a5_183
+    { f: 'm083.webp', cell: [11, 26, 2, 2] },   // a5_156
+    { f: 'm084.webp', cell: [18, 26, 2, 2] },   // a2_074
+    { f: 'm085.webp', cell: [21, 26, 2, 2] },   // a4_084
+    { f: 'm086.webp', cell: [27, 26, 2, 2] },   // a6_262
+    { f: 'm087.webp', cell: [14, 27, 2, 2] },   // a7_299
+    { f: 'm088.webp', cell: [16, 27, 2, 2] },   // a1_007
+    { f: 'm089.webp', cell: [23, 27, 2, 2] },   // a7_298
+    { f: 'm090.webp', cell: [25, 27, 2, 2] },   // a1_062
+    { f: 'm091.webp', cell: [6, 28, 2, 2] },   // a4_086
+    { f: 'm092.webp', cell: [8, 28, 2, 2] },   // a2_066
+    { f: 'm093.webp', cell: [11, 28, 2, 2] },   // a6_267
+    { f: 'm094.webp', cell: [19, 28, 2, 2] },   // a3_077
+    { f: 'm095.webp', cell: [21, 28, 2, 2] },   // a5_134
+    { f: 'm096.webp', cell: [27, 28, 2, 2] },   // a7_292
+    { f: 'm097.webp', cell: [13, 29, 2, 2] },   // a5_186
+    { f: 'm098.webp', cell: [15, 29, 2, 2] },   // a5_241
+    { f: 'm099.webp', cell: [17, 29, 2, 2] },   // a1_039
+    { f: 'm100.webp', cell: [24, 29, 2, 2] },   // a2_072
+    { f: 'm101.webp', cell: [6, 30, 2, 2] },   // a6_269
+    { f: 'm102.webp', cell: [8, 30, 2, 2] },   // a5_244
+    { f: 'm103.webp', cell: [10, 30, 2, 2] },   // a5_201
+    { f: 'm104.webp', cell: [19, 30, 2, 2] },   // a1_040
+    { f: 'm105.webp', cell: [22, 30, 2, 2] },   // a5_250
+    { f: 'm106.webp', cell: [27, 30, 2, 2] },   // a5_210
+    { f: 'm107.webp', cell: [12, 31, 2, 2] },   // a5_157
+    { f: 'm108.webp', cell: [14, 31, 2, 2] },   // a4_087
+    { f: 'm109.webp', cell: [17, 31, 2, 2] },   // a5_209
+    { f: 'm110.webp', cell: [25, 31, 2, 2] },   // a7_280
+    { f: 'm111.webp', cell: [6, 32, 2, 2] },   // a5_182
+    { f: 'm112.webp', cell: [8, 32, 2, 2] },   // a5_152
+    { f: 'm113.webp', cell: [10, 32, 2, 2] },   // a5_146
+    { f: 'm114.webp', cell: [20, 32, 2, 2] },   // a5_154
+    { f: 'm115.webp', cell: [22, 32, 2, 2] },   // a5_170
+    { f: 'm116.webp', cell: [27, 32, 2, 2] },   // a1_006
+    { f: 'm117.webp', cell: [18, 33, 2, 2] },   // a1_011
+  ];
+
+  var T = {
+    en: {
+      tagline: 'Building a New Inclusive World', shine: 'Every Star Shines',
+      h1: 'This GivingTuesday, help keep every program free in 2027',
+      lede: 'Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.',
+      gtDate: 'Tuesday, December 1', stripBefore: 'Starts in',
+      matchHead: 'PayPal match on Dec. 1', matchSub: 'Eligible gifts matched up to $250 per donor, while funds last.', giveNow: '💙 Give now', stripDuring: '🎉 It’s GivingTuesday! Gifts made early today have the best chance of the PayPal match.',
+      stripAfter: 'Thank you for giving this GivingTuesday 💙', d: 'd', h: 'h', m: 'm',
+      matchTag: 'PayPal is matching eligible gifts on Dec. 1, up to $250 per donor, while funds last.',
+      s1: 'free for families', s2: 'at our last festival', daysTo: 'days to go', hoursTo: 'to go', today: 'today!', thanks: 'thank you',
+      pick: 'Choose your gift', own: 'Choose your own amount',
+      chosen: 'You picked $AMT. You’ll enter it on the next screen.', chosenOwn: 'You’ll enter your amount on the next screen.',
+      paypal: 'Give with PayPal',
+      paypalFine: 'PayPal has committed $1 million to match eligible donations to support charities. Beginning on December 1st, eligible donations can be matched up to $250 USD per donor, with each charity eligible to receive up to $10,000 USD in additional matching funds.',
+      terms: 'Terms and conditions apply.',
+      zeffy: 'Give on our Zeffy page',
+      giveHere: 'Your gift starts here', byePP: 'Thank you! 💙 Opening PayPal…', byeZ: 'Thank you! 💙 Opening Zeffy…',
+      nofee: '✅ Neither one charges us a fee, so your whole gift goes to our 2027 programs. (Zeffy may suggest an optional tip for Zeffy; you can change it.)',
+      shareT: 'Share', copyL: 'Copy link', copied: 'Link copied!', skip: 'Skip to the donation form', lbL: 'Full-size view',
+      g20: 'puts a jersey on one Special Olympics athlete or coach',
+      g94: 'gives one family a sensory safety pack',
+      g223: 'gives a first-responder unit a sensory kit',
+      g500: 'sponsors a program as a Gold sponsor',
+      giftsNote: 'Gift examples show what a gift can do. Every gift goes toward our 2027 programs.',
+      storyH: 'Our story',
+      mission: '“We envision a world where neurodivergent and neurotypical children grow together.”',
+      story1: 'That is why everything we run is free for families, and why it is run entirely by volunteers.',
+      story2: 'More than 150 people came to our last festival, and more than 20 providers took part. In 2027 we want to do even more:',
+      c1: 'Special Olympics juniors', c2: 'Family hikes', c3: 'Beach days', c4: 'Camping', c5: 'Family picnic', c6: 'Circle of Friends',
+      c7: 'Parent seminars', c8: 'Sensory art', c9: 'HERO sensory kits', c10: 'Community celebrations',
+      planLink: 'See our 2027 plan →',
+      vidsH: 'Watch', filmLen: 'How Aaria’s Blue Elephant began: an AI-dramatized retelling, inspired by real events · 2 min', playFilm: 'Play: How Aaria’s Blue Elephant began, an AI-dramatized retelling inspired by real events (2 minutes)',
+      thLen: 'Dr. Shashi Tharoor on inclusion · from his message to our Inclusion Festival',
+      ceoLen: 'A word from our CEO', playV: 'Play the video: ',
+      sh1: 'Build-a-snowman Christmas crafts · MH Library', sh2: 'Rock painting workshop · Tracy Library',
+      sh3: 'Valentine’s flower-making workshop', sh4: 'Sensory-friendly egg hunt · Wicklund Park', sh5: 'Tracy Celebrates Children · March 2026', sh6: 'Special Olympics Softball Regionals · Sonora 2026',
+      stWatch: 'Watch his message', voiceH: 'What families and friends say',
+      stTag: '🗣️ April 2027 · Speaker Series', stH: 'We hope to bring Dr. Kerry Magro to our families',
+      st1: 'Dr. Kerry Magro is an autistic professional speaker and author who travels to schools and companies to share his autism journey and the importance of inclusion. He sent a video message for our Inclusion Festival, and he is excited about the possibility of speaking with our community in person during Autism Acceptance Month.',
+      st2: 'Our 2027 plan includes an Autism Acceptance Month Speaker Series in April, and we hope Dr. Magro can be part of it. Your GivingTuesday gift supports all of our 2027 programs, including this one. Dates aren’t set yet.',
+      stYT: 'Watch on YouTube ↗',
+      stCap: 'A message from Dr. Kerry Magro · 49 sec', stVidL: 'Video message from Dr. Kerry Magro, 49 seconds, with captions',
+      stPanel: '🗣️ We hope to bring autistic speaker Dr. Kerry Magro to our April Speaker Series. Watch his message →',
+      vm: 'Vice Mayor', parent: 'Parent', hsv: 'High-school volunteer', egg: 'Sensory-friendly Easter egg hunt',
+      waText: 'This GivingTuesday I\'m supporting Aaria\'s Blue Elephant. Everything they run is free for families: ',
+      tax: 'ABE is a 501(c)(3) nonprofit. Gifts are tax-deductible as the law allows.',
+      questions: 'Questions?', ai: '', langBtn: '🌐 Español',
+      collage: 'Photos from our events', close: 'Close', of: 'of',
+      carousel: 'Certificates and news stories', prev: 'Previous', next: 'Next', go: 'Go to slide',
+      recH: 'Recognized and in the news', tapRead: 'Tap to read',
+      n1: 'Mountain House’s First Special Needs Softball Team Takes 4th at Special Olympics Regionals',
+      n2: 'Aaria’s Blue Elephant hosts first Inclusion Festival', n3: 'MH celebrates new era of inclusive play', n4: 'Sensory-friendly egg hunt a hit', n5: 'April is Autism Acceptance Month',
+      an1: 'Newspaper story: Mountain House’s First Special Needs Softball Team Takes 4th at Special Olympics Regionals.',
+      an2: 'Newspaper story: Aaria’s Blue Elephant hosts first Inclusion Festival.',
+      an3: 'Newspaper story: MH celebrates new era of inclusive play.',
+      an4: 'Newspaper story: Sensory-friendly egg hunt a hit.',
+      an5: 'Newspaper story: April is Autism Acceptance Month, about our April events, the Circle of Inclusion project and our autism webinar series.',
+      r1: 'U.S. House of Representatives', r2: 'California State Assembly, 13th District', r3: 'San Joaquin County Board of Supervisors', r4: 'Mountain House City Council',
+      ac1: 'Certificate of Congressional Recognition for Aaria\'s Blue Elephant from Congressman Josh Harder.',
+      ac2: 'Certificate of recognition for Aaria\'s Blue Elephant from the California State Assembly.',
+      ac3: 'Certificate of recognition for Aaria\'s Blue Elephant from San Joaquin County Supervisor Robert Rickman.',
+      ac4: 'Certificate of recognition for Aaria\'s Blue Elephant from the Mountain House City Council.',
+      play: 'Play the video: Word From our CEO'
+    },
+    es: {
+      tagline: 'Construyendo un Nuevo Mundo Inclusivo', shine: 'Cada estrella brilla',
+      h1: 'Este GivingTuesday, ayúdanos a que cada programa siga siendo gratis en 2027',
+      lede: 'Todo lo que hacemos es gratis para las familias y lo hacen solo voluntarios. Tu donación apoya nuestros programas de 2027.',
+      gtDate: 'Martes 1 de diciembre', stripBefore: 'Empieza en',
+      matchHead: 'Aporte igualado de PayPal el 1 de dic.', matchSub: 'Donaciones elegibles igualadas hasta $250 por donante, mientras haya fondos.', giveNow: '💙 Dona ahora', stripDuring: '🎉 ¡Hoy es GivingTuesday! Las donaciones hechas temprano tienen más posibilidades del aporte igualado de PayPal.',
+      stripAfter: 'Gracias por donar este GivingTuesday 💙', d: 'd', h: 'h', m: 'min',
+      matchTag: 'PayPal iguala donaciones elegibles el 1 de dic., hasta $250 por donante, mientras haya fondos.',
+      s1: 'gratis para familias', s2: 'en nuestro último festival', daysTo: 'días restantes', hoursTo: 'restantes', today: '¡hoy!', thanks: 'gracias',
+      pick: 'Elige tu donación', own: 'Elige tu propio monto',
+      chosen: 'Elegiste $AMT. Lo escribirás en la siguiente pantalla.', chosenOwn: 'Escribirás tu monto en la siguiente pantalla.',
+      paypal: 'Dona con PayPal',
+      paypalFine: 'PayPal se ha comprometido a aportar $1 millón para igualar donaciones elegibles a organizaciones benéficas. A partir del 1 de diciembre, las donaciones elegibles pueden igualarse hasta $250 USD por donante, y cada organización puede recibir hasta $10,000 USD en fondos de aporte igualado adicionales.',
+      terms: 'Aplican términos y condiciones.',
+      zeffy: 'Dona en nuestra página de Zeffy',
+      giveHere: 'Tu donación empieza aquí', byePP: '¡Gracias! 💙 Abriendo PayPal…', byeZ: '¡Gracias! 💙 Abriendo Zeffy…',
+      nofee: '✅ Ninguna de las dos nos cobra comisiones, así que toda tu donación va a nuestros programas de 2027. (Zeffy puede sugerir una propina opcional para Zeffy; puedes cambiarla).',
+      shareT: 'Compartir', copyL: 'Copiar enlace', copied: '¡Enlace copiado!', skip: 'Ir al formulario de donación', lbL: 'Vista en tamaño completo',
+      g20: 'le da una camiseta a un atleta o entrenador de Olimpiadas Especiales',
+      g94: 'le da a una familia un kit sensorial de seguridad',
+      g223: 'le da un kit sensorial a un equipo de emergencias',
+      g500: 'patrocina un programa como patrocinador Oro',
+      giftsNote: 'Los ejemplos muestran lo que puede hacer una donación. Cada donación apoya nuestros programas de 2027.',
+      storyH: 'Nuestra historia',
+      mission: '“Imaginamos un mundo donde los niños neurodivergentes y neurotípicos crecen juntos.”',
+      story1: 'Por eso todo lo que hacemos es gratis para las familias, y por eso lo hacen solo voluntarios.',
+      story2: 'Más de 150 personas vinieron a nuestro último festival, y participaron más de 20 proveedores. En 2027 queremos hacer aún más:',
+      c1: 'Olimpiadas Especiales juveniles', c2: 'Caminatas en familia', c3: 'Días de playa', c4: 'Campamento', c5: 'Picnic familiar', c6: 'Círculo de Amigos',
+      c7: 'Seminarios para padres', c8: 'Arte sensorial', c9: 'Kits sensoriales HERO', c10: 'Celebraciones comunitarias',
+      planLink: 'Ver nuestro plan 2027 →',
+      vidsH: 'Mira', filmLen: 'Cómo empezó Aaria’s Blue Elephant: una dramatización hecha con IA, inspirada en hechos reales · 2 min', playFilm: 'Reproducir: Cómo empezó Aaria’s Blue Elephant, una dramatización hecha con IA inspirada en hechos reales (2 minutos)',
+      thLen: 'Dr. Shashi Tharoor sobre la inclusión · de su mensaje para nuestro Inclusion Festival',
+      ceoLen: 'Unas palabras de nuestra directora ejecutiva', playV: 'Reproducir el video: ',
+      sh1: 'Muñecos de nieve navideños · Biblioteca de MH', sh2: 'Taller de pintura en piedras · Biblioteca de Tracy',
+      sh3: 'Taller de flores para San Valentín', sh4: 'Búsqueda de huevos sensorialmente amigable · Wicklund Park', sh5: 'Tracy Celebrates Children · marzo de 2026', sh6: 'Regionales de softbol de Olimpiadas Especiales · Sonora 2026',
+      stWatch: 'Mira su mensaje', voiceH: 'Lo que dicen las familias y amigos',
+      stTag: '🗣️ Abril de 2027 · Charlas', stH: 'Queremos traer al Dr. Kerry Magro a nuestras familias',
+      st1: 'El Dr. Kerry Magro es un conferencista profesional autista y autor que visita escuelas y empresas para compartir su experiencia con el autismo y la importancia de la inclusión. Nos envió un mensaje en video para nuestro Inclusion Festival y le entusiasma la posibilidad de hablar en persona con nuestra comunidad durante el Mes de la Aceptación del Autismo.',
+      st2: 'Nuestro plan de 2027 incluye las Charlas del Mes de la Aceptación del Autismo en abril, y esperamos que el Dr. Magro participe. Tu donación de GivingTuesday apoya todos nuestros programas de 2027, incluido este. Las fechas aún no están definidas.',
+      stYT: 'Ver en YouTube ↗',
+      stCap: 'Un mensaje del Dr. Kerry Magro · 49 s', stVidL: 'Mensaje en video del Dr. Kerry Magro, 49 segundos, con subtítulos',
+      stPanel: '🗣️ Queremos traer al conferencista autista Dr. Kerry Magro a nuestras Charlas de abril. Mira su mensaje →',
+      vm: 'Vicealcaldesa', parent: 'Madre/Padre', hsv: 'Voluntario de preparatoria', egg: 'Búsqueda de huevos de Pascua sensorialmente amigable',
+      waText: 'Este GivingTuesday apoyo a Aaria\'s Blue Elephant. Todo lo que hacen es gratis para las familias: ',
+      tax: 'ABE es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos según lo permita la ley.',
+      questions: '¿Preguntas?', ai: 'La versión en español fue traducida con IA.', langBtn: '🌐 English',
+      collage: 'Fotos de nuestros eventos', close: 'Cerrar', of: 'de',
+      carousel: 'Certificados y noticias', prev: 'Anterior', next: 'Siguiente', go: 'Ir a la diapositiva',
+      recH: 'Reconocidos y en las noticias', tapRead: 'Toca para leer',
+      n1: 'Mountain House’s First Special Needs Softball Team Takes 4th at Special Olympics Regionals',
+      n2: 'Aaria’s Blue Elephant hosts first Inclusion Festival', n3: 'MH celebrates new era of inclusive play', n4: 'Sensory-friendly egg hunt a hit', n5: 'April is Autism Acceptance Month',
+      an1: 'Artículo de periódico: el primer equipo de softbol de necesidades especiales de Mountain House queda en 4.º lugar en las regionales de Olimpiadas Especiales.',
+      an2: 'Artículo de periódico: Aaria’s Blue Elephant organiza su primer Festival de Inclusión.',
+      an3: 'Artículo de periódico: Mountain House celebra una nueva era de juego inclusivo.',
+      an4: 'Artículo de periódico: la búsqueda de huevos sensorialmente amigable fue un éxito.',
+      an5: 'Artículo de periódico: abril es el Mes de la Aceptación del Autismo, sobre nuestros eventos de abril, el proyecto Circle of Inclusion y nuestra serie de seminarios web sobre autismo.',
+      r1: 'Cámara de Representantes de EE. UU.', r2: 'Asamblea Estatal de California, Distrito 13', r3: 'Junta de Supervisores del Condado de San Joaquín', r4: 'Concejo Municipal de Mountain House',
+      ac1: 'Certificado de Reconocimiento del Congreso para Aaria\'s Blue Elephant del congresista Josh Harder.',
+      ac2: 'Certificado de reconocimiento para Aaria\'s Blue Elephant de la Asamblea Estatal de California.',
+      ac3: 'Certificado de reconocimiento para Aaria\'s Blue Elephant del supervisor del condado de San Joaquín Robert Rickman.',
+      ac4: 'Certificado de reconocimiento para Aaria\'s Blue Elephant del Concejo Municipal de Mountain House.',
+      play: 'Reproducir el video: Word From our CEO'
+    }
+  };
+
+  var lang = 'en';
+  try { lang = localStorage.getItem('abe.lang') === 'es' ? 'es' : 'en'; } catch (e) { /* private mode */ }
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ── amount tiles: PayPal and Zeffy can't take a preset amount, so the
+        tile is a choice the donor carries to the next screen ── */
+  var picked = '94';
+  function showPicked() {
+    var t = T[lang];
+    $('chosen').textContent = picked === 'own' ? t.chosenOwn : t.chosen.replace('AMT', picked);
+  }
+  document.querySelectorAll('.amt').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.amt, .own').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); picked = b.getAttribute('data-amt'); showPicked(); sparkle(b);
+    });
+  });
+  $('own').addEventListener('click', function () {
+    document.querySelectorAll('.amt').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+    this.classList.add('on'); this.setAttribute('aria-pressed', 'true'); picked = 'own'; showPicked();
+  });
+
+  /* ── mosaic Nilu ── */
+  var NS = 'http://www.w3.org/2000/svg', CELL = 40, ART_W = 1628, ART_H = 1413, INK = '#16255c';
+  var TILE_COLORS = ['#D64F45', '#4F86C6', '#7CB35B', '#F3CD48', '#6E5A9E', '#EE9A3A', '#D9849E', '#5FA8D9'];
+  var mosaic = $('mosaic');
+  function el(tag, at, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  (function buildMosaic() {
+    mosaic.setAttribute('viewBox', '-110 -60 1850 1530');
+    var defs = el('defs', {}, mosaic);
+    var mask = el('mask', { id: 'niluMask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: ART_W, height: ART_H }, defs);
+    el('image', { href: 'nilu_mask.png', x: 0, y: 0, width: ART_W, height: ART_H }, mask);
+
+    // twinkling stars around Nilu: Every Star Shines
+    [[-50, 160, 30], [150, 30, 18], [1420, 50, 24], [1700, 190, 26], [1660, 880, 30], [-55, 720, 20], [-40, 1300, 24], [1580, 1290, 18], [640, 1440, 16]].forEach(function (st) {
+      var x = st[0], y = st[1], r = st[2], pts = [];
+      for (var i = 0; i < 10; i++) {
+        var ang = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r;
+        pts.push((x + rr * Math.cos(ang)).toFixed(1) + ',' + (y + rr * Math.sin(ang)).toFixed(1));
+      }
+      el('polygon', { points: pts.join(' '), 'class': 'star' }, mosaic);
+    });
+
+    // a cream sticker edge so Nilu stands out on the navy
+    // everything that is Nilu goes in one group, so Nilu can hop and wiggle (CSS .nilu)
+    var nilu = el('g', { 'class': 'nilu' }, mosaic);
+    el('image', { href: 'nilu_sticker.png', x: 0, y: 0, width: ART_W, height: ART_H, 'class': 'sticker' }, nilu);
+    var g = el('g', { mask: 'url(#niluMask)' }, nilu);
+    // small colored tiles wherever there's no photo (always on the tiles touching the eyes and blush),
+    // never the same color as the tile to the left or above
+    var seed = 11, prev = {}, covered = {};
+    PHOTOS.forEach(function (ph) {
+      for (var dx = 0; dx < ph.cell[2]; dx++) for (var dy = 0; dy < ph.cell[3]; dy++) covered[(ph.cell[0] + dx) + ',' + (ph.cell[1] + dy)] = 1;
+    });
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var r = 0; r * CELL < ART_H; r++) for (var c = 0; c * CELL < ART_W; c++) {
+      var k;
+      do { k = Math.floor(rnd() * TILE_COLORS.length); } while (k === prev[(c - 1) + ',' + r] || k === prev[c + ',' + (r - 1)]);
+      prev[c + ',' + r] = k;
+      if (!covered[c + ',' + r]) el('rect', { x: c * CELL, y: r * CELL, width: CELL, height: CELL, fill: TILE_COLORS[k], stroke: INK, 'stroke-width': 5 }, g);
+    }
+    // the photos: group shots take wider tiles, single shots 2x2
+    PHOTOS.forEach(function (ph, i) {
+      if (!ph.cell) return;
+      var x = ph.cell[0] * CELL, y = ph.cell[1] * CELL, w = ph.cell[2] * CELL, h = ph.cell[3] * CELL;
+      var a = el('g', { 'class': 'ph' }, g);
+      el('rect', { x: x, y: y, width: w, height: h, fill: '#0b2238' }, a);
+      el('image', { href: ph.f, x: x + 3, y: y + 3, width: w - 6, height: h - 6, preserveAspectRatio: 'xMidYMid slice' }, a);
+      el('rect', { x: x, y: y, width: w, height: h, fill: 'none', stroke: INK, 'stroke-width': 7 }, a);
+    });
+    // Nilu's outline, eyes, cheeks and smile on top
+    el('image', { href: 'nilu_lines.webp', x: 0, y: 0, width: ART_W, height: ART_H, 'pointer-events': 'none' }, nilu);
+  })();
+
+
+  /* ── full-screen view (news clippings and certificates) ── */
+  var lb = $('lb'), lbItems = [], lbAt = 0, lbFrom = null;
+  function showLB() {
+    var it = lbItems[lbAt];
+    $('lbImg').src = it.src; $('lbImg').alt = it.alt;
+    $('lbCap').innerHTML = it.cap;
+    $('lbN').textContent = (lbAt + 1) + ' ' + T[lang].of + ' ' + lbItems.length;
+  }
+  function openLB(items, n, from) {
+    lbItems = items; lbAt = n; lbFrom = from || null;
+    showLB(); lb.hidden = false; document.body.classList.add('lbopen'); $('lbX').focus();
+  }
+  function closeLB() { lb.hidden = true; document.body.classList.remove('lbopen'); if (lbFrom) lbFrom.focus(); }
+  function stepLB(d) { lbAt = (lbAt + d + lbItems.length) % lbItems.length; showLB(); }
+  $('lbX').addEventListener('click', closeLB);
+  $('lbPrev').addEventListener('click', function () { stepLB(-1); });
+  $('lbNext').addEventListener('click', function () { stepLB(1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLB(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLB();
+    else if (e.key === 'ArrowRight') stepLB(1);
+    else if (e.key === 'ArrowLeft') stepLB(-1);
+    else if (e.key === 'Tab') {   // keep focus inside the gallery
+      var f = [$('lbX'), $('lbPrev'), $('lbNext')], k = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 45) stepLB(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ── carousel ── */
+  var track = $('track'), slides = track.children, dots = $('dots'), cur = 0, auto = null, touched = false;
+  for (var i = 0; i < slides.length; i++) (function (n) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.addEventListener('click', function () { stop(); goTo(n); });
+    dots.appendChild(b);
+  })(i);
+  function goTo(n) { cur = (n + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft, behavior: 'smooth' }); }
+  function mark() {
+    var n = Math.round(track.scrollLeft / track.clientWidth);
+    if (n >= 0 && n < slides.length) cur = n;
+    for (var k = 0; k < dots.children.length; k++) dots.children[k].classList.toggle('on', k === cur);
+  }
+  var raf = 0;
+  track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+  function stop() { touched = true; if (auto) { clearInterval(auto); auto = null; } }
+  $('prev').addEventListener('click', function () { stop(); goTo(cur - 1); });
+  $('next').addEventListener('click', function () { stop(); goTo(cur + 1); });
+  track.addEventListener('pointerdown', stop, { passive: true });
+  track.addEventListener('touchstart', stop, { passive: true });
+  $('car').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { stop(); goTo(cur + 1); }
+    if (e.key === 'ArrowLeft') { stop(); goTo(cur - 1); }
+  });
+  function slideItems() {
+    return Array.prototype.map.call(slides, function (sl) {
+      var im = sl.querySelector('img'), cap = sl.querySelector('figcaption');
+      return { src: im.getAttribute('src'), alt: im.alt, cap: cap ? cap.innerHTML : '' };
+    });
+  }
+  Array.prototype.forEach.call(slides, function (sl, n) {
+    sl.tabIndex = 0; sl.setAttribute('role', 'button');
+    sl.addEventListener('click', function () { stop(); openLB(slideItems(), n, sl); });
+    sl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); openLB(slideItems(), n, sl); } });
+  });
+  $('car').addEventListener('focusin', stop); $('car').addEventListener('mouseenter', stop);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    auto = setInterval(function () { if (!touched && !document.hidden) goTo(cur + 1); }, 4500);
+  }
+
+  /* ── Nilu's hearts: a few float up from the trunk each time Nilu hops ── */
+  var CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sparkle = function () {};   // set up below (gold stars from a chosen gift); does nothing with reduced motion
+  function hearts() {
+    if (document.hidden) return;
+    var cols = ['#E8506A', '#4F86C6', '#F3CD48', '#D9849E', '#5FA8D9'];
+    for (var h = 0; h < 3; h++) (function (h) {
+      setTimeout(function () {
+        var wrap = el('g', { transform: 'translate(' + (1470 + h * 70) + ',' + (200 - h * 20) + ') scale(2.2)' }, mosaic);
+        var hp = el('path', { d: 'M0 22C-36 -4 -30 -40 0 -20C30 -40 36 -4 0 22Z', fill: cols[(h + Math.floor(Date.now() / 7000)) % cols.length],
+          stroke: '#16255c', 'stroke-width': 6, 'class': 'heart' }, wrap);
+        hp.style.setProperty('--dx', (h - 1) * 30 + 'px'); hp.style.setProperty('--rot', (h - 1) * 14 + 'deg');
+        setTimeout(function () { mosaic.removeChild(wrap); }, 2700);
+      }, h * 260);
+    })(h);
+  }
+  if (!CALM) setTimeout(function () { hearts(); setInterval(hearts, 7000); }, 4300);
+
+  /* ── background: faint hearts that drift and link up; tap an empty spot for falling hearts ── */
+  (function hearts2() {
+    var HC = ['#4F86C6', '#D9849E', '#5FA8D9', '#F3CD48', '#7CB35B', '#E8506A'];
+    function heart(c, x, y, r, rot) {   // r = half width
+      c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.beginPath();
+      c.moveTo(0, r * .9); c.bezierCurveTo(-r * 1.6, -r * .2, -r * .9, -r * 1.5, 0, -r * .55);
+      c.bezierCurveTo(r * .9, -r * 1.5, r * 1.6, -r * .2, 0, r * .9); c.fill(); c.restore();
+    }
+    var bg = $('bgnet'), bc = bg.getContext('2d'), DPR = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, nodes = [], mouse = null;
+    function size() {
+      W = innerWidth; H = innerHeight; bg.width = W * DPR; bg.height = H * DPR; bg.style.width = W + 'px'; bg.style.height = H + 'px';
+      bc.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var want = Math.min(70, Math.round(W * H / 21000));
+      while (nodes.length < want) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+        r: 3 + Math.random() * 3, c: HC[Math.floor(Math.random() * HC.length)] });
+      nodes.length = want;
+    }
+    function draw() {
+      bc.clearRect(0, 0, W, H);
+      var LINK = 130;
+      for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i];
+        for (var j = i + 1; j < nodes.length; j++) {
+          var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < LINK) { bc.strokeStyle = 'rgba(79,134,198,' + (.11 * (1 - d / LINK)).toFixed(3) + ')'; bc.lineWidth = 1; bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(b.x, b.y); bc.stroke(); }
+        }
+        if (mouse) {
+          var mx = a.x - mouse.x, my = a.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
+          if (md < 170) { bc.strokeStyle = 'rgba(217,132,158,' + (.24 * (1 - md / 170)).toFixed(3) + ')'; bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(mouse.x, mouse.y); bc.stroke(); }
+        }
+      }
+      for (var k = 0; k < nodes.length; k++) { bc.globalAlpha = .32; bc.fillStyle = nodes[k].c; heart(bc, nodes[k].x, nodes[k].y, nodes[k].r); }
+      bc.globalAlpha = 1;
+    }
+    function step() {
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i]; n.x += n.vx; n.y += n.vy;
+        if (n.x < -10) n.x = W + 10; if (n.x > W + 10) n.x = -10; if (n.y < -10) n.y = H + 10; if (n.y > H + 10) n.y = -10;
+      }
+    }
+    size(); draw();
+    addEventListener('resize', function () { size(); draw(); });
+    if (CALM) return;   // reduced motion: a still picture, no drifting, no bursts
+    addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    document.addEventListener('mouseleave', function () { mouse = null; });
+    (function loop() { if (!document.hidden) { step(); draw(); } requestAnimationFrame(loop); })();
+
+    // tap an empty spot: a little burst of hearts that pops up and falls away
+    var cv = $('burst'), cc = cv.getContext('2d'), parts = [], running = false;
+    function fit() { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; cc.setTransform(DPR, 0, 0, DPR, 0, 0); }
+    fit(); addEventListener('resize', fit);
+    function tick() {
+      cc.clearRect(0, 0, innerWidth, innerHeight);
+      parts = parts.filter(function (p) { return p.life > 0; });
+      parts.forEach(function (p) {
+        p.vy += .22; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 1;
+        cc.globalAlpha = Math.min(1, p.life / 30); cc.fillStyle = p.c;
+        if (p.star) star(cc, p.x, p.y, p.r, p.rot); else heart(cc, p.x, p.y, p.r, p.rot);
+      });
+      cc.globalAlpha = 1;
+      if (parts.length) requestAnimationFrame(tick); else running = false;
+    }
+    document.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || e.target.closest('a, button, input, textarea, select, label, video, iframe, .car, .lb, .bye, .panel, .sticky, #mosaic')) return;
+      for (var i = 0; i < 12; i++) {
+        var ang = -Math.PI / 2 + (Math.random() - .5) * 2.2, sp = 3 + Math.random() * 4;
+        parts.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 5 + Math.random() * 6,
+          rot: (Math.random() - .5) * .8, vr: (Math.random() - .5) * .08, c: HC[i % HC.length], life: 70 + Math.random() * 30 });
+      }
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    }, { passive: true });
+    function star(c, x, y, r, rot) {
+      c.save(); c.translate(x, y); c.rotate(rot); c.beginPath();
+      for (var k = 0; k < 10; k++) { var rr = k % 2 ? r * .45 : r, an = Math.PI / 5 * k - Math.PI / 2; c.lineTo(rr * Math.cos(an), rr * Math.sin(an)); }
+      c.closePath(); c.fill(); c.restore();
+    }
+    sparkle = function (el) {
+      var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3, G = ['#FFD43B', '#f2b632', '#fff1b8', '#e3a521'];
+      for (var i = 0; i < 14; i++) {
+        var ang = Math.PI * 2 * i / 14 + Math.random() * .3, sp = 2.5 + Math.random() * 3.5;
+        parts.push({ x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 2, r: 5 + Math.random() * 5, star: true,
+          rot: Math.random() * 3, vr: (Math.random() - .5) * .2, c: G[i % G.length], life: 50 + Math.random() * 25 });
+      }
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    };
+  })();
+
+  /* ── PayPal / Zeffy: a short happy send-off, then the payment page opens in this tab
+        (immediately, with no animation, for reduced motion or modifier-clicks) ── */
+  var bye = $('bye');
+  document.querySelectorAll('a[data-href="paypal"], a[data-href="zeffy"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (CALM || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;   // normal link behavior
+      e.preventDefault();
+      var url = a.href, which = a.getAttribute('data-href');
+      var art = mosaic.cloneNode(true); art.removeAttribute('id'); art.setAttribute('class', 'byeNilu'); art.setAttribute('aria-hidden', 'true');
+      $('byeArt').innerHTML = ''; $('byeArt').appendChild(art);
+      $('byeT').textContent = T[lang][which === 'zeffy' ? 'byeZ' : 'byePP'];
+      bye.hidden = false; void bye.offsetWidth; bye.classList.add('go');
+      setTimeout(function () { location.assign(url); }, 1150);
+    });
+  });
+  // coming back with the Back button: hide the send-off again
+  window.addEventListener('pageshow', function () { bye.classList.remove('go'); bye.hidden = true; });
+
+  /* ── video: load YouTube only when asked ── */
+  var videos = document.querySelectorAll('.video');
+  function playLabel(v, t) { return t.playV + (t[v.getAttribute('data-play')] || ''); }
+  function armVideo(v) {
+    var cover = v.innerHTML;
+    v.addEventListener('click', function play() {
+      if (v.querySelector('iframe')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.title = T[lang][v.getAttribute('data-play')] || 'YouTube'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+      v.innerHTML = ''; v.appendChild(f); v.style.cursor = 'default'; v.removeAttribute('aria-label');
+    });
+    // put the cover back (stops YouTube) when the viewer moves to another slide
+    v.resetVideo = function () {
+      if (!v.querySelector('iframe')) return;
+      v.innerHTML = cover; v.style.cursor = ''; v.setAttribute('aria-label', playLabel(v, T[lang]));
+      var cap = v.querySelector('[data-t]'); if (cap) cap.textContent = T[lang][cap.getAttribute('data-t')] || '';
+    };
+  }
+  videos.forEach(armVideo);
+
+  /* ── big video carousel ── */
+  var vtrack = $('vtrack'), vslides = vtrack.children, vdots = $('vdots'), vcur = 0;
+  for (var vi = 0; vi < vslides.length; vi++) (function (n) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.addEventListener('click', function () { vgo(n); });
+    vdots.appendChild(b);
+  })(vi);
+  function stopVideos(except) {
+    Array.prototype.forEach.call(vslides, function (sl, n) {
+      if (n === except) return;
+      var yt = sl.querySelector('.video'); if (yt && yt.resetVideo) yt.resetVideo();
+      var mv = sl.querySelector('video'); if (mv && !mv.paused) mv.pause();
+    });
+  }
+  var vlock = 0;   // ignore in-between scroll positions while an arrow/dot scroll is animating
+  function vgo(n, instant) {
+    vcur = (n + vslides.length) % vslides.length; vlock = Date.now() + 1200;
+    vtrack.scrollTo({ left: vslides[vcur].offsetLeft, behavior: instant ? 'auto' : 'smooth' });
+    stopVideos(vcur); vmark();
+  }
+  function vmark() {
+    var n = Math.round(vtrack.scrollLeft / vtrack.clientWidth);
+    if (Date.now() > vlock && n >= 0 && n < vslides.length && n !== vcur) { vcur = n; stopVideos(vcur); }
+    for (var k = 0; k < vdots.children.length; k++) vdots.children[k].classList.toggle('on', k === vcur);
+  }
+  var vraf = 0;
+  vtrack.addEventListener('scroll', function () { cancelAnimationFrame(vraf); vraf = requestAnimationFrame(vmark); }, { passive: true });
+  vtrack.addEventListener('scrollend', function () { vlock = 0; vmark(); });
+  $('vprev').addEventListener('click', function () { vgo(vcur - 1); });
+  $('vnext').addEventListener('click', function () { vgo(vcur + 1); });
+  $('vcar').addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.key === 'ArrowRight') vgo(vcur + 1);
+    if (e.key === 'ArrowLeft') vgo(vcur - 1);
+  });
+  // Dr. Magro's section: "watch his message" plays it big in the carousel
+  var KERRY = Array.prototype.indexOf.call(vslides, document.querySelector('.kerryV'));
+  $('kerryGo').addEventListener('click', function () {
+    $('vids').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    vgo(KERRY, true);
+    var kv = $('kerryVid'); var pr = kv.play(); if (pr && pr.catch) pr.catch(function () {});
+  });
+  // a shared link to #kerry also lines up his video in the carousel
+  if (location.hash === '#kerry') setTimeout(function () { vgo(KERRY, true); }, 50);
+
+  /* ── countdown in the strip and the "days to go" stat ── */
+  function clock() {
+    var t = T[lang], now = Date.now(), strip = $('strip');
+    document.body.classList.toggle('gtOver', now >= END);
+    if (now >= END) { strip.textContent = t.stripAfter; $('daysLeft').textContent = '💙'; $('daysLbl').textContent = t.thanks; return; }
+    if (now >= START) { strip.textContent = t.stripDuring; $('daysLeft').textContent = '🎉'; $('daysLbl').textContent = t.today; return; }
+    var s = Math.floor((START - now) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    strip.innerHTML = '';
+    strip.appendChild(document.createTextNode('⏳ ' + t.stripBefore + ' '));
+    var b = document.createElement('b'); b.textContent = (d ? d + t.d + ' ' : '') + h + t.h + ' ' + m + t.m; strip.appendChild(b);
+    var dl = Math.ceil((START - now) / 86400000);
+    $('daysLeft').textContent = dl > 1 ? dl : h + t.h; $('daysLbl').textContent = dl > 1 ? t.daysTo : t.hoursTo;
+  }
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')] || ''; });
+    document.querySelectorAll('[data-href]').forEach(function (el) { el.href = LINKS[el.getAttribute('data-href')]; });
+    document.querySelectorAll('[data-alt]').forEach(function (el) { el.alt = t[el.getAttribute('data-alt')] || ''; });
+    document.querySelectorAll('[data-aria]').forEach(function (el) { el.setAttribute('aria-label', t[el.getAttribute('data-aria')] || ''); });
+    $('lb').setAttribute('aria-label', t.lbL);
+    $('lang').textContent = t.langBtn;
+    $('collage').setAttribute('aria-label', t.collage);
+    $('lbX').setAttribute('aria-label', t.close);
+    $('lbPrev').setAttribute('aria-label', t.prev); $('lbNext').setAttribute('aria-label', t.next);
+    $('mosaic').setAttribute('aria-label', t.collage);
+    $('car').setAttribute('aria-label', t.carousel);
+    $('prev').setAttribute('aria-label', t.prev); $('next').setAttribute('aria-label', t.next);
+    for (var k = 0; k < dots.children.length; k++) dots.children[k].setAttribute('aria-label', t.go + ' ' + (k + 1));
+    videos.forEach(function (v) { if (v.querySelector('.play')) v.setAttribute('aria-label', playLabel(v, t)); });
+    var u = encodeURIComponent(URL_SELF);
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t.waText + URL_SELF);
+    $('fb').href = $('fbTop').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+    $('xTop').href = 'https://x.com/intent/post?url=' + u + '&text=' + encodeURIComponent(t.waText);
+    $('li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+    $('kerryVid').setAttribute('aria-label', t.stVidL);
+    $('kerryGo').setAttribute('aria-label', t.stWatch + ' (' + t.stCap + ')');
+    $('vcar').setAttribute('aria-label', t.vidsH);
+    $('vprev').setAttribute('aria-label', t.prev); $('vnext').setAttribute('aria-label', t.next);
+    for (var q2 = 0; q2 < vdots.children.length; q2++) vdots.children[q2].setAttribute('aria-label', t.go + ' ' + (q2 + 1));
+    document.querySelectorAll('#vtrack video').forEach(function (mv) {   // captions follow the page language
+      for (var q = 0; q < mv.textTracks.length; q++) mv.textTracks[q].mode = mv.textTracks[q].language === lang ? 'showing' : 'hidden';
+    });
+    showPicked(); clock(); mark(); vmark();
+  }
+
+  $('lang').addEventListener('click', function () {
+    lang = lang === 'en' ? 'es' : 'en';
+    try { localStorage.setItem('abe.lang', lang); } catch (e) { /* ignore */ }
+    render();
+  });
+
+  document.querySelectorAll('.shareBtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+        navigator.share({ title: document.title, url: URL_SELF }).catch(function () {}); return;
+      }
+      var toast = function (msg) { var c = $('toast'); c.textContent = msg; c.hidden = false; clearTimeout(c._t); c._t = setTimeout(function () { c.hidden = true; }, 2600); };
+      var ok = function () { toast(T[lang].copied); }, fail = function () { toast(URL_SELF); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(URL_SELF).then(ok, fail); else fail();
+    });
+  });
+
+  // phones: a give bar appears once the panel's PayPal button is out of view
+  var sticky = $('sticky');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { sticky.classList.toggle('show', e[0].intersectionRatio < .98); },
+      { threshold: [0, .5, 1] }).observe($('giveTop'));
+  }
+
+  render();
+  setInterval(clock, 30000);
+})();
+</script>
+</body>
+</html>
