@@ -22,7 +22,7 @@ export const MESSAGE_VIDEOS: VideoItem[] = [
 ];
 
 export const WEBINAR_VIDEOS: VideoItem[] = [
-    { id: 'l4dxLMQcJbg', title: 'Soma Mukhopadhyay', caption: tr('Founder of the RPM · Webinar Series, Part 1', 'Fundadora del RPM · Serie de seminarios web, parte 1') },
+    { id: 'l4dxLMQcJbg', title: 'Soma Mukhopadhyay', caption: tr('Founder of the Rapid Prompting Method (RPM) · Webinar Series', 'Fundadora del Rapid Prompting Method (RPM) · Serie de seminarios web') },
     { id: 'j4FATCVtsxo', title: 'Diane Berger, MA, BCBA, LBA', caption: tr('Webinar Series', 'Serie de seminarios web') },
     { id: '1vR4evQTHcg', title: 'Dr. Kate Roche', caption: tr('Autism Acceptance Month webinar series', 'Serie de seminarios web del Mes de la Aceptación del Autismo') },
     { id: 'O7KFzASkmaA', title: 'Dr. Luke Beardon', caption: tr('Webinar Series', 'Serie de seminarios web') },
