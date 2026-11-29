@@ -9,7 +9,7 @@ export interface VideoItem {
 }
 
 export const FEATURED_VIDEO: VideoItem = {
-    id: '95Acjx-ZdCo',
+    id: 'O327e4Q46ZI',   // full message, cropped to Dr. Tharoor (Nov 2026)
     title: 'Dr. Shashi Tharoor',
     caption: tr(
         'Former United Nations Under-Secretary-General and award-winning author of more than twenty books. He shares why inclusion and community support matter for special needs families.',
