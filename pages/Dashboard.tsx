@@ -56,6 +56,7 @@ import FestivalAdminPanel from '../components/festival/FestivalAdminPanel';
 import MyGiving from '../components/MyGiving';
 import BoardPlan from '../components/BoardPlan';
 import EmailOptouts from '../components/EmailOptouts';
+import GivingTuesdayStars from '../components/GivingTuesdayStars';
 import { tr, isEs } from '../lib/lang';
 import { formatEventDate } from '../lib/utils';
 import { isFestivalAdmin } from '../lib/festival/types';
@@ -87,6 +88,7 @@ type ViewState =
     | 'game-plays'
     | 'plan-2027'
     | 'email-optouts'
+    | 'gt-stars'
     | 'signups'
     | 'festival'
     | 'games'
@@ -552,6 +554,7 @@ const Dashboard: React.FC = () => {
         { id: 'game-plays', label: 'Game Plays', icon: Gamepad2, role: 'board' },
         { id: 'plan-2027', label: tr('2027 Plan', 'Plan 2027'), icon: ClipboardList, role: 'board' },
         { id: 'email-optouts', label: tr('Email opt-outs', 'Bajas de correo'), icon: MailX, role: 'board' },
+        { id: 'gt-stars', label: tr('GivingTuesday Stars', 'Estrellas de GivingTuesday'), icon: Star, role: 'board' },
         
         // User View (Standard)
         { id: 'my-events', label: 'My Events', icon: Calendar, role: 'user' },
@@ -2768,6 +2771,7 @@ const Dashboard: React.FC = () => {
             case 'game-plays': return renderGamePlaysSection();
             case 'plan-2027': return <BoardPlan />;
             case 'email-optouts': return <EmailOptouts />;
+            case 'gt-stars': return <GivingTuesdayStars />;
             case 'games': return renderGamesGallerySection();
             case 'wheel': return renderWheelSection();
             case 'blockcraft': return renderBlockCraftSection();
