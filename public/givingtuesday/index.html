@@ -65,7 +65,20 @@
   .mosaic .star:nth-of-type(2n) { animation-delay: -1.1s; } .mosaic .star:nth-of-type(3n) { animation-delay: -1.9s; }
   @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.7); } }
   /* Nilu is happy: a little breathing, then every 7 seconds a hop and a wiggle, with hearts from the trunk */
-  .mosaic .nilu { transform-box: fill-box; transform-origin: 50% 100%; animation: niluHappy 7s ease-in-out infinite; }
+  .mosaic .nilu { transform-box: fill-box; transform-origin: 50% 100%; animation: niluHappy 7s ease-in-out infinite; cursor: pointer; }
+  /* tap or click Nilu: a happy dance on demand */
+  .mosaic .nilu.hop { animation: niluHop 1.3s ease-in-out; }
+  .collage:focus-visible { outline: 3px solid var(--cyan); outline-offset: 6px; border-radius: 24px; }
+  @keyframes niluHop {
+    0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+    10% { transform: translateY(0) rotate(0) scale(1.06, .92); }
+    26% { transform: translateY(-10%) rotate(-5deg) scale(.95, 1.06); }
+    40% { transform: translateY(0) rotate(0) scale(1.06, .93); }
+    54% { transform: translateY(-5%) rotate(5deg) scale(1); }
+    66% { transform: translateY(0) rotate(0) scale(1.03, .97); }
+    76% { transform: translateY(0) rotate(-3deg) scale(1); }
+    86% { transform: translateY(0) rotate(3deg) scale(1); }
+  }
   @keyframes niluHappy {
     0%, 52%, 100% { transform: translateY(0) rotate(0) scale(1); }
     26% { transform: translateY(0) rotate(0) scale(1.012, .992); }
@@ -394,7 +407,7 @@
       <p class="gtDate" data-t="gtDate">Tuesday, December 1</p>
       <div class="strip" id="strip"></div>
     </div>
-    <div class="collage" id="collage" role="region">
+    <div class="collage" id="collage" role="button" tabindex="0">
       <svg class="mosaic" id="mosaic" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
     <div class="cta">
@@ -798,7 +811,7 @@
       waText: 'This GivingTuesday I\'m supporting Aaria\'s Blue Elephant. Everything they run is free for families: ',
       tax: 'ABE is a 501(c)(3) nonprofit. Gifts are tax-deductible as the law allows.',
       questions: 'Questions?', ai: '', langBtn: '🌐 Español',
-      collage: 'Photos from our events', close: 'Close', of: 'of',
+      collage: 'Photos from our events', niluTap: 'Tap Nilu for a happy dance', close: 'Close', of: 'of',
       carousel: 'Certificates and news stories', prev: 'Previous', next: 'Next', go: 'Go to slide',
       recH: 'Recognized and in the news', tapRead: 'Tap to read',
       n1: 'Mountain House’s First Special Needs Softball Team Takes 4th at Special Olympics Regionals',
@@ -861,7 +874,7 @@
       waText: 'Este GivingTuesday apoyo a Aaria\'s Blue Elephant. Todo lo que hacen es gratis para las familias: ',
       tax: 'ABE es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos según lo permita la ley.',
       questions: '¿Preguntas?', ai: 'La versión en español fue traducida con IA.', langBtn: '🌐 English',
-      collage: 'Fotos de nuestros eventos', close: 'Cerrar', of: 'de',
+      collage: 'Fotos de nuestros eventos', niluTap: 'Toca a Nilu para que baile de alegría', close: 'Cerrar', of: 'de',
       carousel: 'Certificados y noticias', prev: 'Anterior', next: 'Siguiente', go: 'Ir a la diapositiva',
       recH: 'Reconocidos y en las noticias', tapRead: 'Toca para leer',
       n1: 'Mountain House’s First Special Needs Softball Team Takes 4th at Special Olympics Regionals',
@@ -1053,6 +1066,19 @@
     })(h);
   }
   if (!CALM) setTimeout(function () { hearts(); setInterval(hearts, 7000); }, 4300);
+  // tap, click or press Enter on Nilu: Nilu does a happy dance with a puff of hearts
+  (function () {
+    var nilu = mosaic.querySelector('.nilu'), lastHearts = 0;
+    if (!nilu) return;
+    function dance() {
+      if (CALM) return;
+      nilu.classList.remove('hop'); nilu.getBoundingClientRect(); nilu.classList.add('hop');
+      if (Date.now() - lastHearts > 700) { lastHearts = Date.now(); hearts(); }
+    }
+    nilu.addEventListener('animationend', function (e) { if (e.animationName === 'niluHop') nilu.classList.remove('hop'); });
+    $('collage').addEventListener('click', dance);
+    $('collage').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dance(); } });
+  })();
 
   /* ── background: faint hearts that drift and link up; tap an empty spot for falling hearts ── */
   (function hearts2() {
@@ -1270,7 +1296,7 @@
     document.querySelectorAll('[data-aria]').forEach(function (el) { el.setAttribute('aria-label', t[el.getAttribute('data-aria')] || ''); });
     $('lb').setAttribute('aria-label', t.lbL);
     $('lang').textContent = t.langBtn;
-    $('collage').setAttribute('aria-label', t.collage);
+    $('collage').setAttribute('aria-label', t.collage + '. ' + t.niluTap);
     $('lbX').setAttribute('aria-label', t.close);
     $('lbPrev').setAttribute('aria-label', t.prev); $('lbNext').setAttribute('aria-label', t.next);
     $('mosaic').setAttribute('aria-label', t.collage);
