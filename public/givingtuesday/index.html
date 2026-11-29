@@ -3,19 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>GivingTuesday · Aaria's Blue Elephant</title>
-<meta name="description" content="Everything we run is free for families and run entirely by volunteers. Help keep it that way in 2027.">
+<title>GivingTuesday 2026 · Aaria's Blue Elephant · Autism &amp; neurodiversity nonprofit in Mountain House, CA</title>
+<meta name="description" content="Free, volunteer-run programs for autistic, neurodivergent and special-needs kids and their families in Mountain House and Tracy, CA. Give this GivingTuesday, Dec. 1.">
+<link rel="canonical" href="https://aariasblueelephant.org/givingtuesday/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Aaria's Blue Elephant">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_US">
 <meta property="og:url" content="https://aariasblueelephant.org/givingtuesday/">
 <meta property="og:title" content="GivingTuesday · Aaria's Blue Elephant 💙">
 <meta property="og:description" content="Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.">
 <meta property="og:image" content="https://aariasblueelephant.org/givingtuesday/share.jpg">
+<meta property="og:image:secure_url" content="https://aariasblueelephant.org/givingtuesday/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="#GivingTuesday, Tuesday, December 1. Help keep every program free for families in 2027. Aaria's Blue Elephant: our elephant Nilu made of event photos.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GivingTuesday · Aaria's Blue Elephant 💙">
+<meta name="twitter:description" content="Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.">
+<meta name="twitter:image" content="https://aariasblueelephant.org/givingtuesday/share.jpg">
 <meta name="theme-color" content="#0C4A6E">
 <link rel="icon" href="/favicon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NGO",
+   "@id": "https://aariasblueelephant.org/#org",
+   "name": "Aaria's Blue Elephant",
+   "url": "https://aariasblueelephant.org/",
+   "logo": "https://aariasblueelephant.org/abe-logo-badge.png",
+   "slogan": "Building a New Inclusive World",
+   "description": "Volunteer-run 501(c)(3) nonprofit in Mountain House, California, with free programs for autistic, neurodivergent and special-needs children and their families.",
+   "nonprofitStatus": "Nonprofit501c3",
+   "taxID": "39-4799956",
+   "email": "info@aariasblueelephant.org",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mountain House",
+    "addressRegion": "CA",
+    "postalCode": "95391",
+    "addressCountry": "US"
+   },
+   "areaServed": [
+    "Mountain House, CA",
+    "Tracy, CA",
+    "San Joaquin County, CA"
+   ],
+   "knowsAbout": [
+    "autism",
+    "neurodiversity",
+    "special needs",
+    "inclusion",
+    "sensory-friendly events",
+    "Special Olympics"
+   ],
+   "sameAs": [
+    "https://www.facebook.com/groups/1699307761026480",
+    "https://www.instagram.com/aariasblueelephant/",
+    "https://x.com/AariasBlue",
+    "https://www.youtube.com/@AariasBlueElephant",
+    "https://www.linkedin.com/in/aariasblueelephant/",
+    "https://www.tiktok.com/@aariasblueelephant0"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://aariasblueelephant.org/givingtuesday/",
+   "url": "https://aariasblueelephant.org/givingtuesday/",
+   "name": "GivingTuesday 2026 · Aaria's Blue Elephant",
+   "inLanguage": [
+    "en",
+    "es"
+   ],
+   "about": {
+    "@id": "https://aariasblueelephant.org/#org"
+   },
+   "primaryImageOfPage": "https://aariasblueelephant.org/givingtuesday/share.jpg",
+   "potentialAction": {
+    "@type": "DonateAction",
+    "recipient": {
+     "@id": "https://aariasblueelephant.org/#org"
+    },
+    "target": "https://www.paypal.com/us/fundraiser/charity/5767054"
+   }
+  }
+ ]
+}
+</script>
 <!-- © 2026 Aaria's Blue Elephant · aariasblueelephant.org
      GivingTuesday page: navy banner (GivingTuesday + match, logo, mosaic Nilu), then the
      headline and videos on the left with the donate panel on the right (sticky on tall
@@ -99,7 +176,7 @@
   }
 
   /* on PayPal / Zeffy: Nilu pops up, hops, then zooms away into the distance before the payment page opens */
-  body.gtOver .match, body.gtOver .matchtag, body.gtOver .fine { display: none; }   /* the match is over */
+  body.gtOver .match, body.gtOver .matchtag, body.gtOver .ppfine { display: none; }   /* the match is over */
   .bye { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 24, 44, 0); transition: background .25s ease; pointer-events: none; }
   .bye[hidden] { display: none; }
   .bye.go { background: rgba(8, 24, 44, .93); pointer-events: auto; }
@@ -525,7 +602,7 @@
         <div><b id="daysLeft">–</b><span id="daysLbl"></span></div>
       </div>
       <a class="stretchLink" href="#kerry" data-t="stPanel">🗣️ We hope to bring autistic speaker Dr. Kerry Magro to our April Speaker Series. Watch his message →</a>
-      <p class="fine"><span data-t="paypalFine">PayPal has committed $1 million to match eligible donations to support charities. Beginning on December 1st, eligible donations can be matched up to $250 USD per donor, with each charity eligible to receive up to $10,000 USD in additional matching funds.</span> <a href="https://www.paypal.com/fundraiser/128347937940251433" data-href="ppterms" target="_blank" rel="noopener" data-t="terms">Terms and conditions apply.</a></p>
+      <p class="fine ppfine"><span data-t="paypalFine">PayPal has committed $1 million to match eligible donations to support charities. Beginning on December 1st, eligible donations can be matched up to $250 USD per donor, with each charity eligible to receive up to $10,000 USD in additional matching funds.</span> <a href="https://www.paypal.com/fundraiser/128347937940251433" data-href="ppterms" target="_blank" rel="noopener" data-t="terms">Terms and conditions apply.</a></p>
       <div class="share">
         <span class="t" data-t="shareT">Share</span>
         <a id="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg></a>
@@ -596,6 +673,10 @@
       <figure class="voice" lang="en"><q>I am truly grateful for the wonderful work that Liji and her organization are doing for autistic and special needs children in our community.</q><figcaption class="who"><b>Goli</b> · <span data-t="parent">Parent</span></figcaption></figure>
       <figure class="voice" lang="en"><q>Kids enjoyed so much and so did the parents! As a high-schooler passionate about Inclusion and Awareness, this meant a lot to me!</q><figcaption class="who"><b data-t="hsv">High-school volunteer</b> · <span data-t="egg">Sensory-friendly Easter egg hunt</span></figcaption></figure>
     </div>
+    <section class="aboutUs">
+      <h2 data-t="aboutH">About Aaria's Blue Elephant</h2>
+      <p data-t="aboutP">Aaria’s Blue Elephant is a volunteer-run 501(c)(3) nonprofit based in Mountain House, California, supporting autistic, neurodivergent and special-needs children and their families across Mountain House, Tracy and San Joaquin County. Everything we run is free: Special Olympics youth softball, sensory-friendly community events, parent seminars and webinars, art workshops at local libraries, and the Circle of Friends program in Lammersville schools.</p>
+    </section>
     <p class="fine" data-t="giftsNote">Gift examples show what a gift can do. Every gift goes toward our 2027 programs.</p>
   </main>
 </div>
@@ -801,6 +882,8 @@
       sh1: 'Build-a-snowman Christmas crafts · MH Library', sh2: 'Rock painting workshop · Tracy Library',
       sh3: 'Valentine’s flower-making workshop', sh4: 'Sensory-friendly egg hunt · Wicklund Park', sh5: 'Tracy Celebrates Children · March 2026', sh6: 'Special Olympics Softball Regionals · Sonora 2026',
       stWatch: 'Watch his message', voiceH: 'What families and friends say',
+      aboutH: 'About Aaria’s Blue Elephant',
+      aboutP: 'Aaria’s Blue Elephant is a volunteer-run 501(c)(3) nonprofit based in Mountain House, California, supporting autistic, neurodivergent and special-needs children and their families across Mountain House, Tracy and San Joaquin County. Everything we run is free: Special Olympics youth softball, sensory-friendly community events, parent seminars and webinars, art workshops at local libraries, and the Circle of Friends program in Lammersville schools.',
       stTag: '🗣️ April 2027 · Speaker Series', stH: 'We hope to bring Dr. Kerry Magro to our families',
       st1: 'Dr. Kerry Magro is an autistic professional speaker and author who travels to schools and companies to share his autism journey and the importance of inclusion. He sent a video message for our Inclusion Festival, and he is excited about the possibility of speaking with our community in person during Autism Acceptance Month.',
       st2: 'Our 2027 plan includes an Autism Acceptance Month Speaker Series in April, and we hope Dr. Magro can be part of it. Your GivingTuesday gift supports all of our 2027 programs, including this one. Dates aren’t set yet.',
@@ -864,6 +947,8 @@
       sh1: 'Muñecos de nieve navideños · Biblioteca de MH', sh2: 'Taller de pintura en piedras · Biblioteca de Tracy',
       sh3: 'Taller de flores para San Valentín', sh4: 'Búsqueda de huevos sensorialmente amigable · Wicklund Park', sh5: 'Tracy Celebrates Children · marzo de 2026', sh6: 'Regionales de softbol de Olimpiadas Especiales · Sonora 2026',
       stWatch: 'Mira su mensaje', voiceH: 'Lo que dicen las familias y amigos',
+      aboutH: 'Acerca de Aaria’s Blue Elephant',
+      aboutP: 'Aaria’s Blue Elephant es una organización sin fines de lucro 501(c)(3) dirigida por voluntarios en Mountain House, California, que apoya a niños autistas, neurodivergentes y con necesidades especiales, y a sus familias, en Mountain House, Tracy y el condado de San Joaquín. Todo lo que hacemos es gratis: softbol juvenil de Olimpiadas Especiales, eventos comunitarios sensorialmente amigables, seminarios y webinars para padres, talleres de arte en bibliotecas locales y el programa Circle of Friends en las escuelas de Lammersville.',
       stTag: '🗣️ Abril de 2027 · Charlas', stH: 'Queremos traer al Dr. Kerry Magro a nuestras familias',
       st1: 'El Dr. Kerry Magro es un conferencista profesional autista y autor que visita escuelas y empresas para compartir su experiencia con el autismo y la importancia de la inclusión. Nos envió un mensaje en video para nuestro Inclusion Festival y le entusiasma la posibilidad de hablar en persona con nuestra comunidad durante el Mes de la Aceptación del Autismo.',
       st2: 'Nuestro plan de 2027 incluye las Charlas del Mes de la Aceptación del Autismo en abril, y esperamos que el Dr. Magro participe. Tu donación de GivingTuesday apoya todos nuestros programas de 2027, incluido este. Las fechas aún no están definidas.',
