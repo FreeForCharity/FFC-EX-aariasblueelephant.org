@@ -121,7 +121,7 @@
   /* ── hero: one navy banner. GivingTuesday and the PayPal match on the left, the logo
      in the middle, the mosaic Nilu (photo collage, drawn by the script from PHOTOS) on the other.
      Phones stack it: brand, GivingTuesday, Nilu, match + give. ── */
-  .hero { position: relative; color: #fff; padding: 66px 14px 24px; overflow: hidden;
+  .hero { position: relative; color: #fff; padding: 0 14px 24px; overflow: hidden;
     background: #0b2238 radial-gradient(rgba(255, 255, 255, .08) 1.5px, transparent 1.7px) 0 0 / 18px 18px; }
   .heroIn { max-width: 1200px; margin: 0 auto; display: grid; gap: 16px; grid-template-areas: "brand" "gt" "art" "cta"; }
   .brand { grid-area: brand; display: flex; align-items: center; justify-content: center; gap: 14px; }
@@ -397,7 +397,7 @@
   /* ── laptops: story left, donate panel right and in view ── */
   @media (min-width: 960px) {
     /* laptops: GivingTuesday + match on the left, the logo in the middle, Nilu on the right */
-    .hero { padding: 70px 28px 36px; }
+    .hero { padding: 0 28px 36px; } .hero .stars { margin: 0 -28px 26px; }
     .heroIn { max-width: 1400px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.05fr); grid-template-areas: "gt brand art" "cta brand art";
       column-gap: clamp(36px, 5.5vw, 110px); row-gap: 22px; align-items: center; }
     .brand { flex-direction: column; text-align: center; gap: 14px; } .brandTxt { text-align: center; max-width: 340px; }
@@ -417,6 +417,40 @@
   }
   .skip { position: absolute; left: 12px; top: -60px; z-index: 80; padding: 10px 16px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 900; }
   .skip:focus { top: 12px; }
+  /* ── top ticker (GivingTuesday Stars + news), sharing the bar with the language button ── */
+  .stars { display: flex; align-items: center; gap: 10px; margin: 0 -14px 18px; padding: 8px 10px 8px 12px;
+    background: linear-gradient(90deg, #fff3c4, #ffe08a 30%, #f8cf5c 60%, #ffe9a6); box-shadow: inset 0 -3px 0 #e3a521, 0 6px 18px -10px rgba(0, 0, 0, .6); color: #16255c; }
+  .starsTag { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+    background: #0b2238; color: #FFD43B; font-weight: 900; font-size: .92rem; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .5); white-space: nowrap; }
+  .starsCount { color: #fff; font-weight: 800; font-size: .8rem; }
+  .starsCount:empty { display: none; }
+  .starsTrack { flex: 1; min-width: 0; overflow: hidden; padding: 3px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 95%, transparent); }
+  .starsRow { display: flex; align-items: center; gap: 18px; width: max-content; padding: 0 12px; }
+  .starsRow.scroll { animation: starsMarquee var(--dur, 40s) linear infinite; }
+  .starsTrack:hover .starsRow.scroll, .starsTrack:focus-within .starsRow.scroll, .starsTrack.hold .starsRow.scroll { animation-play-state: paused; }
+  @keyframes starsMarquee { to { transform: translateX(-50%); } }
+  .tk { font-weight: 800; font-size: .95rem; white-space: nowrap; }
+  .tkClock { font-variant-numeric: tabular-nums; }
+  .starChip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px; background: #fff; color: #16255c; cursor: pointer;
+    font-weight: 900; font-size: 1rem; white-space: nowrap; box-shadow: 0 2px 0 #d99a1e, 0 6px 12px -8px rgba(0, 0, 0, .45); user-select: none; }
+  .starChip .e { font-size: 1.08rem; }
+  .starChip.new { animation: starNew 1.6s ease-out 2; }
+  @keyframes starNew { 0% { transform: scale(.6); box-shadow: 0 0 0 0 rgba(255, 212, 59, .9); } 40% { transform: scale(1.12); }
+    100% { transform: scale(1); box-shadow: 0 2px 0 #d99a1e, 0 0 0 12px rgba(255, 212, 59, 0); } }
+  .starsFirst, .starNext { display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 999px; font-weight: 900; text-decoration: none; white-space: nowrap; font-size: .95rem; }
+  .starsFirst { background: #fff; color: #16255c; box-shadow: 0 2px 0 #d99a1e; }
+  .starNext { background: #16255c; color: #FFD43B; }
+  .stars .lang { position: static; flex: none; min-height: 36px; padding: 6px 13px; background: #fff; }
+  /* phones: keep it to one slim line */
+  @media (max-width: 640px) {
+    .stars { gap: 8px; padding: 6px 8px; margin-bottom: 14px; }
+    .starsTag { padding: 6px 9px; } .starsTag .tl, .starsCount { display: none; }
+    .tk, .starsFirst, .starNext { font-size: .85rem; } .starChip { font-size: .9rem; padding: 4px 10px; }
+    .stars .lang { min-height: 32px; padding: 5px 10px; font-size: .78rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .starsTrack { overflow-x: auto; } }
+
   /* ── gold where it matters: the give buttons, the chosen gift, the donate panel ──
      Gentle motion only (a slow shine and glow); all of it stops with prefers-reduced-motion. */
   :root { --foil: linear-gradient(135deg, #fff4b8 0%, #f8d457 24%, #e3a521 50%, #fbe08a 72%, #cf8e12 100%); }
@@ -474,7 +508,14 @@
 
 <a class="skip" href="#panel" data-t="skip">Skip to the donation form</a>
 <header class="hero">
-  <button class="lang" id="lang" type="button"></button>
+  <!-- top ticker: countdown, encouragement, opted-in donor names (Stars) and staff-posted impact news
+       (table gt_stars via Dashboard → GivingTuesday Stars; the public can read the text only). Never amounts.
+       Pauses under the pointer (or for a few seconds after a tap); tapping a name pops hearts. -->
+  <div class="stars" id="stars" role="region" aria-labelledby="starsL">
+    <span class="starsTag"><span aria-hidden="true">🌟</span><span class="tl" id="starsL" data-t="starsL">GivingTuesday Stars</span><span class="starsCount" id="starsCount"></span></span>
+    <div class="starsTrack" id="starsTrack"><div class="starsRow" id="starsRow"><a class="starsFirst" href="#panel" data-t="starsFirst">⭐ Be our first GivingTuesday Star! Give today →</a></div></div>
+    <button class="lang" id="lang" type="button"></button>
+  </div>
   <div class="heroIn">
     <div class="brand">
       <div class="badge"><img src="logo.webp" alt="Aaria's Blue Elephant" width="440" height="440"></div>
@@ -505,6 +546,7 @@
     </div>
   </div>
 </header>
+
 
 <div class="page">
   <!-- big video carousel: left column on laptops (under the headline, so the donate panel stays
@@ -879,6 +921,10 @@
       g250: 'two of these sponsor one Special Olympics sport for the season',
       sponsor: 'Sponsoring a whole sport? A $500 Gold sponsorship sponsors one Special Olympics sport for the season, with your logo.',
       sponsorGo: 'Give it on our Zeffy page →',
+      starsL: 'GivingTuesday Stars', starsFirst: '⭐ Be our first GivingTuesday Star! Give today →', starsThanks: '⭐ Thank you, GivingTuesday Stars:',
+      tkFree: '💙 Everything we run is free for families', tkMatch: '🎁 PayPal matches eligible gifts on Dec. 1, up to $250 per donor, while funds last',
+      tkJersey: '🎽 $20 puts a jersey on a Special Olympics athlete', tkKit: '🧸 $50 gives a child a HERO sensory kit',
+      starsNext: 'Be the next Star →', starsCount: 'N and counting',
       stars: '⭐ Thank you from all of us at Aaria’s Blue Elephant! Want to be celebrated as one of our GivingTuesday Stars? After you give, email us and we’ll thank you publicly, only with your OK:',
       giftsNote: 'Gift examples show what a gift can do. Every gift goes toward our 2027 programs.',
       storyH: 'Our story',
@@ -947,6 +993,10 @@
       g250: 'dos de estas patrocinan un deporte de Olimpiadas Especiales durante la temporada',
       sponsor: '¿Quieres patrocinar un deporte completo? Un patrocinio Oro de $500 patrocina un deporte de Olimpiadas Especiales durante la temporada, con tu logo.',
       sponsorGo: 'Hazlo en nuestra página de Zeffy →',
+      starsL: 'Estrellas de GivingTuesday', starsFirst: '⭐ ¡Sé nuestra primera Estrella de GivingTuesday! Dona hoy →', starsThanks: '⭐ Gracias, Estrellas de GivingTuesday:',
+      tkFree: '💙 Todo lo que hacemos es gratis para las familias', tkMatch: '🎁 PayPal iguala donaciones elegibles el 1 de dic., hasta $250 por donante, mientras haya fondos',
+      tkJersey: '🎽 $20 le da una camiseta a un atleta de Olimpiadas Especiales', tkKit: '🧸 $50 le da a un niño un kit sensorial HERO',
+      starsNext: 'Sé la próxima Estrella →', starsCount: 'N y contando',
       stars: '⭐ ¡Gracias de parte de todos en Aaria’s Blue Elephant! ¿Quieres que te celebremos como una de nuestras Estrellas de GivingTuesday? Después de donar, escríbenos y te agradeceremos públicamente, solo con tu permiso:',
       giftsNote: 'Los ejemplos muestran lo que puede hacer una donación. Cada donación apoya nuestros programas de 2027.',
       storyH: 'Nuestra historia',
@@ -1289,6 +1339,72 @@
     };
   })();
 
+  /* ── top ticker: countdown, encouragement, Stars (opted-in names) and staff-posted news ── */
+  var starsItems = null;   // [{ name, kind: 'star' | 'news' }] from gt_stars
+  function tickClock() {
+    var t = T[lang], now = Date.now();
+    if (now >= END) return '💙 ' + t.stripAfter.replace(/\s*💙$/, '');
+    if (now >= START) return t.stripDuring;
+    var s = Math.floor((START - now) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return '⏳ GivingTuesday · ' + t.stripBefore + ' ' + (d ? d + t.d + ' ' : '') + h + t.h + ' ' + m + t.m;
+  }
+  function starsDraw(fresh) {
+    var t = T[lang], row = $('starsRow'), track = $('starsTrack'), EMO = ['⭐', '💙', '🌟', '🎉', '💛', '🌈', '🐘', '✨'];
+    var stars = (starsItems || []).filter(function (x) { return x.kind !== 'news'; }), news = (starsItems || []).filter(function (x) { return x.kind === 'news'; });
+    $('starsCount').textContent = stars.length >= 10 ? ' · ' + t.starsCount.replace('N', stars.length) : '';
+    row.classList.remove('scroll'); row.innerHTML = '';
+    function txt(cls, text, copy) { var e = document.createElement('span'); e.className = cls; e.textContent = text; if (copy) e.setAttribute('aria-hidden', 'true'); row.appendChild(e); return e; }
+    function link(cls, text, copy) { var a = document.createElement('a'); a.className = cls; a.href = '#panel'; a.textContent = text;
+      if (copy) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; } row.appendChild(a); }
+    function items(copy) {
+      txt('tk tkClock', tickClock(), copy);
+      if (!stars.length) link('starsFirst', t.starsFirst, copy);
+      else {
+        txt('tk', t.starsThanks, copy);
+        stars.forEach(function (x, i) {
+          var c = txt('starChip' + (!copy && fresh && fresh.indexOf(x.kind + '|' + x.name) >= 0 ? ' new' : ''), '', copy);
+          var e = document.createElement('span'); e.className = 'e'; e.setAttribute('aria-hidden', 'true'); e.textContent = EMO[i % EMO.length];
+          c.appendChild(e); c.appendChild(document.createTextNode(x.name));
+        });
+      }
+      news.forEach(function (x) { txt('tk', x.name, copy); });
+      txt('tk', t.tkFree, copy);
+      if (Date.now() < END) txt('tk', t.tkMatch, copy);
+      txt('tk', t.tkJersey, copy); txt('tk', t.tkKit, copy);
+      if (stars.length) link('starNext', t.starsNext, copy);
+    }
+    items(false);
+    // a ticker: loops seamlessly once the content is wider than the bar
+    if (!CALM && row.scrollWidth > track.clientWidth) {
+      var w = row.scrollWidth; items(true);
+      row.style.setProperty('--dur', Math.max(20, w / 60) + 's'); row.classList.add('scroll');
+    }
+  }
+  // touch: a tap holds the ticker still for a few seconds (the mouse pauses it by hovering)
+  $('starsTrack').addEventListener('touchstart', function () {
+    var tr = this; tr.classList.add('hold'); clearTimeout(tr._h); tr._h = setTimeout(function () { tr.classList.remove('hold'); }, 4000);
+  }, { passive: true });
+  (function starsLoad() {
+    var URL_DB = 'https://joclqxgedhdgslxnovxz.supabase.co/rest/v1/gt_stars?select=name,kind,created_at&order=created_at.asc',
+        KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpvY2xxeGdlZGhkZ3NseG5vdnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE4MzA3NzUsImV4cCI6MjA4NzQwNjc3NX0.824zjMOHfPyMXBm5WgvArI-ZzQJgYzddskm7-5y-PSM';   // the site's public (anon) key: it can only read the text
+    function load() {
+      if (document.hidden) return;
+      fetch(URL_DB, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          var items = d.map(function (x) { return { name: String(x.name || '').slice(0, 90), kind: x.kind === 'news' ? 'news' : 'star' }; })
+                       .filter(function (x) { return x.name; });
+          var key = function (x) { return x.kind + '|' + x.name; }, before = starsItems ? starsItems.map(key) : null;
+          var fresh = before ? items.map(key).filter(function (k) { return before.indexOf(k) < 0; }) : [];
+          if (before && items.map(key).join('~') === before.join('~')) return;
+          starsItems = items; starsDraw(fresh);
+          if (fresh.length && !CALM) hearts();   // something new: a puff of hearts from the elephant
+        }).catch(function () {});
+    }
+    load(); setInterval(load, 180000);
+  })();
+
   /* ── PayPal / Zeffy: a short happy send-off, then the payment page opens in this tab
         (immediately, with no animation, for reduced motion or modifier-clicks) ── */
   var bye = $('bye');
@@ -1377,6 +1493,7 @@
   function clock() {
     var t = T[lang], now = Date.now(), strip = $('strip');
     document.body.classList.toggle('gtOver', now >= END);
+    document.querySelectorAll('.tkClock').forEach(function (e) { e.textContent = tickClock(); });
     if (now >= END) { strip.textContent = t.stripAfter; $('daysLeft').textContent = '💙'; $('daysLbl').textContent = t.thanks; return; }
     if (now >= START) { strip.textContent = t.stripDuring; $('daysLeft').textContent = '🎉'; $('daysLbl').textContent = t.today; return; }
     var s = Math.floor((START - now) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
@@ -1417,7 +1534,7 @@
     document.querySelectorAll('#vtrack video').forEach(function (mv) {   // captions follow the page language
       for (var q = 0; q < mv.textTracks.length; q++) mv.textTracks[q].mode = mv.textTracks[q].language === lang ? 'showing' : 'hidden';
     });
-    showPicked(); clock(); mark(); vmark();
+    showPicked(); clock(); mark(); vmark(); starsDraw();
   }
 
   $('lang').addEventListener('click', function () {
