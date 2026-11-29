@@ -589,15 +589,9 @@
         </div>
         <div class="vslide vshort" style="--bg:url('yt_UTL8jdC-XCY.webp')">
           <!-- excerpt from Dr. Tharoor's message to our Inclusion Festival (the full message is on /videos) -->
-          <button class="video" type="button" data-yt="UTL8jdC-XCY" data-play="thLen" data-short
+          <button class="video" type="button" data-yt="UTL8jdC-XCY" data-play="thLen" data-short data-cc
             style="background-image:url('yt_UTL8jdC-XCY.webp')"><span class="play" aria-hidden="true"></span></button>
           <span class="vt" data-t="thLen">Dr. Shashi Tharoor on inclusion · from his message to our Inclusion Festival</span>
-        </div>
-        <div class="vslide">
-          <button class="video" type="button" data-yt="RU19wqmEDW4" data-play="ceoLen"
-            style="background-image:url('yt_RU19wqmEDW4.webp')">
-            <span class="vt" data-t="ceoLen">A word from our founder</span><span class="play" aria-hidden="true"></span>
-          </button>
         </div>
         <div class="vslide vshort" style="--bg:url('yt_HIgooH0_Dgs.webp')">
           <button class="video" type="button" data-yt="HIgooH0_Dgs" data-play="sh6" data-short
@@ -889,7 +883,7 @@
       planLink: 'See our 2027 plan →',
       vidsH: 'Watch', filmLen: 'How Aaria’s Blue Elephant began · AI-dramatized, inspired by real events · 1 min', playFilm: 'Play: How Aaria’s Blue Elephant began, an AI-dramatized retelling inspired by real events (1 minute)',
       thLen: 'Dr. Shashi Tharoor on inclusion · from his message to our Inclusion Festival',
-      ceoLen: 'A word from our founder', playV: 'Play the video: ',
+      playV: 'Play the video: ',
       sh1: 'Build-a-snowman Christmas crafts · MH Library', sh2: 'Rock painting workshop · Tracy Library',
       sh3: 'Valentine’s flower-making workshop', sh4: 'Sensory-friendly egg hunt · Wicklund Park', sh6: 'Special Olympics Softball Regionals · Sonora 2026',
       stWatch: 'Watch his message', voiceH: 'What families and friends say',
@@ -961,7 +955,7 @@
       planLink: 'Ver nuestro plan 2027 →',
       vidsH: 'Mira', filmLen: 'Cómo empezó Aaria’s Blue Elephant · dramatización con IA, inspirada en hechos reales · 1 min', playFilm: 'Reproducir: Cómo empezó Aaria’s Blue Elephant, una dramatización hecha con IA inspirada en hechos reales (1 minuto)',
       thLen: 'Dr. Shashi Tharoor sobre la inclusión · de su mensaje para nuestro Inclusion Festival',
-      ceoLen: 'Unas palabras de nuestra fundadora', playV: 'Reproducir el video: ',
+      playV: 'Reproducir el video: ',
       sh1: 'Muñecos de nieve navideños · Biblioteca de MH', sh2: 'Taller de pintura en piedras · Biblioteca de Tracy',
       sh3: 'Taller de flores para San Valentín', sh4: 'Búsqueda de huevos sensorialmente amigable · Wicklund Park', sh6: 'Regionales de softbol de Olimpiadas Especiales · Sonora 2026',
       stWatch: 'Mira su mensaje', voiceH: 'Lo que dicen las familias y amigos',
@@ -1489,7 +1483,9 @@
       var f = document.createElement('iframe');
       // a video can have its own Spanish upload (data-yt-es) for Spanish visitors
       var yid = (lang === 'es' && v.getAttribute('data-yt-es')) || v.getAttribute('data-yt');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&playsinline=1';
+      // data-cc: turn YouTube captions on in the page language (videos whose captions aren't burned in)
+      var cc = v.hasAttribute('data-cc') ? '&cc_load_policy=1&cc_lang_pref=' + lang + '&hl=' + lang : '';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&playsinline=1' + cc;
       f.title = T[lang][v.getAttribute('data-play')] || 'YouTube';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       box.appendChild(f);
