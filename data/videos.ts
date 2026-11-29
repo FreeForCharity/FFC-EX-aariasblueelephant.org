@@ -18,7 +18,7 @@ export const FEATURED_VIDEO: VideoItem = {
 };
 
 export const MESSAGE_VIDEOS: VideoItem[] = [
-    { id: 'RU19wqmEDW4', title: tr('A word from our CEO', 'Unas palabras de nuestra directora ejecutiva') },
+    { id: 'RU19wqmEDW4', title: tr('A word from our founder', 'Unas palabras de nuestra fundadora') },
 ];
 
 export const WEBINAR_VIDEOS: VideoItem[] = [
