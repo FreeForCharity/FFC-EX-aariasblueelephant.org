@@ -106,7 +106,7 @@
   :root { --ink: #16255c; --ink2: #34457e; --navy: #0C4A6E; --navy2: #082f49; --cyan: #00AEEF; --sky: #e0f2fe;
           --gold: #F5C542; --amber: #F2AE3F; --pp: #FFC439; --muted: #64748b; --line: #e2e8f0; }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: #fff; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: #fff; scroll-padding-top: 64px; }
   body { margin: 0; color: var(--ink); line-height: 1.55; background: transparent;
     font-family: ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, "Segoe UI", system-ui, sans-serif; }
   a { color: inherit; }
@@ -121,7 +121,7 @@
   /* ── hero: one navy banner. GivingTuesday and the PayPal match on the left, the logo
      in the middle, the mosaic Nilu (photo collage, drawn by the script from PHOTOS) on the other.
      Phones stack it: brand, GivingTuesday, Nilu, match + give. ── */
-  .hero { position: relative; color: #fff; padding: 0 14px 24px; overflow: hidden;
+  .hero { position: relative; color: #fff; padding: 18px 14px 24px; overflow: hidden;
     background: #0b2238 radial-gradient(rgba(255, 255, 255, .08) 1.5px, transparent 1.7px) 0 0 / 18px 18px; }
   .heroIn { max-width: 1200px; margin: 0 auto; display: grid; gap: 16px; grid-template-areas: "brand" "gt" "art" "cta"; }
   .brand { grid-area: brand; display: flex; align-items: center; justify-content: center; gap: 14px; }
@@ -133,7 +133,11 @@
   .gtName span { color: #FFD43B; }
   .gtDate { margin: 6px 0 10px; font-size: 1.15rem; font-weight: 800; color: #bfe3ff; }
   .collage { grid-area: art; position: relative; min-width: 0; }
-  .mosaic { display: block; width: 100%; max-width: 760px; margin: 0 auto; overflow: visible; }
+  .mosaic { display: block; width: 100%; max-width: 760px; margin: 0 auto; overflow: visible;
+    transform: perspective(1100px) rotateX(var(--rx, 3deg)) rotateY(var(--ry, -4deg)); transition: transform .5s ease-out; }
+  .lookCloser { text-wrap: balance; margin: 6px auto 0; width: fit-content; max-width: 92%; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); color: #fff; font-weight: 800; font-size: .88rem; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .mosaic { transform: none; } }
   .mosaic .sticker, .byeNilu .sticker { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)); }
   /* the photos in Nilu are deliberately small, low-resolution and not clickable: no zoom,
      no photo gallery, so people are hard to recognize (AJ, Nov 28, 2026). The lightbox
@@ -329,7 +333,7 @@
   .vshort::before { background-image: var(--bg); }
   .vshort .video { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: auto; height: 100%; aspect-ratio: 9 / 16; }
   .kerryV video { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; aspect-ratio: 9 / 16; background: #000; }
-  @media (max-width: 639px) { .vslide { aspect-ratio: 1 / 1; } }
+  @media (max-width: 639px) { .vslide { aspect-ratio: 3 / 4; max-height: calc(100svh - 150px); } }   /* most videos are vertical Shorts */
   .kerryV .vt, .vshort .vt { position: absolute; left: 14px; right: 14px; top: 12px; z-index: 2; color: #fff; font-weight: 800; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
   .vcar .arrow { top: 50%; }
 
@@ -354,7 +358,7 @@
     box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow .12s ease, transform .12s ease; display: flex; flex-direction: column; }
   .amt img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
   /* short laptop screens: a slimmer photo so the PayPal button stays in view */
-  @media (min-width: 960px) and (max-height: 820px) { .amt img { aspect-ratio: 5 / 2; } }
+  @media (min-width: 960px) and (max-height: 820px) { .amt img { aspect-ratio: 3 / 1; } }
   .amt .v { padding: 6px 10px 0; font-size: 1.35rem; font-weight: 900; color: var(--navy); }
   .amt .d { padding: 0 10px 10px; font-size: .78rem; color: var(--ink2); line-height: 1.3; }
   .amt.on { box-shadow: inset 0 0 0 3px var(--navy), 0 10px 20px -14px rgba(12, 74, 110, .8); transform: translateY(-1px); }
@@ -401,7 +405,7 @@
   /* ── laptops: story left, donate panel right and in view ── */
   @media (min-width: 960px) {
     /* laptops: GivingTuesday + match on the left, the logo in the middle, Nilu on the right */
-    .hero { padding: 0 28px 36px; } .hero .stars { margin: 0 -28px 26px; }
+    .hero { padding: 26px 28px 36px; }
     .heroIn { max-width: 1400px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.05fr); grid-template-areas: "gt brand art" "cta brand art";
       column-gap: clamp(36px, 5.5vw, 110px); row-gap: 22px; align-items: center; }
     .brand { flex-direction: column; text-align: center; gap: 14px; } .brandTxt { text-align: center; max-width: 340px; }
@@ -410,10 +414,13 @@
     .gt { text-align: left; align-self: end; } .gtName { font-size: clamp(2.6rem, 3.9vw, 3.8rem); }
     .cta { justify-items: start; align-self: start; } .ctaRow { justify-content: flex-start; }
     .mosaic { max-height: 540px; }
-    .page { grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "head aside" "vids aside" "main aside"; gap: 8px 40px; padding-top: 32px; }
+    .page { grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "head aside" "vids aside" "main aside"; gap: 8px 40px; padding-top: 32px; max-width: 1340px; }  /* wider, so the video carousel is big */
+    .main { max-width: 800px; }  /* keep reading lines comfortable */
+
     .vids { margin: 4px 0 10px; max-width: none; }
+    .vslide { aspect-ratio: 4 / 3; max-height: calc(100vh - 110px); }   /* taller box: most videos are vertical Shorts */
     .head { grid-area: head; } .main { grid-area: main; } .aside { grid-area: aside; }
-    .aside .panel { position: sticky; top: 16px; }
+    .aside .panel { position: sticky; top: 70px; }
     h1 { font-size: 2.3rem; }
     .voices { grid-template-columns: 1fr 1fr; }
     .sticky { display: none; }
@@ -422,7 +429,7 @@
   .skip { position: absolute; left: 12px; top: -60px; z-index: 80; padding: 10px 16px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 900; }
   .skip:focus { top: 12px; }
   /* ── top ticker (GivingTuesday Stars + news), sharing the bar with the language button ── */
-  .stars { display: flex; align-items: center; gap: 10px; margin: 0 -14px 18px; padding: 8px 10px 8px 12px;
+  .stars { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 10px 8px 12px;
     background: linear-gradient(90deg, #fff3c4, #ffe08a 30%, #f8cf5c 60%, #ffe9a6); box-shadow: inset 0 -3px 0 #e3a521, 0 6px 18px -10px rgba(0, 0, 0, .6); color: #16255c; }
   .starsTag { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
     background: #0b2238; color: #FFD43B; font-weight: 900; font-size: .92rem; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .5); white-space: nowrap; }
@@ -445,10 +452,15 @@
   .starsFirst, .starNext { display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 999px; font-weight: 900; text-decoration: none; white-space: nowrap; font-size: .95rem; }
   .starsFirst { background: #fff; color: #16255c; box-shadow: 0 2px 0 #d99a1e; }
   .starNext { background: #16255c; color: #FFD43B; }
+  .starsGive { display: none; flex: none; align-items: center; min-height: 38px; padding: 6px 18px; border-radius: 999px; background: #16255c; color: #fff;
+    font-weight: 900; font-size: .98rem; text-decoration: none; white-space: nowrap; box-shadow: 0 3px 0 #0b1538, 0 8px 16px -8px rgba(0, 0, 0, .6); }
+  .starsGive:hover, .starsGive:focus-visible { background: #0b2238; color: #FFD43B; }
+  @media (min-width: 960px) { .starsGive { display: inline-flex; } }
   .stars .lang { position: static; flex: none; min-height: 36px; padding: 6px 13px; background: #fff; }
   /* phones: keep it to one slim line */
   @media (max-width: 640px) {
-    .stars { gap: 8px; padding: 6px 8px; margin-bottom: 14px; }
+    .stars { gap: 8px; padding: 6px 8px; }
+    .hero { padding-top: 14px; }
     .starsTag { padding: 6px 9px; } .starsTag .tl, .starsCount { display: none; }
     .tk, .starsFirst, .starNext { font-size: .85rem; } .starChip { font-size: .9rem; padding: 4px 10px; }
     .stars .lang { min-height: 32px; padding: 5px 10px; font-size: .78rem; }
@@ -506,20 +518,28 @@
     .brandTxt { max-width: 220px; } .badge { width: 140px; height: 140px; padding: 7px; }
     .hero .tag { font-size: .95rem; }
   }
+  /* short laptop screens (pinned ribbon on top): keep the PayPal button in view; the ribbon's Give now does the pointing */
+  @media (min-width: 960px) and (max-height: 820px) {
+    .panel .pointer { display: none; }
+    .panel .matchtag { padding: 7px 10px; }
+    .panel .lbl { margin-top: 6px; }
+  }
 </style>
 </head>
 <body>
 
 <a class="skip" href="#panel" data-t="skip">Skip to the donation form</a>
-<header class="hero">
   <!-- top ticker: countdown, encouragement, opted-in donor names (Stars) and staff-posted impact news
        (table gt_stars via Dashboard → GivingTuesday Stars; the public can read the text only). Never amounts.
+       Stays pinned to the top while scrolling, with a Give now button on laptops (phones have the PayPal bar at the bottom).
        Pauses under the pointer (or for a few seconds after a tap); tapping a name pops hearts. -->
   <div class="stars" id="stars" role="region" aria-labelledby="starsL">
     <span class="starsTag"><span aria-hidden="true">🌟</span><span class="tl" id="starsL" data-t="starsL">GivingTuesday Stars</span><span class="starsCount" id="starsCount"></span></span>
     <div class="starsTrack" id="starsTrack"><div class="starsRow" id="starsRow"><a class="starsFirst" href="#panel" data-t="starsFirst">⭐ Be our first GivingTuesday Star! Give today →</a></div></div>
+    <a class="starsGive" href="#panel" data-t="giveNow">💙 Give now</a>
     <button class="lang" id="lang" type="button"></button>
   </div>
+<header class="hero">
   <div class="heroIn">
     <div class="brand">
       <div class="badge"><img src="logo.webp" alt="Aaria's Blue Elephant" width="440" height="440"></div>
@@ -536,6 +556,7 @@
     </div>
     <div class="collage" id="collage" role="button" tabindex="0">
       <svg class="mosaic" id="mosaic" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+      <p class="lookCloser" data-t="lookCloser">🔍 Look closer: our celebrations, from a sensory‑friendly egg hunt to the Inclusion Festival</p>
     </div>
     <div class="cta">
       <a class="match" href="#panel"><span class="mi" aria-hidden="true">🎁</span><span><b data-t="matchHead">We’re eligible for PayPal’s GivingTuesday match</b><small data-t="matchSub">On Dec. 1, give with PayPal and your gift may be matched (up to $250 per donor, while funds last). Give early!</small></span></a>
@@ -560,11 +581,11 @@
     <h2 class="vidsH" data-t="vidsH">Watch</h2>
     <div class="car vcar" id="vcar" role="region" aria-roledescription="carousel">
       <div class="track" id="vtrack">
-        <div class="vslide">
-          <button class="video" type="button" data-yt="K94hJg93mBQ" data-play="filmLen"
-            style="background-image:url('yt_K94hJg93mBQ.webp')">
-            <span class="vt" data-t="filmLen">How Aaria’s Blue Elephant began: an AI-dramatized retelling, inspired by real events · 2 min</span><span class="play" aria-hidden="true"></span>
-          </button>
+        <div class="vslide vshort" style="--bg:url('story60_en.webp')">
+          <!-- 60-second vertical cut of our AI-dramatized story (EN + ES uploads; Spanish visitors get the Spanish one) -->
+          <button class="video" type="button" data-yt="WUVUrEdEJzg" data-yt-es="sYGoEsfU-rg" data-play="filmLen" data-short data-cover-es="story60_es.webp"
+            style="background-image:url('story60_en.webp')"><span class="play" aria-hidden="true"></span></button>
+          <span class="vt" data-t="filmLen">How Aaria’s Blue Elephant began · AI-dramatized, inspired by real events · 1 min</span>
         </div>
         <div class="vslide vshort" style="--bg:url('yt_UTL8jdC-XCY.webp')">
           <!-- excerpt from Dr. Tharoor's message to our Inclusion Festival (the full message is on /videos) -->
@@ -768,7 +789,7 @@
   var START = Date.parse('2026-12-01T00:00:00-08:00'), END = Date.parse('2026-12-02T00:00:00-08:00');   // Pacific time
 
   /* The collage: Nilu (our elephant from the Thanksgiving card) filled with
-     small 40-unit colored tiles, with 117 photos from our event albums set in as
+     small 40-unit colored tiles, with 50 photos from our event albums set in as
      multi-tile pieces (groups wider, singles 2x2), and colored tiles in the gaps
      and on the tiles touching the eyes and blush. Nilu's own lines, eyes and cheeks are drawn
      on top (nilu_lines.webp); nilu_mask.png is the shape. cell = [column, row,
@@ -776,123 +797,56 @@
      The m*.webp files are deliberately tiny (26px per 40-unit cell) and not clickable.
      Everyone pictured gave consent (AJ, Nov 2026); never name a child. */
   var PHOTOS = [
-    { f: 'm001.webp', cell: [10, 3, 3, 2] },   // a5_141
-    { f: 'm002.webp', cell: [21, 3, 3, 2] },   // a4_095
-    { f: 'm003.webp', cell: [24, 3, 3, 2] },   // a7_290
-    { f: 'm004.webp', cell: [6, 4, 3, 2] },   // a5_234
-    { f: 'm005.webp', cell: [18, 4, 3, 2] },   // a5_121
-    { f: 'm006.webp', cell: [11, 5, 3, 2] },   // a1_002
-    { f: 'm007.webp', cell: [14, 5, 2, 2] },   // a6_273
-    { f: 'm008.webp', cell: [22, 5, 3, 2] },   // a5_225
-    { f: 'm009.webp', cell: [25, 5, 3, 2] },   // a5_144
-    { f: 'm010.webp', cell: [28, 5, 3, 2] },   // a7_282
-    { f: 'm011.webp', cell: [7, 6, 3, 2] },   // a5_180
-    { f: 'm012.webp', cell: [16, 6, 3, 2] },   // a5_125
-    { f: 'm013.webp', cell: [19, 6, 3, 2] },   // a7_288
-    { f: 'm014.webp', cell: [4, 7, 3, 2] },   // a5_131
-    { f: 'm015.webp', cell: [10, 7, 3, 2] },   // a1_049
-    { f: 'm016.webp', cell: [13, 7, 3, 2] },   // a5_124
-    { f: 'm017.webp', cell: [22, 7, 3, 2] },   // a3_081
-    { f: 'm018.webp', cell: [25, 7, 3, 2] },   // a2_067
-    { f: 'm019.webp', cell: [29, 7, 3, 2] },   // a6_263
-    { f: 'm020.webp', cell: [7, 8, 3, 2] },   // a5_213
-    { f: 'm021.webp', cell: [16, 8, 3, 2] },   // a5_258
-    { f: 'm022.webp', cell: [19, 8, 3, 2] },   // a4_090
-    { f: 'm023.webp', cell: [12, 9, 3, 2] },   // a2_073
-    { f: 'm024.webp', cell: [22, 9, 2, 2] },   // a5_192
-    { f: 'm025.webp', cell: [24, 9, 3, 2] },   // a5_255
-    { f: 'm026.webp', cell: [28, 9, 3, 2] },   // a5_243
-    { f: 'm027.webp', cell: [36, 9, 3, 2] },   // a5_139
-    { f: 'm028.webp', cell: [3, 10, 3, 2] },   // a5_259
-    { f: 'm029.webp', cell: [6, 10, 6, 4] },   // a5_122
-    { f: 'm030.webp', cell: [15, 10, 3, 2] },   // a3_078
-    { f: 'm031.webp', cell: [18, 10, 3, 2] },   // a6_265
-    { f: 'm032.webp', cell: [27, 11, 3, 2] },   // a5_236
-    { f: 'm033.webp', cell: [37, 11, 3, 2] },   // a4_088
-    { f: 'm034.webp', cell: [4, 12, 2, 2] },   // a1_004
-    { f: 'm035.webp', cell: [12, 12, 3, 2] },   // a5_231
-    { f: 'm036.webp', cell: [16, 12, 3, 2] },   // a7_297
-    { f: 'm037.webp', cell: [27, 13, 3, 2] },   // a1_057
-    { f: 'm038.webp', cell: [36, 13, 3, 2] },   // a5_242
-    { f: 'm039.webp', cell: [6, 14, 3, 2] },   // a5_137
-    { f: 'm040.webp', cell: [9, 14, 3, 2] },   // a5_222
-    { f: 'm041.webp', cell: [13, 14, 3, 2] },   // a5_214
-    { f: 'm042.webp', cell: [17, 14, 3, 2] },   // a5_145
-    { f: 'm043.webp', cell: [28, 15, 3, 2] },   // a7_283
-    { f: 'm044.webp', cell: [36, 15, 3, 2] },   // a7_291
-    { f: 'm045.webp', cell: [8, 16, 3, 2] },   // a7_286
-    { f: 'm046.webp', cell: [11, 16, 3, 2] },   // a1_001
-    { f: 'm047.webp', cell: [14, 16, 3, 2] },   // a7_296
-    { f: 'm048.webp', cell: [17, 16, 2, 2] },   // a5_153
-    { f: 'm049.webp', cell: [25, 16, 3, 2] },   // a4_093
-    { f: 'm050.webp', cell: [28, 17, 3, 2] },   // a5_247
-    { f: 'm051.webp', cell: [32, 17, 3, 2] },   // a4_094
-    { f: 'm052.webp', cell: [35, 17, 3, 2] },   // a5_245
-    { f: 'm053.webp', cell: [7, 18, 3, 2] },   // a5_224
-    { f: 'm054.webp', cell: [10, 18, 3, 2] },   // a6_266
-    { f: 'm055.webp', cell: [13, 18, 3, 2] },   // a5_133
-    { f: 'm056.webp', cell: [16, 18, 3, 2] },   // a4_089
-    { f: 'm057.webp', cell: [25, 18, 3, 2] },   // a4_091
-    { f: 'm058.webp', cell: [29, 19, 3, 2] },   // a5_215
-    { f: 'm059.webp', cell: [32, 19, 3, 2] },   // a5_230
-    { f: 'm060.webp', cell: [5, 20, 3, 2] },   // a5_136
-    { f: 'm061.webp', cell: [8, 20, 3, 2] },   // a5_135
-    { f: 'm062.webp', cell: [12, 20, 3, 2] },   // a5_126
-    { f: 'm063.webp', cell: [16, 20, 3, 2] },   // a5_217
-    { f: 'm064.webp', cell: [19, 20, 3, 2] },   // a5_237
-    { f: 'm065.webp', cell: [23, 20, 3, 2] },   // a1_012
-    { f: 'm066.webp', cell: [26, 20, 3, 2] },   // a1_048
-    { f: 'm067.webp', cell: [0, 21, 3, 2] },   // a5_218
-    { f: 'm068.webp', cell: [29, 21, 2, 2] },   // a5_191
-    { f: 'm069.webp', cell: [5, 22, 3, 2] },   // a3_083
-    { f: 'm070.webp', cell: [10, 22, 3, 2] },   // a5_143
-    { f: 'm071.webp', cell: [14, 22, 3, 2] },   // a7_289
-    { f: 'm072.webp', cell: [18, 22, 3, 2] },   // a5_140
-    { f: 'm073.webp', cell: [21, 22, 3, 2] },   // a5_179
-    { f: 'm074.webp', cell: [24, 22, 2, 2] },   // a5_166
-    { f: 'm075.webp', cell: [26, 22, 3, 2] },   // a5_216
-    { f: 'm076.webp', cell: [6, 24, 5, 4] },   // a1_010
-    { f: 'm077.webp', cell: [11, 24, 2, 2] },   // a2_071
-    { f: 'm078.webp', cell: [13, 24, 5, 3] },   // a6_264
-    { f: 'm079.webp', cell: [18, 24, 3, 2] },   // a5_252
-    { f: 'm080.webp', cell: [21, 24, 3, 2] },   // a6_271
-    { f: 'm081.webp', cell: [26, 24, 3, 2] },   // a5_123
-    { f: 'm082.webp', cell: [24, 25, 2, 2] },   // a5_183
-    { f: 'm083.webp', cell: [11, 26, 2, 2] },   // a5_156
-    { f: 'm084.webp', cell: [18, 26, 2, 2] },   // a2_074
-    { f: 'm085.webp', cell: [21, 26, 2, 2] },   // a4_084
-    { f: 'm086.webp', cell: [27, 26, 2, 2] },   // a6_262
-    { f: 'm087.webp', cell: [14, 27, 2, 2] },   // a7_299
-    { f: 'm088.webp', cell: [16, 27, 2, 2] },   // a1_007
-    { f: 'm089.webp', cell: [23, 27, 2, 2] },   // a7_298
-    { f: 'm090.webp', cell: [25, 27, 2, 2] },   // a1_062
-    { f: 'm091.webp', cell: [6, 28, 2, 2] },   // a4_086
-    { f: 'm092.webp', cell: [8, 28, 2, 2] },   // a2_066
-    { f: 'm093.webp', cell: [11, 28, 2, 2] },   // a6_267
-    { f: 'm094.webp', cell: [19, 28, 2, 2] },   // a3_077
-    { f: 'm095.webp', cell: [21, 28, 2, 2] },   // a5_134
-    { f: 'm096.webp', cell: [27, 28, 2, 2] },   // a7_292
-    { f: 'm097.webp', cell: [13, 29, 2, 2] },   // a5_186
-    { f: 'm098.webp', cell: [15, 29, 2, 2] },   // a5_241
-    { f: 'm099.webp', cell: [17, 29, 2, 2] },   // a1_039
-    { f: 'm100.webp', cell: [24, 29, 2, 2] },   // a2_072
-    { f: 'm101.webp', cell: [6, 30, 2, 2] },   // a6_269
-    { f: 'm102.webp', cell: [8, 30, 2, 2] },   // a5_244
-    { f: 'm103.webp', cell: [10, 30, 2, 2] },   // a5_201
-    { f: 'm104.webp', cell: [19, 30, 2, 2] },   // a1_040
-    { f: 'm105.webp', cell: [22, 30, 2, 2] },   // a5_250
-    { f: 'm106.webp', cell: [27, 30, 2, 2] },   // a5_210
-    { f: 'm107.webp', cell: [12, 31, 2, 2] },   // a5_157
-    { f: 'm108.webp', cell: [14, 31, 2, 2] },   // a4_087
-    { f: 'm109.webp', cell: [17, 31, 2, 2] },   // a5_209
-    { f: 'm110.webp', cell: [25, 31, 2, 2] },   // a7_280
-    { f: 'm111.webp', cell: [6, 32, 2, 2] },   // a5_182
-    { f: 'm112.webp', cell: [8, 32, 2, 2] },   // a5_152
-    { f: 'm113.webp', cell: [10, 32, 2, 2] },   // a5_146
-    { f: 'm114.webp', cell: [20, 32, 2, 2] },   // a5_154
-    { f: 'm115.webp', cell: [22, 32, 2, 2] },   // a5_170
-    { f: 'm116.webp', cell: [27, 32, 2, 2] },   // a1_006
-    { f: 'm117.webp', cell: [18, 33, 2, 2] },   // a1_011
+    { f: 'm001.webp', cell: [8, 3, 4, 3] },   // a1_048
+    { f: 'm002.webp', cell: [22, 3, 4, 3] },   // a4_094
+    { f: 'm003.webp', cell: [18, 4, 4, 3] },   // a7_286
+    { f: 'm004.webp', cell: [13, 5, 4, 3] },   // a7_288
+    { f: 'm005.webp', cell: [27, 5, 4, 3] },   // a5_217
+    { f: 'm006.webp', cell: [5, 6, 4, 3] },   // a4_089
+    { f: 'm007.webp', cell: [9, 6, 4, 3] },   // a1_058
+    { f: 'm008.webp', cell: [22, 6, 4, 3] },   // a6_271
+    { f: 'm009.webp', cell: [17, 7, 4, 3] },   // a1_001
+    { f: 'm010.webp', cell: [27, 8, 4, 3] },   // a1_012
+    { f: 'm011.webp', cell: [13, 9, 4, 3] },   // a7_283
+    { f: 'm012.webp', cell: [37, 9, 3, 3] },   // a4_085
+    { f: 'm013.webp', cell: [6, 10, 6, 4] },   // a3_083
+    { f: 'm014.webp', cell: [17, 10, 3, 3] },   // a2_071
+    { f: 'm015.webp', cell: [26, 11, 4, 3] },   // a5_122
+    { f: 'm016.webp', cell: [13, 12, 4, 3] },   // a3_081
+    { f: 'm017.webp', cell: [36, 12, 4, 3] },   // a4_088
+    { f: 'm018.webp', cell: [6, 14, 4, 3] },   // a5_135
+    { f: 'm019.webp', cell: [26, 14, 4, 3] },   // a2_073
+    { f: 'm020.webp', cell: [10, 15, 4, 3] },   // a2_067
+    { f: 'm021.webp', cell: [15, 15, 4, 3] },   // a3_078
+    { f: 'm022.webp', cell: [7, 17, 3, 3] },   // a1_039
+    { f: 'm023.webp', cell: [25, 17, 3, 3] },   // a7_298
+    { f: 'm024.webp', cell: [28, 17, 4, 3] },   // a2_074
+    { f: 'm025.webp', cell: [33, 17, 4, 3] },   // a6_265
+    { f: 'm026.webp', cell: [11, 18, 4, 3] },   // a5_179
+    { f: 'm027.webp', cell: [15, 18, 3, 3] },   // a7_294
+    { f: 'm028.webp', cell: [18, 19, 3, 3] },   // a6_267
+    { f: 'm029.webp', cell: [5, 20, 3, 3] },   // a5_174
+    { f: 'm030.webp', cell: [8, 20, 3, 3] },   // a2_069
+    { f: 'm031.webp', cell: [22, 20, 3, 3] },   // a1_062
+    { f: 'm032.webp', cell: [25, 20, 3, 3] },   // a6_268
+    { f: 'm033.webp', cell: [28, 20, 3, 3] },   // a1_040
+    { f: 'm034.webp', cell: [1, 21, 2, 2] },   // a6_266
+    { f: 'm035.webp', cell: [11, 21, 3, 3] },   // a3_082
+    { f: 'm036.webp', cell: [18, 22, 3, 3] },   // a4_084
+    { f: 'm037.webp', cell: [22, 23, 3, 3] },   // a5_202
+    { f: 'm038.webp', cell: [26, 23, 3, 3] },   // a1_006
+    { f: 'm039.webp', cell: [6, 24, 5, 4] },   // a1_010
+    { f: 'm040.webp', cell: [13, 24, 5, 3] },   // a6_264
+    { f: 'm041.webp', cell: [19, 25, 3, 3] },   // a5_131
+    { f: 'm042.webp', cell: [24, 26, 3, 3] },   // a1_013
+    { f: 'm043.webp', cell: [12, 27, 3, 3] },   // a3_077
+    { f: 'm044.webp', cell: [16, 27, 3, 3] },   // a2_070
+    { f: 'm045.webp', cell: [6, 28, 4, 3] },   // a1_033
+    { f: 'm046.webp', cell: [19, 29, 4, 3] },   // a4_091
+    { f: 'm047.webp', cell: [11, 30, 3, 3] },   // a6_270
+    { f: 'm048.webp', cell: [15, 30, 2, 2] },   // a1_053
+    { f: 'm049.webp', cell: [24, 30, 4, 3] },   // a1_042
+    { f: 'm050.webp', cell: [7, 32, 3, 2] },   // a2_076
   ];
 
   var T = {
@@ -933,7 +887,7 @@
       c1: 'Special Olympics juniors', c2: 'Family hikes', c3: 'Beach days', c4: 'Camping', c5: 'Family picnic', c6: 'Circle of Friends',
       c7: 'Parent seminars', c8: 'Sensory art', c9: 'HERO sensory kits', c10: 'Community celebrations',
       planLink: 'See our 2027 plan →',
-      vidsH: 'Watch', filmLen: 'How Aaria’s Blue Elephant began: an AI-dramatized retelling, inspired by real events · 2 min', playFilm: 'Play: How Aaria’s Blue Elephant began, an AI-dramatized retelling inspired by real events (2 minutes)',
+      vidsH: 'Watch', filmLen: 'How Aaria’s Blue Elephant began · AI-dramatized, inspired by real events · 1 min', playFilm: 'Play: How Aaria’s Blue Elephant began, an AI-dramatized retelling inspired by real events (1 minute)',
       thLen: 'Dr. Shashi Tharoor on inclusion · from his message to our Inclusion Festival',
       ceoLen: 'A word from our founder', playV: 'Play the video: ',
       sh1: 'Build-a-snowman Christmas crafts · MH Library', sh2: 'Rock painting workshop · Tracy Library',
@@ -951,6 +905,7 @@
       waText: 'This GivingTuesday I\'m supporting Aaria\'s Blue Elephant. Everything they run is free for families: ',
       tax: 'ABE is a 501(c)(3) nonprofit. Gifts are tax-deductible as the law allows.',
       questions: 'Questions?', ai: '', langBtn: '🌐 Español',
+      lookCloser: '🔍 Look closer: our celebrations, from a sensory‑friendly egg hunt to the Inclusion Festival',
       collage: 'Photos from our events', niluTap: 'Tap Nilu for a happy dance', close: 'Close', of: 'of',
       carousel: 'Certificates and news stories', prev: 'Previous', next: 'Next', go: 'Go to slide',
       recH: 'Recognized and in the news', tapRead: 'Tap to read',
@@ -1004,7 +959,7 @@
       c1: 'Olimpiadas Especiales juveniles', c2: 'Caminatas en familia', c3: 'Días de playa', c4: 'Campamento', c5: 'Picnic familiar', c6: 'Círculo de Amigos',
       c7: 'Seminarios para padres', c8: 'Arte sensorial', c9: 'Kits sensoriales HERO', c10: 'Celebraciones comunitarias',
       planLink: 'Ver nuestro plan 2027 →',
-      vidsH: 'Mira', filmLen: 'Cómo empezó Aaria’s Blue Elephant: una dramatización hecha con IA, inspirada en hechos reales · 2 min', playFilm: 'Reproducir: Cómo empezó Aaria’s Blue Elephant, una dramatización hecha con IA inspirada en hechos reales (2 minutos)',
+      vidsH: 'Mira', filmLen: 'Cómo empezó Aaria’s Blue Elephant · dramatización con IA, inspirada en hechos reales · 1 min', playFilm: 'Reproducir: Cómo empezó Aaria’s Blue Elephant, una dramatización hecha con IA inspirada en hechos reales (1 minuto)',
       thLen: 'Dr. Shashi Tharoor sobre la inclusión · de su mensaje para nuestro Inclusion Festival',
       ceoLen: 'Unas palabras de nuestra fundadora', playV: 'Reproducir el video: ',
       sh1: 'Muñecos de nieve navideños · Biblioteca de MH', sh2: 'Taller de pintura en piedras · Biblioteca de Tracy',
@@ -1022,6 +977,7 @@
       waText: 'Este GivingTuesday apoyo a Aaria\'s Blue Elephant. Todo lo que hacen es gratis para las familias: ',
       tax: 'ABE es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos según lo permita la ley.',
       questions: '¿Preguntas?', ai: 'La versión en español fue traducida con IA.', langBtn: '🌐 English',
+      lookCloser: '🔍 Mira de cerca: nuestras celebraciones, de una búsqueda de huevos sensorialmente amigable al Inclusion Festival',
       collage: 'Fotos de nuestros eventos', niluTap: 'Toca a Nilu para que baile de alegría', close: 'Cerrar', of: 'de',
       carousel: 'Certificados y noticias', prev: 'Anterior', next: 'Siguiente', go: 'Ir a la diapositiva',
       recH: 'Reconocidos y en las noticias', tapRead: 'Toca para leer',
@@ -1066,6 +1022,8 @@
   var NS = 'http://www.w3.org/2000/svg', CELL = 40, ART_W = 1628, ART_H = 1413, INK = '#16255c';
   var TILE_COLORS = ['#D64F45', '#4F86C6', '#7CB35B', '#F3CD48', '#6E5A9E', '#EE9A3A', '#D9849E', '#5FA8D9'];
   var mosaic = $('mosaic');
+  var LEGO = !/[?&]lego=0/.test(location.search);   // LEGO bricks by default (?lego=0 = the flat mosaic)
+  var PUZZLE = /[?&]puzzle=1/.test(location.search);   // preview only: interlocking jigsaw pieces
   function el(tag, at, parent) {
     var e = document.createElementNS(NS, tag);
     for (var k in at) e.setAttribute(k, at[k]);
@@ -1078,8 +1036,8 @@
     var mask = el('mask', { id: 'niluMask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: ART_W, height: ART_H }, defs);
     el('image', { href: 'nilu_mask.png', x: 0, y: 0, width: ART_W, height: ART_H }, mask);
 
-    // twinkling stars around Nilu: Every Star Shines
-    [[-50, 160, 30], [150, 30, 18], [1420, 50, 24], [1700, 190, 26], [1660, 880, 30], [-55, 720, 20], [-40, 1300, 24], [1580, 1290, 18], [640, 1440, 16]].forEach(function (st) {
+    // 13 twinkling stars around Nilu, one for each of the first 13 states (keep it at 13)
+    [[-40, 170, 58], [170, 10, 38], [480, -10, 36], [1190, 10, 34], [1440, 20, 46], [1690, 210, 50], [1650, 890, 58], [-50, 730, 40], [-60, 1010, 36], [-30, 1290, 46], [1570, 1290, 38], [640, 1450, 32], [1160, 1430, 34]].forEach(function (st) {
       var x = st[0], y = st[1], r = st[2], pts = [];
       for (var i = 0; i < 10; i++) {
         var ang = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r;
@@ -1091,6 +1049,17 @@
     // a cream sticker edge so Nilu stands out on the navy
     // everything that is Nilu goes in one group, so Nilu can hop and wiggle (CSS .nilu)
     var nilu = el('g', { 'class': 'nilu' }, mosaic);
+    // 3D standee: a soft shadow on the ground, a thick edge (the sticker shape repeated down and to the right in
+    // a darker tone), then the sticker itself. The whole SVG also tilts a little toward the pointer (CSS .tilt).
+    var gb = el('filter', { id: 'groundBlur', x: '-30%', y: '-200%', width: '160%', height: '500%' }, defs);
+    el('feGaussianBlur', { stdDeviation: 22 }, gb);
+    el('ellipse', { cx: ART_W * .5, cy: ART_H - 8, rx: ART_W * .4, ry: 52, fill: 'rgba(0,0,0,.55)', filter: 'url(#groundBlur)' }, nilu);
+    var sm = el('mask', { id: 'stickerMask', maskUnits: 'userSpaceOnUse', x: -40, y: -40, width: ART_W + 80, height: ART_H + 80 }, defs);
+    el('image', { href: 'nilu_sticker.png', x: 0, y: 0, width: ART_W, height: ART_H }, sm);
+    for (var dep = 14; dep >= 1; dep--) {
+      var lay = el('g', { transform: 'translate(' + (dep * 1.5) + ',' + (dep * 2.6) + ')' }, nilu);
+      el('rect', { x: 0, y: 0, width: ART_W, height: ART_H, fill: dep > 10 ? '#7a6338' : dep > 5 ? '#a8894f' : '#c9ad75', mask: 'url(#stickerMask)' }, lay);
+    }
     el('image', { href: 'nilu_sticker.png', x: 0, y: 0, width: ART_W, height: ART_H, 'class': 'sticker' }, nilu);
     var g = el('g', { mask: 'url(#niluMask)' }, nilu);
     // small colored tiles wherever there's no photo (always on the tiles touching the eyes and blush),
@@ -1100,22 +1069,97 @@
       for (var dx = 0; dx < ph.cell[2]; dx++) for (var dy = 0; dy < ph.cell[3]; dy++) covered[(ph.cell[0] + dx) + ',' + (ph.cell[1] + dy)] = 1;
     });
     function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    // PUZZLE: every cell is a jigsaw piece; each shared edge has one knob, pointing one way or the other
+    var COLS = Math.ceil(ART_W / CELL), ROWS = Math.ceil(ART_H / CELL), hSign = {}, vSign = {}, ps = 7;
+    function prnd() { ps = (ps * 16807) % 2147483647; return ps / 2147483647; }
+    for (var rr = 0; rr <= ROWS; rr++) for (var cc = 0; cc <= COLS; cc++) { hSign[cc + ',' + rr] = prnd() < .5 ? 1 : -1; vSign[cc + ',' + rr] = prnd() < .5 ? 1 : -1; }
+    function edge(ax, ay, bx, by, sgn, flat) {   // path commands from a to b (a is the current point)
+      if (flat) return ' L' + bx + ',' + by;
+      var dx = (bx - ax), dy = (by - ay), nx = -dy * sgn, ny = dx * sgn;
+      var P = function (u, v) { return (ax + dx * u + nx * v).toFixed(1) + ',' + (ay + dy * u + ny * v).toFixed(1); };
+      return ' L' + P(.36, 0) + ' C' + P(.42, 0) + ' ' + P(.40, .12) + ' ' + P(.37, .17) + ' C' + P(.32, .27) + ' ' + P(.41, .35) + ' ' + P(.5, .35)
+           + ' C' + P(.59, .35) + ' ' + P(.68, .27) + ' ' + P(.63, .17) + ' C' + P(.60, .12) + ' ' + P(.58, 0) + ' ' + P(.64, 0) + ' L' + bx + ',' + by;
+    }
+    function piece(c, r) {
+      var x0 = c * CELL, y0 = r * CELL, x1 = x0 + CELL, y1 = y0 + CELL;
+      return 'M' + x0 + ',' + y0
+        + edge(x0, y0, x1, y0, hSign[c + ',' + r], r === 0)
+        + edge(x1, y0, x1, y1, vSign[(c + 1) + ',' + r], c + 1 >= COLS)
+        + edge(x1, y1, x0, y1, -hSign[c + ',' + (r + 1)], r + 1 >= ROWS)
+        + edge(x0, y1, x0, y0, -vSign[c + ',' + r], c === 0) + ' Z';
+    }
     for (var r = 0; r * CELL < ART_H; r++) for (var c = 0; c * CELL < ART_W; c++) {
       var k;
       do { k = Math.floor(rnd() * TILE_COLORS.length); } while (k === prev[(c - 1) + ',' + r] || k === prev[c + ',' + (r - 1)]);
       prev[c + ',' + r] = k;
-      if (!covered[c + ',' + r]) el('rect', { x: c * CELL, y: r * CELL, width: CELL, height: CELL, fill: TILE_COLORS[k], stroke: INK, 'stroke-width': 5 }, g);
+      if (PUZZLE) { if (!covered[c + ',' + r]) el('path', { d: piece(c, r), fill: TILE_COLORS[k] }, g); continue; }
+      if (!covered[c + ',' + r]) el('rect', LEGO ? { x: c * CELL, y: r * CELL, width: CELL, height: CELL, fill: TILE_COLORS[k], stroke: 'rgba(0,0,0,.35)', 'stroke-width': 2 }
+                                          : { x: c * CELL, y: r * CELL, width: CELL, height: CELL, fill: TILE_COLORS[k], stroke: INK, 'stroke-width': 5 }, g);
     }
+    // LEGO look (preview: add ?lego=1 to the address): a raised stud and bevelled edges on every coloured tile
+    if (LEGO) {
+      var pat = el('pattern', { id: 'brick', patternUnits: 'userSpaceOnUse', width: CELL, height: CELL }, defs);
+      var rg = el('radialGradient', { id: 'stud', cx: '38%', cy: '32%', r: '70%' }, defs);
+      el('stop', { offset: '0', 'stop-color': '#fff', 'stop-opacity': '.6' }, rg);
+      el('stop', { offset: '.55', 'stop-color': '#fff', 'stop-opacity': '0' }, rg);
+      el('stop', { offset: '1', 'stop-color': '#000', 'stop-opacity': '.3' }, rg);
+      el('rect', { x: 0, y: 0, width: CELL, height: 3, fill: 'rgba(255,255,255,.35)' }, pat);
+      el('rect', { x: 0, y: 0, width: 3, height: CELL, fill: 'rgba(255,255,255,.25)' }, pat);
+      el('rect', { x: 0, y: CELL - 3, width: CELL, height: 3, fill: 'rgba(0,0,0,.28)' }, pat);
+      el('rect', { x: CELL - 3, y: 0, width: 3, height: CELL, fill: 'rgba(0,0,0,.22)' }, pat);
+      el('circle', { cx: CELL / 2 + 2, cy: CELL / 2 + 3, r: 11.5, fill: 'rgba(0,0,0,.28)' }, pat);
+      el('circle', { cx: CELL / 2, cy: CELL / 2, r: 11.5, fill: 'url(#stud)', stroke: 'rgba(0,0,0,.3)', 'stroke-width': 1.2 }, pat);
+    }
+    // LEGO: studs + bevels on the coloured bricks (the photos below are smooth printed tiles, like real LEGO tiles)
+    if (LEGO) el('rect', { x: 0, y: 0, width: ART_W, height: ART_H, fill: 'url(#brick)', 'pointer-events': 'none' }, g);
     // the photos: group shots take wider tiles, single shots 2x2
+    var FRAME = (location.search.match(/[?&]frame=(\w+)/) || [, 'gold'])[1];
+    if (FRAME === '0' || FRAME === 'none') FRAME = '';
+    var gf = el('linearGradient', { id: 'goldFrame', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+    [['0', '#FFF1B8'], ['.35', '#FFD43B'], ['.7', '#D99A1E'], ['1', '#FFE27A']].forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1] }, gf); });
+    var rf = el('linearGradient', { id: 'rainbowFrame', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+    [['0', '#ef4444'], ['.2', '#f59e0b'], ['.4', '#facc15'], ['.6', '#22c55e'], ['.8', '#3b82f6'], ['1', '#a855f7']].forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1] }, rf); });
     PHOTOS.forEach(function (ph, i) {
       if (!ph.cell) return;
       var x = ph.cell[0] * CELL, y = ph.cell[1] * CELL, w = ph.cell[2] * CELL, h = ph.cell[3] * CELL;
       var a = el('g', { 'class': 'ph' }, g);
+      if (PUZZLE) {
+        var cp = el('clipPath', { id: 'pc' + i }, defs), dd = '';
+        for (var px = 0; px < ph.cell[2]; px++) for (var py = 0; py < ph.cell[3]; py++) dd += piece(ph.cell[0] + px, ph.cell[1] + py) + ' ';
+        el('path', { d: dd }, cp);
+        a.setAttribute('clip-path', 'url(#pc' + i + ')');
+        el('image', { href: ph.f, x: x - 16, y: y - 16, width: w + 32, height: h + 32, preserveAspectRatio: 'xMidYMid slice' }, a);
+        return;
+      }
       el('rect', { x: x, y: y, width: w, height: h, fill: '#0b2238' }, a);
-      el('image', { href: ph.f, x: x + 3, y: y + 3, width: w - 6, height: h - 6, preserveAspectRatio: 'xMidYMid slice' }, a);
-      el('rect', { x: x, y: y, width: w, height: h, fill: 'none', stroke: INK, 'stroke-width': 7 }, a);
+      if (LEGO && FRAME) {   // the photo sits in a thin frame (gold, or rainbow to compare) so it reads apart from the bricks
+        el('image', { href: ph.f, x: x, y: y, width: w, height: h, preserveAspectRatio: 'xMidYMid slice' }, a);
+        el('rect', { x: x + 3.5, y: y + 3.5, width: w - 7, height: h - 7, fill: 'none', stroke: FRAME === 'rainbow' ? 'url(#rainbowFrame)' : 'url(#goldFrame)', 'stroke-width': 7 }, a);
+        el('rect', { x: x + 7.5, y: y + 7.5, width: w - 15, height: h - 15, fill: 'none', stroke: 'rgba(0,0,0,.35)', 'stroke-width': 1.5 }, a);   // inner shadow line
+        el('rect', { x: x, y: y, width: w, height: h, fill: 'none', stroke: 'rgba(0,0,0,.55)', 'stroke-width': 2 }, a);
+      } else if (LEGO) {   // the photo is printed on the brick: full bleed, thin seam
+        el('image', { href: ph.f, x: x, y: y, width: w, height: h, preserveAspectRatio: 'xMidYMid slice' }, a);
+        el('rect', { x: x + 2, y: y + 2, width: w - 4, height: h - 4, fill: 'none', stroke: 'rgba(255,255,255,.55)', 'stroke-width': 2.5 }, a);   // tile bevel
+        el('rect', { x: x, y: y, width: w, height: h, fill: 'none', stroke: 'rgba(0,0,0,.55)', 'stroke-width': 3 }, a);
+      } else {
+        el('image', { href: ph.f, x: x + 3, y: y + 3, width: w - 6, height: h - 6, preserveAspectRatio: 'xMidYMid slice' }, a);
+        el('rect', { x: x, y: y, width: w, height: h, fill: 'none', stroke: INK, 'stroke-width': 7 }, a);
+      }
     });
+    // PUZZLE: the cut lines, over the colours and the photos alike (light edge + dark edge = a little depth)
+    if (PUZZLE) {
+      var sd = '';
+      for (var r2 = 1; r2 < ROWS; r2++) for (var c2 = 0; c2 < COLS; c2++) sd += 'M' + c2 * CELL + ',' + r2 * CELL + edge(c2 * CELL, r2 * CELL, (c2 + 1) * CELL, r2 * CELL, hSign[c2 + ',' + r2], false);
+      for (var c3 = 1; c3 < COLS; c3++) for (var r3 = 0; r3 < ROWS; r3++) sd += 'M' + c3 * CELL + ',' + r3 * CELL + edge(c3 * CELL, r3 * CELL, c3 * CELL, (r3 + 1) * CELL, vSign[c3 + ',' + r3], false);
+      el('path', { d: sd, fill: 'none', stroke: 'rgba(255,255,255,.35)', 'stroke-width': 2.2, transform: 'translate(1.3,1.3)', 'pointer-events': 'none' }, g);
+      el('path', { d: sd, fill: 'none', stroke: 'rgba(10,20,50,.7)', 'stroke-width': 2.2, 'pointer-events': 'none' }, g);
+    }
     // Nilu's outline, eyes, cheeks and smile on top
+    var shade = el('radialGradient', { id: 'shade', cx: '35%', cy: '28%', r: '85%' }, defs);
+    el('stop', { offset: '0', 'stop-color': '#fff', 'stop-opacity': '.22' }, shade);
+    el('stop', { offset: '.5', 'stop-color': '#fff', 'stop-opacity': '0' }, shade);
+    el('stop', { offset: '1', 'stop-color': '#000', 'stop-opacity': '.28' }, shade);
+    el('rect', { x: 0, y: 0, width: ART_W, height: ART_H, fill: 'url(#shade)', 'pointer-events': 'none' }, g);
     el('image', { href: 'nilu_lines.webp', x: 0, y: 0, width: ART_W, height: ART_H, 'pointer-events': 'none' }, nilu);
   })();
 
@@ -1213,6 +1257,16 @@
     })(h);
   }
   if (!CALM) setTimeout(function () { hearts(); setInterval(hearts, 7000); }, 4300);
+  // a gentle 3D tilt toward the mouse (laptops only; phones keep the resting angle)
+  if (!CALM && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', function (e) {
+      var r = mosaic.getBoundingClientRect(), x = (e.clientX - (r.left + r.width / 2)) / r.width, y = (e.clientY - (r.top + r.height / 2)) / r.height;
+      mosaic.style.setProperty('--ry', Math.max(-12, Math.min(12, x * 14)).toFixed(1) + 'deg');
+      mosaic.style.setProperty('--rx', Math.max(-10, Math.min(10, -y * 12)).toFixed(1) + 'deg');
+    });
+    hero.addEventListener('pointerleave', function () { mosaic.style.removeProperty('--ry'); mosaic.style.removeProperty('--rx'); });
+  }
   // tap, click or press Enter on Nilu: Nilu does a happy dance with a puff of hearts
   (function () {
     var nilu = mosaic.querySelector('.nilu'), lastHearts = 0;
@@ -1433,7 +1487,9 @@
       box.className = v.className + ' playing';
       box.setAttribute('style', v.getAttribute('style') || '');
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+      // a video can have its own Spanish upload (data-yt-es) for Spanish visitors
+      var yid = (lang === 'es' && v.getAttribute('data-yt-es')) || v.getAttribute('data-yt');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&playsinline=1';
       f.title = T[lang][v.getAttribute('data-play')] || 'YouTube';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       box.appendChild(f);
@@ -1451,6 +1507,17 @@
       v.setAttribute('aria-label', playLabel(v, T[lang]));
     };
   }
+  // Spanish covers for videos that have them (data-cover-es on the cover button; also the blurred --bg of a vertical slide)
+  function videoCovers() {
+    videos.forEach(function (v) {
+      var es = v.getAttribute('data-cover-es'); if (!es) return;
+      if (!v.getAttribute('data-cover-en')) v.setAttribute('data-cover-en', (v.style.backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1] || '');
+      var c = lang === 'es' ? es : v.getAttribute('data-cover-en');
+      v.style.backgroundImage = "url('" + c + "')";
+      if (v.parentNode.classList.contains('vshort')) v.parentNode.style.setProperty('--bg', "url('" + c + "')");
+    });
+  }
+  videoCovers();
   videos.forEach(armVideo);
 
   /* ── big video carousel ── */
@@ -1543,7 +1610,7 @@
     document.querySelectorAll('#vtrack video').forEach(function (mv) {   // captions follow the page language
       for (var q = 0; q < mv.textTracks.length; q++) mv.textTracks[q].mode = mv.textTracks[q].language === lang ? 'showing' : 'hidden';
     });
-    showPicked(); clock(); mark(); vmark(); starsDraw();
+    showPicked(); clock(); mark(); vmark(); starsDraw(); videoCovers();
   }
 
   $('lang').addEventListener('click', function () {
