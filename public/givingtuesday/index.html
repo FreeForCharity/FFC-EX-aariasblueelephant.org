@@ -358,6 +358,8 @@
     display: grid; place-items: center; font-size: .85rem; font-weight: 900; }
   .own { margin-top: 10px; width: 100%; padding: 11px; border-radius: 12px; border: 0; cursor: pointer; font: inherit; font-weight: 800; background: #f1f5f9; color: var(--navy); }
   .own.on { box-shadow: inset 0 0 0 3px var(--navy); background: #fff; }
+  .sponsorLine { margin: 10px 2px 0; font-size: .84rem; line-height: 1.4; color: var(--ink2); text-align: center; }
+  .sponsorLine a { font-weight: 800; color: var(--navy); white-space: nowrap; }
   .chosen { margin: 12px 0 0; font-size: .85rem; color: var(--muted); text-align: center; min-height: 1.3em; }
   .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 14px 16px; margin-top: 10px;
     border-radius: 999px; font-weight: 900; font-size: 1.08rem; text-decoration: none; text-align: center; border: 0; cursor: pointer;
@@ -586,9 +588,9 @@
       <p class="lbl" data-t="pick">Choose your gift</p>
       <div class="amts" id="amts">
         <button class="amt" type="button" aria-pressed="false" data-amt="20"><img src="t_jersey.webp" alt=""><span class="v">$20</span><span class="d" data-t="g20">puts a jersey on one Special Olympics athlete or coach</span></button>
-        <button class="amt on" type="button" data-amt="94"><img src="t_family.webp" alt=""><span class="v">$94</span><span class="d" data-t="g94">gives one family a sensory safety pack</span></button>
-        <button class="amt" type="button" aria-pressed="false" data-amt="223"><img src="t_responder.webp" alt=""><span class="v">$223</span><span class="d" data-t="g223">gives a first-responder unit a sensory kit</span></button>
-        <button class="amt" type="button" aria-pressed="false" data-amt="500"><img src="t_gold.webp" alt="" style="object-position:50% 30%"><span class="v">$500</span><span class="d" data-t="g500">sponsors a program as a Gold sponsor</span></button>
+        <button class="amt on" type="button" aria-pressed="true" data-amt="50"><img src="t_kit.webp" alt=""><span class="v">$50</span><span class="d" data-t="g50">gives a child a HERO sensory kit</span></button>
+        <button class="amt" type="button" aria-pressed="false" data-amt="100"><img src="t_responder.webp" alt="" style="object-position:50% 20%"><span class="v">$100</span><span class="d" data-t="g100">gives a first-responder unit a sensory kit</span></button>
+        <button class="amt" type="button" aria-pressed="false" data-amt="250"><img src="t_sport.webp" alt=""><span class="v">$250</span><span class="d" data-t="g250">two of these sponsor one Special Olympics sport for the season</span></button>
       </div>
       <button class="own" id="own" type="button" aria-pressed="false" data-t="own">Choose your own amount</button>
       <p class="chosen" id="chosen" aria-live="polite"></p>
@@ -596,6 +598,8 @@
       <a class="btn paypal" id="giveTop" href="https://www.paypal.com/us/fundraiser/charity/5767054" data-href="paypal"><span data-t="paypal">Give with PayPal</span></a>
       <a class="btn zeffy" href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" data-href="zeffy"><span data-t="zeffy">Give on our Zeffy page</span></a>
       <p class="nofee" data-t="nofee">✅ Neither one charges us a fee, so your whole gift goes to our 2027 programs. (Zeffy may suggest an optional tip for Zeffy; you can change it.)</p>
+      <p class="sponsorLine"><span data-t="sponsor">Sponsoring a whole sport? A $500 Gold sponsorship sponsors one Special Olympics sport for the season, with your logo.</span>
+        <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" data-href="zeffy" data-t="sponsorGo">Give it on our Zeffy page →</a></p>
       <div class="stats">
         <div><b>100%</b><span data-t="s1">free for families</span></div>
         <div><b>150+</b><span data-t="s2">at our last festival</span></div>
@@ -865,9 +869,11 @@
       nofee: '✅ Neither one charges us a fee, so your whole gift goes to our 2027 programs. (Zeffy may suggest an optional tip for Zeffy; you can change it.)',
       shareT: 'Share', copyL: 'Copy link', copied: 'Link copied!', skip: 'Skip to the donation form', lbL: 'Full-size view',
       g20: 'puts a jersey on one Special Olympics athlete or coach',
-      g94: 'gives one family a sensory safety pack',
-      g223: 'gives a first-responder unit a sensory kit',
-      g500: 'sponsors a program as a Gold sponsor',
+      g50: 'gives a child a HERO sensory kit',
+      g100: 'gives a first-responder unit a sensory kit',
+      g250: 'two of these sponsor one Special Olympics sport for the season',
+      sponsor: 'Sponsoring a whole sport? A $500 Gold sponsorship sponsors one Special Olympics sport for the season, with your logo.',
+      sponsorGo: 'Give it on our Zeffy page →',
       giftsNote: 'Gift examples show what a gift can do. Every gift goes toward our 2027 programs.',
       storyH: 'Our story',
       mission: '“We envision a world where neurodivergent and neurotypical children grow together.”',
@@ -930,9 +936,11 @@
       nofee: '✅ Ninguna de las dos nos cobra comisiones, así que toda tu donación va a nuestros programas de 2027. (Zeffy puede sugerir una propina opcional para Zeffy; puedes cambiarla).',
       shareT: 'Compartir', copyL: 'Copiar enlace', copied: '¡Enlace copiado!', skip: 'Ir al formulario de donación', lbL: 'Vista en tamaño completo',
       g20: 'le da una camiseta a un atleta o entrenador de Olimpiadas Especiales',
-      g94: 'le da a una familia un kit sensorial de seguridad',
-      g223: 'le da un kit sensorial a un equipo de emergencias',
-      g500: 'patrocina un programa como patrocinador Oro',
+      g50: 'le da a un niño un kit sensorial HERO',
+      g100: 'le da un kit sensorial a un equipo de emergencias',
+      g250: 'dos de estas patrocinan un deporte de Olimpiadas Especiales durante la temporada',
+      sponsor: '¿Quieres patrocinar un deporte completo? Un patrocinio Oro de $500 patrocina un deporte de Olimpiadas Especiales durante la temporada, con tu logo.',
+      sponsorGo: 'Hazlo en nuestra página de Zeffy →',
       giftsNote: 'Los ejemplos muestran lo que puede hacer una donación. Cada donación apoya nuestros programas de 2027.',
       storyH: 'Nuestra historia',
       mission: '“Imaginamos un mundo donde los niños neurodivergentes y neurotípicos crecen juntos.”',
@@ -984,7 +992,7 @@
 
   /* ── amount tiles: PayPal and Zeffy can't take a preset amount, so the
         tile is a choice the donor carries to the next screen ── */
-  var picked = '94';
+  var picked = '50';
   function showPicked() {
     var t = T[lang];
     $('chosen').textContent = picked === 'own' ? t.chosenOwn : t.chosen.replace('AMT', picked);
