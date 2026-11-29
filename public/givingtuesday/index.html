@@ -39,7 +39,7 @@
 
   /* faint hearts drifting and linking up behind the page (like a community connecting),
      and a little burst of hearts that fall when you tap an empty spot. Both canvases ignore the pointer. */
-  #bgnet { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .8; }
+  #bgnet { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .9; }
   #burst { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
   /* ── hero: one navy banner. GivingTuesday and the PayPal match on the left, the logo
      in the middle, the mosaic Nilu (photo collage, drawn by the script from PHOTOS) on the other.
@@ -172,8 +172,10 @@
     box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); }
   .arrow.prev { left: 10px; } .arrow.next { right: 10px; }
   .dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 0; }
-  .dots { gap: 0; } .dots button { box-sizing: content-box; width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 10px 8px; background-clip: content-box; background: rgba(12, 74, 110, .25); cursor: pointer; transition: width .2s ease; }
-  .dots button.on { width: 22px; background: var(--navy); }
+  /* each dot has a 24px+ tap area (padding) but only the small center is painted */
+  .dots { gap: 0; } .dots button { box-sizing: content-box; width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 10px 8px; cursor: pointer;
+    background-color: rgba(12, 74, 110, .25); background-clip: content-box; -webkit-background-clip: content-box; transition: width .2s ease; }
+  .dots button.on { width: 22px; background-color: var(--navy); }
 
   /* full-screen view for the news clippings and certificates (photos of people are never enlarged) */
   .lb { position: fixed; inset: 0; z-index: 50; background: rgba(4, 16, 28, .94); display: grid; place-items: center; padding: 56px 12px 40px; }
@@ -1064,35 +1066,57 @@
     function size() {
       W = innerWidth; H = innerHeight; bg.width = W * DPR; bg.height = H * DPR; bg.style.width = W + 'px'; bg.style.height = H + 'px';
       bc.setTransform(DPR, 0, 0, DPR, 0, 0);
-      var want = Math.min(70, Math.round(W * H / 21000));
+      var want = Math.min(50, Math.max(10, Math.round(W * H / 30000)));
       while (nodes.length < want) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
-        r: 3 + Math.random() * 3, c: HC[Math.floor(Math.random() * HC.length)] });
+        r: 8 + Math.random() * 6, c: HC[Math.floor(Math.random() * HC.length)], g: 0 });
       nodes.length = want;
     }
+    // a heart "lights up" for about a second: it glows, and its connections light up gold
+    function lit(n) { return n.g > 0 ? Math.sin(Math.PI * (1 - n.g)) : 0; }
     function draw() {
       bc.clearRect(0, 0, W, H);
-      var LINK = 130;
+      var LINK = 170;
       for (var i = 0; i < nodes.length; i++) {
-        var a = nodes[i];
+        var a = nodes[i], la = lit(a);
         for (var j = i + 1; j < nodes.length; j++) {
           var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
-          if (d < LINK) { bc.strokeStyle = 'rgba(79,134,198,' + (.11 * (1 - d / LINK)).toFixed(3) + ')'; bc.lineWidth = 1; bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(b.x, b.y); bc.stroke(); }
+          if (d < LINK) {
+            var f = 1 - d / LINK, L = Math.max(la, lit(b));
+            bc.lineWidth = 1 + 1.6 * L;
+            bc.strokeStyle = L > .02 ? 'rgba(232,170,40,' + (f * (.12 + .6 * L)).toFixed(3) + ')' : 'rgba(79,134,198,' + (.12 * f).toFixed(3) + ')';
+            bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(b.x, b.y); bc.stroke();
+          }
         }
         if (mouse) {
           var mx = a.x - mouse.x, my = a.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
-          if (md < 170) { bc.strokeStyle = 'rgba(217,132,158,' + (.24 * (1 - md / 170)).toFixed(3) + ')'; bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(mouse.x, mouse.y); bc.stroke(); }
+          if (md < 190) { bc.lineWidth = 1.2; bc.strokeStyle = 'rgba(217,132,158,' + (.3 * (1 - md / 190)).toFixed(3) + ')'; bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(mouse.x, mouse.y); bc.stroke(); }
         }
       }
-      for (var k = 0; k < nodes.length; k++) { bc.globalAlpha = .32; bc.fillStyle = nodes[k].c; heart(bc, nodes[k].x, nodes[k].y, nodes[k].r); }
+      for (var k = 0; k < nodes.length; k++) {
+        var n = nodes[k], l = lit(n);
+        bc.globalAlpha = .28 + .62 * l; bc.fillStyle = n.c;
+        if (l > .02) { bc.shadowColor = n.c; bc.shadowBlur = 22 * l; }
+        heart(bc, n.x, n.y, n.r * (1 + .25 * l));
+        bc.shadowBlur = 0;
+        if (l > .02) { bc.globalAlpha = .9 * l; bc.strokeStyle = '#ffffff'; bc.lineWidth = 2; bc.save(); bc.translate(n.x, n.y); var r = n.r * (1 + .25 * l);
+          bc.beginPath(); bc.moveTo(0, r * .9); bc.bezierCurveTo(-r * 1.6, -r * .2, -r * .9, -r * 1.5, 0, -r * .55); bc.bezierCurveTo(r * .9, -r * 1.5, r * 1.6, -r * .2, 0, r * .9);
+          bc.stroke(); bc.restore(); }
+      }
       bc.globalAlpha = 1;
     }
+    var nextGlow = 0;
     function step() {
+      var now = performance.now();
+      if (now > nextGlow && nodes.length) {          // light up a new heart every ~0.7 s
+        var pick = nodes[Math.floor(Math.random() * nodes.length)]; if (pick.g <= 0) pick.g = 1;
+        nextGlow = now + 550 + Math.random() * 400;
+      }
       for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i]; n.x += n.vx; n.y += n.vy;
-        if (n.x < -10) n.x = W + 10; if (n.x > W + 10) n.x = -10; if (n.y < -10) n.y = H + 10; if (n.y > H + 10) n.y = -10;
+        var n = nodes[i]; n.x += n.vx; n.y += n.vy; if (n.g > 0) n.g = Math.max(0, n.g - 1 / 70);
+        if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
       }
     }
-    size(); draw();
+    size(); if (nodes[0]) nodes[0].g = .5; if (nodes[3]) nodes[3].g = .5; draw();
     addEventListener('resize', function () { size(); draw(); });
     if (CALM) return;   // reduced motion: a still picture, no drifting, no bursts
     addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
