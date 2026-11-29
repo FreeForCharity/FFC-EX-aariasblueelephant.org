@@ -295,6 +295,8 @@
   .video .play::before { content: ""; border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 4px; }
   .video .vt { position: absolute; left: 14px; top: 12px; z-index: 2; color: #fff; font-weight: 800; text-align: left; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video.playing { cursor: default; } .video.playing::after { display: none; }
+  .vslide.playing .vt { display: none; }
 
   /* April Speaker Series: Dr. Kerry Magro (one of the 2027 programs, no separate goal) (self-hosted 49-second video, captions in both languages) */
   .stretch { margin: 30px 0 6px; padding: 20px 18px; border-radius: 20px; background: linear-gradient(160deg, #fff8e1, #fdeccb);
@@ -1422,19 +1424,31 @@
   var videos = document.querySelectorAll('.video');
   function playLabel(v, t) { return t.playV + (t[v.getAttribute('data-play')] || ''); }
   function armVideo(v) {
-    var cover = v.innerHTML;
-    v.addEventListener('click', function play() {
-      if (v.querySelector('iframe')) return;
+    // the cover is a <button>; the player goes in a plain <div> that takes its place, so nothing sits
+    // on top of YouTube's own controls (pause, seek, volume, fullscreen)
+    var box = null;
+    v.addEventListener('click', function () {
+      if (box) return;
+      box = document.createElement('div');
+      box.className = v.className + ' playing';
+      box.setAttribute('style', v.getAttribute('style') || '');
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-yt') + '?autoplay=1&rel=0';
-      f.title = T[lang][v.getAttribute('data-play')] || 'YouTube'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
-      v.innerHTML = ''; v.appendChild(f); v.style.cursor = 'default'; v.removeAttribute('aria-label');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+      f.title = T[lang][v.getAttribute('data-play')] || 'YouTube';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      box.appendChild(f);
+      box.resetVideo = v.resetVideo;
+      v.replaceWith(box);
+      if (box.parentNode.classList.contains('vslide')) box.parentNode.classList.add('playing');
+      f.focus();
     });
     // put the cover back (stops YouTube) when the viewer moves to another slide
     v.resetVideo = function () {
-      if (!v.querySelector('iframe')) return;
-      v.innerHTML = cover; v.style.cursor = ''; v.setAttribute('aria-label', playLabel(v, T[lang]));
-      var cap = v.querySelector('[data-t]'); if (cap) cap.textContent = T[lang][cap.getAttribute('data-t')] || '';
+      if (!box) return;
+      var sl = box.parentNode;
+      box.replaceWith(v); box = null;
+      if (sl && sl.classList) sl.classList.remove('playing');
+      v.setAttribute('aria-label', playLabel(v, T[lang]));
     };
   }
   videos.forEach(armVideo);
