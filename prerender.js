@@ -29,7 +29,12 @@ const routesToPrerender = [
     '/InclusionFestival',
     '/InclusionFestival/join',
     '/InclusionFestival/youngfounders',
-    '/InclusionFestival/youngfounders/join'
+    '/InclusionFestival/youngfounders/join',
+    // listed in sitemap.xml: give search engines a real page (200), not the 404 fallback
+    '/events',
+    '/games',
+    '/videos',
+    '/circle-of-friends'
 ];
 
 const SITE = 'https://aariasblueelephant.org';

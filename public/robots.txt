@@ -1,0 +1,14 @@
+# Aaria's Blue Elephant — aariasblueelephant.org
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /signup
+Disallow: /permission-denied
+Disallow: /playtest
+Disallow: /r/
+Disallow: /festival/admin
+Disallow: /InclusionFestival/admin
+Disallow: /InclusionFestival/printing
+
+Sitemap: https://aariasblueelephant.org/sitemap.xml
