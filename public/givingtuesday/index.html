@@ -418,7 +418,12 @@
     .main { max-width: 800px; }  /* keep reading lines comfortable */
 
     .vids { margin: 4px 0 10px; max-width: none; }
-    .vslide { aspect-ratio: 4 / 3; max-height: calc(100vh - 110px); }   /* taller box: most videos are vertical Shorts */
+    /* two vertical videos per view (all carousel videos are vertical); one plays at a time */
+    .vslide { flex: 0 0 50%; aspect-ratio: 2 / 3; max-height: calc(100vh - 110px); scroll-snap-align: start; }
+    .vslide:nth-child(even) { box-shadow: inset 3px 0 0 #000; }
+    .vshort .vt { top: auto; bottom: 0; left: 0; right: 0; padding: 40px 14px 12px; font-size: .9rem; pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .8)); }
+    .kerryV .vt { font-size: .9rem; }
     .head { grid-area: head; } .main { grid-area: main; } .aside { grid-area: aside; }
     .aside .panel { position: sticky; top: 70px; }
     h1 { font-size: 2.3rem; }
@@ -1492,6 +1497,7 @@
       box.resetVideo = v.resetVideo;
       v.replaceWith(box);
       if (box.parentNode.classList.contains('vslide')) box.parentNode.classList.add('playing');
+      stopAllBut(box.parentNode);
       f.focus();
     });
     // put the cover back (stops YouTube) when the viewer moves to another slide
@@ -1522,31 +1528,52 @@
   }
   kerryCaptions();
 
-  /* ── big video carousel ── */
+  /* ── big video carousel: laptops show 2 vertical videos per view, phones 1; one video plays at a time ── */
   var vtrack = $('vtrack'), vslides = vtrack.children, vdots = $('vdots'), vcur = 0;
-  for (var vi = 0; vi < vslides.length; vi++) (function (n) {
-    var b = document.createElement('button'); b.type = 'button';
-    b.addEventListener('click', function () { vgo(n); });
-    vdots.appendChild(b);
-  })(vi);
-  function stopVideos(except) {
-    Array.prototype.forEach.call(vslides, function (sl, n) {
-      if (n === except) return;
-      var yt = sl.querySelector('.video'); if (yt && yt.resetVideo) yt.resetVideo();
-      var mv = sl.querySelector('video'); if (mv && !mv.paused) mv.pause();
-    });
+  var twoUp = window.matchMedia('(min-width: 960px)');
+  function per() { return twoUp.matches ? 2 : 1; }
+  function pages() { return Math.ceil(vslides.length / per()); }
+  function buildDots() {
+    vdots.innerHTML = '';
+    for (var vi = 0; vi < pages(); vi++) (function (n) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.addEventListener('click', function () { vgo(n); });
+      vdots.appendChild(b);
+    })(vi);
   }
+  buildDots();
+  function stopSlide(sl) {
+    var yt = sl.querySelector('.video'); if (yt && yt.resetVideo) yt.resetVideo();
+    var mv = sl.querySelector('video'); if (mv && !mv.paused) mv.pause();
+  }
+  // stop every slide except the one given (used when a video starts)
+  function stopAllBut(keep) {
+    Array.prototype.forEach.call(vslides, function (sl) { if (sl !== keep) stopSlide(sl); });
+  }
+  // stop every slide that isn't on the page now showing
+  function stopVideos(page) {
+    Array.prototype.forEach.call(vslides, function (sl, n) { if (Math.floor(n / per()) !== page) stopSlide(sl); });
+  }
+  var kvEl = $('kerryVid');
+  if (kvEl) kvEl.addEventListener('play', function () { stopAllBut(kvEl.closest('.vslide')); });
   var vlock = 0;   // ignore in-between scroll positions while an arrow/dot scroll is animating
   function vgo(n, instant) {
-    vcur = (n + vslides.length) % vslides.length; vlock = Date.now() + 1200;
-    vtrack.scrollTo({ left: vslides[vcur].offsetLeft, behavior: instant ? 'auto' : 'smooth' });
+    vcur = (n + pages()) % pages(); vlock = Date.now() + 1200;
+    vtrack.scrollTo({ left: vslides[vcur * per()].offsetLeft, behavior: instant ? 'auto' : 'smooth' });
     stopVideos(vcur); vmark();
   }
   function vmark() {
     var n = Math.round(vtrack.scrollLeft / vtrack.clientWidth);
-    if (Date.now() > vlock && n >= 0 && n < vslides.length && n !== vcur) { vcur = n; stopVideos(vcur); }
+    if (Date.now() > vlock && n >= 0 && n < pages() && n !== vcur) { vcur = n; stopVideos(vcur); }
     for (var k = 0; k < vdots.children.length; k++) vdots.children[k].classList.toggle('on', k === vcur);
   }
+  // switching between laptop and phone layout: rebuild the dots and keep the same first video in view
+  var lastPer = per();
+  function onLayout() {
+    var first = vcur * lastPer; lastPer = per();
+    buildDots(); vgo(Math.floor(first / lastPer), true);
+  }
+  if (twoUp.addEventListener) twoUp.addEventListener('change', onLayout); else if (twoUp.addListener) twoUp.addListener(onLayout);
   var vraf = 0;
   vtrack.addEventListener('scroll', function () { cancelAnimationFrame(vraf); vraf = requestAnimationFrame(vmark); }, { passive: true });
   vtrack.addEventListener('scrollend', function () { vlock = 0; vmark(); });
@@ -1557,15 +1584,15 @@
     if (e.key === 'ArrowRight') vgo(vcur + 1);
     if (e.key === 'ArrowLeft') vgo(vcur - 1);
   });
-  // Dr. Magro's section: "watch his message" plays it big in the carousel
+  // Dr. Magro's section: "watch his message" plays it in the carousel
   var KERRY = Array.prototype.indexOf.call(vslides, document.querySelector('.kerryV'));
   $('kerryGo').addEventListener('click', function () {
     $('vids').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    vgo(KERRY, true);
+    vgo(Math.floor(KERRY / per()), true);
     var kv = $('kerryVid'); var pr = kv.play(); if (pr && pr.catch) pr.catch(function () {});
   });
   // a shared link to #kerry also lines up his video in the carousel
-  if (location.hash === '#kerry') setTimeout(function () { vgo(KERRY, true); }, 50);
+  if (location.hash === '#kerry') setTimeout(function () { vgo(Math.floor(KERRY / per()), true); }, 50);
 
   /* ── countdown in the strip and the "days to go" stat ── */
   function clock() {
