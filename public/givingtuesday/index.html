@@ -1515,6 +1515,12 @@
   }
   videoCovers();
   videos.forEach(armVideo);
+  // Dr. Magro's self-hosted video: captions on, in the page language (most people watch with the sound off)
+  function kerryCaptions() {
+    var kv = $('kerryVid'); if (!kv || !kv.textTracks) return;
+    for (var i = 0; i < kv.textTracks.length; i++) kv.textTracks[i].mode = kv.textTracks[i].language === lang ? 'showing' : 'disabled';
+  }
+  kerryCaptions();
 
   /* ── big video carousel ── */
   var vtrack = $('vtrack'), vslides = vtrack.children, vdots = $('vdots'), vcur = 0;
@@ -1606,7 +1612,7 @@
     document.querySelectorAll('#vtrack video').forEach(function (mv) {   // captions follow the page language
       for (var q = 0; q < mv.textTracks.length; q++) mv.textTracks[q].mode = mv.textTracks[q].language === lang ? 'showing' : 'hidden';
     });
-    showPicked(); clock(); mark(); vmark(); starsDraw(); videoCovers();
+    showPicked(); clock(); mark(); vmark(); starsDraw(); videoCovers(); kerryCaptions();
   }
 
   $('lang').addEventListener('click', function () {
