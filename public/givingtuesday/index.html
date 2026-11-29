@@ -328,9 +328,9 @@
   .btn.paypal, .give, .match { position: relative; overflow: hidden; isolation: isolate; }
   .btn.paypal, .give { background: var(--foil); color: #16255c; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
   .btn.paypal { box-shadow: 0 14px 26px -12px rgba(170, 110, 0, .9), inset 0 -3px 0 rgba(120, 70, 0, .18); animation: goldGlow 3.2s ease-in-out infinite; }
-  .give { box-shadow: 0 0 0 3px rgba(255, 228, 140, .35), 0 14px 26px -14px rgba(0, 0, 0, .7); }
+  .give { box-shadow: 0 0 24px -2px rgba(245, 197, 66, .55), 0 14px 26px -14px rgba(0, 0, 0, .7); }
   .give:hover { background: var(--foil); filter: brightness(1.06); }
-  .match { background: var(--foil); box-shadow: 0 0 0 4px rgba(255, 215, 110, .3), 0 16px 30px -16px rgba(0, 0, 0, .7); }
+  .match { background: var(--foil); box-shadow: 0 0 30px -4px rgba(245, 197, 66, .5), 0 16px 30px -16px rgba(0, 0, 0, .7); }
   /* a soft light sweeps across every few seconds */
   .btn.paypal::after, .give::after, .match::after { content: ""; position: absolute; z-index: -1; top: -30%; bottom: -30%; left: -60%; width: 40%;
     transform: skewX(-22deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .8), transparent); animation: sweep 4.8s ease-in-out infinite; }
@@ -1066,39 +1066,39 @@
     function size() {
       W = innerWidth; H = innerHeight; bg.width = W * DPR; bg.height = H * DPR; bg.style.width = W + 'px'; bg.style.height = H + 'px';
       bc.setTransform(DPR, 0, 0, DPR, 0, 0);
-      var want = Math.min(50, Math.max(10, Math.round(W * H / 30000)));
+      var want = Math.min(24, Math.max(6, Math.round(W * H / 60000)));
       while (nodes.length < want) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
-        r: 8 + Math.random() * 6, c: HC[Math.floor(Math.random() * HC.length)], g: 0 });
+        r: 24 + Math.random() * 18, c: HC[Math.floor(Math.random() * HC.length)], g: 0 });
       nodes.length = want;
     }
     // a heart "lights up" for about a second: it glows, and its connections light up gold
     function lit(n) { return n.g > 0 ? Math.sin(Math.PI * (1 - n.g)) : 0; }
     function draw() {
       bc.clearRect(0, 0, W, H);
-      var LINK = 170;
+      var LINK = 300;
       for (var i = 0; i < nodes.length; i++) {
         var a = nodes[i], la = lit(a);
         for (var j = i + 1; j < nodes.length; j++) {
           var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
           if (d < LINK) {
             var f = 1 - d / LINK, L = Math.max(la, lit(b));
-            bc.lineWidth = 1 + 1.6 * L;
+            bc.lineWidth = 1.2 + 2.4 * L;
             bc.strokeStyle = L > .02 ? 'rgba(232,170,40,' + (f * (.12 + .6 * L)).toFixed(3) + ')' : 'rgba(79,134,198,' + (.12 * f).toFixed(3) + ')';
             bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(b.x, b.y); bc.stroke();
           }
         }
         if (mouse) {
           var mx = a.x - mouse.x, my = a.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
-          if (md < 190) { bc.lineWidth = 1.2; bc.strokeStyle = 'rgba(217,132,158,' + (.3 * (1 - md / 190)).toFixed(3) + ')'; bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(mouse.x, mouse.y); bc.stroke(); }
+          if (md < 260) { bc.lineWidth = 1.2; bc.strokeStyle = 'rgba(217,132,158,' + (.3 * (1 - md / 260)).toFixed(3) + ')'; bc.beginPath(); bc.moveTo(a.x, a.y); bc.lineTo(mouse.x, mouse.y); bc.stroke(); }
         }
       }
       for (var k = 0; k < nodes.length; k++) {
         var n = nodes[k], l = lit(n);
-        bc.globalAlpha = .28 + .62 * l; bc.fillStyle = n.c;
-        if (l > .02) { bc.shadowColor = n.c; bc.shadowBlur = 22 * l; }
+        bc.globalAlpha = .2 + .6 * l; bc.fillStyle = n.c;
+        if (l > .02) { bc.shadowColor = n.c; bc.shadowBlur = 44 * l; }
         heart(bc, n.x, n.y, n.r * (1 + .25 * l));
         bc.shadowBlur = 0;
-        if (l > .02) { bc.globalAlpha = .9 * l; bc.strokeStyle = '#ffffff'; bc.lineWidth = 2; bc.save(); bc.translate(n.x, n.y); var r = n.r * (1 + .25 * l);
+        if (l > .02) { bc.globalAlpha = .9 * l; bc.strokeStyle = '#ffffff'; bc.lineWidth = 3; bc.save(); bc.translate(n.x, n.y); var r = n.r * (1 + .25 * l);
           bc.beginPath(); bc.moveTo(0, r * .9); bc.bezierCurveTo(-r * 1.6, -r * .2, -r * .9, -r * 1.5, 0, -r * .55); bc.bezierCurveTo(r * .9, -r * 1.5, r * 1.6, -r * .2, 0, r * .9);
           bc.stroke(); bc.restore(); }
       }
@@ -1113,7 +1113,7 @@
       }
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i]; n.x += n.vx; n.y += n.vy; if (n.g > 0) n.g = Math.max(0, n.g - 1 / 70);
-        if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
+        if (n.x < -60) n.x = W + 60; if (n.x > W + 60) n.x = -60; if (n.y < -60) n.y = H + 60; if (n.y > H + 60) n.y = -60;
       }
     }
     size(); if (nodes[0]) nodes[0].g = .5; if (nodes[3]) nodes[3].g = .5; draw();
