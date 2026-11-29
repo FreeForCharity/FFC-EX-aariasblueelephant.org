@@ -401,9 +401,10 @@ const Navbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile menu panel */}
+        {/* Mobile menu panel: never taller than the screen, and it scrolls on its own
+            (the header is sticky, so a taller panel left the last links unreachable) */}
         {isOpen && (
-          <div className="lg:hidden bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
+          <div className="lg:hidden bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 max-h-[calc(100dvh-90px)] overflow-y-auto overscroll-contain">
             <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-col gap-2 scale-90 origin-left">
               <a href="tel:4242548402" className="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm font-medium">
                 <Phone className="h-4 w-4" /> 424-254-8402
@@ -448,7 +449,7 @@ const Navbar: React.FC = () => {
                     handleNavClick(link.path, e);
                     setIsOpen(false);
                   }}
-                  className={`flex items-center gap-4 rounded-2xl px-4 py-3 text-base font-bold mb-2 transition-all ${isActive(link.path)
+                  className={`flex items-center gap-4 rounded-2xl px-4 py-1.5 text-base font-bold mb-1 transition-all ${isActive(link.path)
                     ? 'bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-400 shadow-inner'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
                     }`}
