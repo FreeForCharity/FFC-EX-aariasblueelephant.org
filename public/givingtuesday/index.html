@@ -1512,11 +1512,23 @@
       // a video can have its own Spanish upload (data-yt-es) for Spanish visitors
       var yid = (lang === 'es' && v.getAttribute('data-yt-es')) || v.getAttribute('data-yt');
       // data-cc: turn YouTube captions on in the page language (videos whose captions aren't burned in)
-      var cc = v.hasAttribute('data-cc') ? '&cc_load_policy=1&cc_lang_pref=' + lang + '&hl=' + lang : '';
+      var cc = v.hasAttribute('data-cc') ? '&cc_load_policy=1&cc_lang_pref=' + lang + '&hl=' + lang + '&enablejsapi=1' : '';
       f.src = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&playsinline=1' + cc;
       f.title = T[lang][v.getAttribute('data-play')] || 'YouTube';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       box.appendChild(f);
+      // YouTube remembers a caption language a viewer once picked, which beats cc_lang_pref,
+      // so once the player is up, tell it directly to show the page's language (retries for ~12 s)
+      if (v.hasAttribute('data-cc')) f.addEventListener('load', function () {
+        var tries = 0, want = lang, YT = 'https://www.youtube-nocookie.com';
+        var tick = setInterval(function () {
+          if (!f.isConnected || ++tries > 12) { clearInterval(tick); return; }
+          var w = f.contentWindow; if (!w) return;
+          w.postMessage(JSON.stringify({ event: 'listening', id: 'abe-cc' }), YT);
+          w.postMessage(JSON.stringify({ event: 'command', func: 'loadModule', args: ['captions'] }), YT);
+          w.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', { languageCode: want }] }), YT);
+        }, 1000);
+      });
       box.resetVideo = v.resetVideo;
       v.replaceWith(box);
       if (box.parentNode.classList.contains('vslide')) box.parentNode.classList.add('playing');
