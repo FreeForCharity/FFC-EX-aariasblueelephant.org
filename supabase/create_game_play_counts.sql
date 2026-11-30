@@ -32,7 +32,9 @@ begin
                'doughlab','magnetblocks','helpinghands','grocery','dayplanner','feelings','rhythm','flying',
                'softball',
                -- cards (page views, envelope opened, watched to the end)
-               'card-thanksgiving','card-thanksgiving-open','card-thanksgiving-end') then
+               'card-thanksgiving','card-thanksgiving-open','card-thanksgiving-end',
+               -- GivingTuesday page: visits, PayPal clicks, Zeffy clicks
+               'gt-page','gt-paypal','gt-zeffy') then
     return;
   end if;
   insert into public.game_play_counts (game, day, plays)
@@ -62,7 +64,9 @@ begin
   if g not in ('elly-tubbies','blockcraft','nilus-world','roadsafety',
                'doughlab','magnetblocks','helpinghands','grocery','dayplanner','feelings','rhythm','flying',
                'softball',
-               'card-thanksgiving','card-thanksgiving-open','card-thanksgiving-end') then
+               'card-thanksgiving','card-thanksgiving-open','card-thanksgiving-end',
+               -- GivingTuesday page: visits, PayPal clicks, Zeffy clicks
+               'gt-page','gt-paypal','gt-zeffy') then
     return;
   end if;
   insert into public.game_play_counts (game, day, plays, seconds)
