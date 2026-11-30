@@ -125,6 +125,9 @@ const GAME_PLAY_LABELS: Record<string, string> = {
     'card-thanksgiving': 'Thanksgiving card: visits 🦃',
     'card-thanksgiving-open': 'Thanksgiving card: opened ✉️',
     'card-thanksgiving-end': 'Thanksgiving card: watched to the end ⭐',
+    'gt-page': tr('GivingTuesday page: visits 💙', 'Página de GivingTuesday: visitas 💙'),
+    'gt-paypal': tr('GivingTuesday page: PayPal clicks 💛', 'Página de GivingTuesday: clics en PayPal 💛'),
+    'gt-zeffy': tr('GivingTuesday page: Zeffy clicks 💚', 'Página de GivingTuesday: clics en Zeffy 💚'),
 };
 
 interface GamePlayRow {
