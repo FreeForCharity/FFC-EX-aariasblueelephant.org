@@ -1643,9 +1643,16 @@
   }
 
   $('lang').addEventListener('click', function () {
+    // a YouTube video that's playing was loaded in the old language (captions, Spanish upload),
+    // so stop it now and restart it in the new language after switching
+    var replay = [];
+    document.querySelectorAll('#vtrack .vslide.playing').forEach(function (sl) {
+      var box = sl.querySelector('.video.playing'); if (box && box.resetVideo) { box.resetVideo(); replay.push(sl.querySelector('button.video')); }
+    });
     lang = lang === 'en' ? 'es' : 'en';
     try { localStorage.setItem('abe.lang', lang); } catch (e) { /* ignore */ }
     render();
+    replay.forEach(function (b) { if (b) b.click(); });
   });
 
   document.querySelectorAll('.shareBtn').forEach(function (b) {
