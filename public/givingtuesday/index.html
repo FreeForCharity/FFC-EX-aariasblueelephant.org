@@ -459,6 +459,9 @@
   .starsFirst, .starNext { display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 999px; font-weight: 900; text-decoration: none; white-space: nowrap; font-size: .95rem; }
   .starsFirst { background: #fff; color: #16255c; box-shadow: 0 2px 0 #d99a1e; }
   .starNext { background: #16255c; color: #FFD43B; }
+  /* staff-posted news ("🧸 2 HERO sensory kits funded!"): its own blue pill, so it doesn't blend into the ticker text or the Star chips */
+  .newsChip { display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 999px; background: #0369a1; color: #fff;
+    font-weight: 900; font-size: .95rem; white-space: nowrap; box-shadow: 0 2px 0 #0b2238, 0 6px 12px -8px rgba(0, 0, 0, .45); }
   .starsGive { display: none; flex: none; align-items: center; min-height: 38px; padding: 6px 18px; border-radius: 999px; background: #16255c; color: #fff;
     font-weight: 900; font-size: .98rem; text-decoration: none; white-space: nowrap; box-shadow: 0 3px 0 #0b1538, 0 8px 16px -8px rgba(0, 0, 0, .6); }
   .starsGive:hover, .starsGive:focus-visible { background: #0b2238; color: #FFD43B; }
@@ -1420,7 +1423,7 @@
           c.appendChild(e); c.appendChild(document.createTextNode(x.name));
         });
       }
-      news.forEach(function (x) { txt('tk', x.name, copy); });
+      news.forEach(function (x) { txt('newsChip', x.name, copy); });
       txt('tk', t.tkFree, copy);
       if (Date.now() < END) txt('tk', t.tkMatch, copy);
       txt('tk', t.tkJersey, copy); txt('tk', t.tkKit, copy); txt('tk', t.tkKit2, copy);
