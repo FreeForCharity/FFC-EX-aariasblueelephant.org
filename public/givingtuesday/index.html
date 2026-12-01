@@ -132,6 +132,10 @@
   .gtName { margin: 0; font-size: clamp(2.2rem, 11vw, 4rem); line-height: 1; font-weight: 900; letter-spacing: -.025em; }
   .gtName span { color: #FFD43B; }
   .gtProud { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px auto 0; width: fit-content; color: #e6f1ff; font-weight: 800; font-size: .92rem; }
+  .press { display: block; width: fit-content; margin: 10px auto 0; padding: 5px 14px; border-radius: 999px; background: rgba(255, 255, 255, .12);
+    color: #fff; font-weight: 800; font-size: .88rem; text-decoration: none; white-space: nowrap; max-width: 100%; border: 1px solid rgba(255, 255, 255, .3); }
+  .press:hover, .press:focus-visible { background: rgba(255, 255, 255, .22); text-decoration: underline; }
+  .pressNew { margin: -4px 0 14px; font-weight: 800; } .pressNew a { color: #0369a1; }
   .gtProud img { display: block; height: 40px; width: auto; border-radius: 8px; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .6); }
   .gt .strip { margin-top: 12px; }
   .collage { grid-area: art; position: relative; min-width: 0; }
@@ -413,7 +417,7 @@
     .brand { flex-direction: column; text-align: center; gap: 14px; } .brandTxt { text-align: center; max-width: 340px; }
     .badge { width: clamp(150px, 14.5vw, 210px); height: clamp(150px, 14.5vw, 210px); padding: 9px; }
     .hero .name { font-size: clamp(1.6rem, 2.2vw, 2rem); } .hero .tag { font-size: 1.05rem; margin-bottom: 12px; }
-    .gt { text-align: left; align-self: end; } .gtProud { align-items: flex-start; margin-left: 0; } .gtName { font-size: clamp(2.6rem, 3.9vw, 3.8rem); }
+    .gt { text-align: left; align-self: end; } .gtProud { align-items: flex-start; margin-left: 0; } .press { margin-left: 0; } .gtName { font-size: clamp(2.6rem, 3.9vw, 3.8rem); }
     .cta { justify-items: start; align-self: start; } .ctaRow { justify-content: flex-start; }
     .mosaic { max-height: 540px; }
     .page { grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "head aside" "vids aside" "main aside"; gap: 8px 40px; padding-top: 32px; max-width: 1340px; }  /* wider, so the video carousel is big */
@@ -565,6 +569,8 @@
       <!-- official GivingTuesday logo (givingtuesday.org/logos; only the empty canvas around it trimmed) -->
       <!-- not a link on purpose: the badge builds trust without sending givers off the page -->
       <div class="gtProud"><img src="gt_logo.png" alt="GivingTuesday logo" data-alt="gtLogoAlt" width="930" height="130"><span data-t="gtProud">Proud to take part in #GivingTuesday</span></div>
+      <!-- the Mountain House Observer's Nov. 29 story on this campaign; opens in a new tab so the giving page stays open -->
+      <a class="press" href="https://mountainhouse.observer/stories/local-nonprofit-aaria-s-blue-elephant-launches-givingtuesday-8e7sx1" target="_blank" rel="noopener" data-t="press">📰 As seen in the Mountain House Observer ↗</a>
     </div>
     <div class="collage" id="collage" role="button" tabindex="0">
       <svg class="mosaic" id="mosaic" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -723,6 +729,7 @@
     </section>
 
     <h2 data-t="recH">Recognized and in the news</h2>
+    <p class="pressNew"><a href="https://mountainhouse.observer/stories/local-nonprofit-aaria-s-blue-elephant-launches-givingtuesday-8e7sx1" target="_blank" rel="noopener" data-t="pressNew">📰 New: “Local Nonprofit Aaria’s Blue Elephant Launches GivingTuesday Campaign to Expand Inclusive Youth Programs in 2027” · Mountain House Observer, Nov. 29 ↗</a></p>
     <!-- certificates and news clippings; arrows on both sides, swipe on phones, tap to read full size -->
     <div class="car" id="car" role="region" aria-roledescription="carousel">
       <div class="track" id="track">
@@ -860,7 +867,7 @@
       tagline: 'Building a New Inclusive World', shine: 'Every Star Shines',
       h1: 'This GivingTuesday, help keep every program free in 2027',
       lede: 'Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.',
-      gtDate: 'Tuesday, December 1', stripBefore: 'Starts in', stripBeforeDay: '📅 GivingTuesday is Tuesday, December 1', gtProud: 'Proud to take part in #GivingTuesday', gtLogoAlt: 'GivingTuesday logo',
+      gtDate: 'Tuesday, December 1', stripBefore: 'Starts in', stripBeforeDay: '📅 GivingTuesday is Tuesday, December 1', gtProud: 'Proud to take part in #GivingTuesday', press: '📰 As seen in the Mountain House Observer ↗', pressNew: '📰 New: “Local Nonprofit Aaria’s Blue Elephant Launches GivingTuesday Campaign to Expand Inclusive Youth Programs in 2027” · Mountain House Observer, Nov. 29 ↗', gtLogoAlt: 'GivingTuesday logo',
       matchHead: 'We’re eligible for PayPal’s GivingTuesday match', matchSub: 'On Dec. 1, give with PayPal and your gift may be matched (up to $250 per donor, while funds last). Give early!', giveNow: '💙 Give now', stripDuring: '🎉 It’s GivingTuesday! Give today',
       stripAfter: '💙 Thank you! Gifts are still welcome through December', d: 'd', h: 'h', m: 'm',
       matchTag: 'We’re eligible: on Dec. 1, PayPal may match your gift, up to $250 per donor, while funds last.',
@@ -932,7 +939,7 @@
       tagline: 'Construyendo un Nuevo Mundo Inclusivo', shine: 'Cada estrella brilla',
       h1: 'Este GivingTuesday, ayúdanos a que cada programa siga siendo gratis en 2027',
       lede: 'Todo lo que hacemos es gratis para las familias y lo hacen solo voluntarios. Tu donación apoya nuestros programas de 2027.',
-      gtDate: 'Martes 1 de diciembre', stripBefore: 'Empieza en', stripBeforeDay: '📅 GivingTuesday es el martes 1 de diciembre', gtProud: 'Orgullosos de participar en #GivingTuesday', gtLogoAlt: 'Logo de GivingTuesday',
+      gtDate: 'Martes 1 de diciembre', stripBefore: 'Empieza en', stripBeforeDay: '📅 GivingTuesday es el martes 1 de diciembre', gtProud: 'Orgullosos de participar en #GivingTuesday', press: '📰 Visto en el Mountain House Observer ↗', pressNew: '📰 Nuevo: “Local Nonprofit Aaria’s Blue Elephant Launches GivingTuesday Campaign to Expand Inclusive Youth Programs in 2027” · Mountain House Observer, 29 de nov. (en inglés) ↗', gtLogoAlt: 'Logo de GivingTuesday',
       matchHead: 'Somos elegibles para el aporte igualado de PayPal de GivingTuesday', matchSub: 'El 1 de dic., dona con PayPal y tu donación podría igualarse (hasta $250 por donante, mientras haya fondos). ¡Dona temprano!', giveNow: '💙 Dona ahora', stripDuring: '🎉 ¡Hoy es GivingTuesday! Dona hoy',
       stripAfter: '💙 ¡Gracias! Seguimos recibiendo donaciones durante todo diciembre', d: 'd', h: 'h', m: 'min',
       matchTag: 'Somos elegibles: el 1 de dic., PayPal podría igualar tu donación, hasta $250 por donante, mientras haya fondos.',
