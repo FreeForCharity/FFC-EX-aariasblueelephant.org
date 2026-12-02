@@ -191,6 +191,7 @@
   .cd { margin: 10px auto 0; width: fit-content; max-width: 100%; padding: 6px 16px; border-radius: 999px; background: rgba(255, 196, 57, .14);
     box-shadow: inset 0 0 0 1.5px rgba(255, 212, 59, .55); color: #fff; font-weight: 800; font-size: .95rem; text-align: center; }
   .cd b { color: var(--gold); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .cd.ticking b { margin: 0 2px; letter-spacing: .02em; }
   .bye { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 24, 44, 0); transition: background .25s ease; pointer-events: none; }
   .bye[hidden] { display: none; }
   .bye.go { background: rgba(8, 24, 44, .93); pointer-events: auto; }
@@ -869,7 +870,7 @@
       lede: 'Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.',
       gtDate: 'Tuesday, December 1', stripBefore: 'Starts in', stripBeforeDay: '📅 GivingTuesday is Tuesday, December 1', gtProud: 'Proud to take part in #GivingTuesday', press: '📰 As seen in the Mountain House Observer ↗', pressNew: '📰 New: “Local Nonprofit Aaria’s Blue Elephant Launches GivingTuesday Campaign to Expand Inclusive Youth Programs in 2027” · Mountain House Observer, Nov. 29 ↗', gtLogoAlt: 'GivingTuesday logo',
       giveNow: '💙 Give now', stripDuring: '🎉 It’s GivingTuesday! Give today',
-      stripAfter: 'Giving Tuesday was 1 December, and you can still give until 31 December', stripClosed: '💙 Thank you for supporting Aaria’s Blue Elephant! You can keep supporting us all year.', daysGive: 'days to go', dayGive: 'day to go', lastDay: 'last day!', cdMany: '⏳ {n} days to go · give by 31 December', cdOne: '⏳ {n} day to go · give by 31 December', cdLast: '⏳ Last day to give in 2026!', d: 'd', h: 'h', m: 'm',
+      stripAfter: 'Giving Tuesday was 1 December, and you can still give until 31 December', stripClosed: '💙 Thank you for supporting Aaria’s Blue Elephant! You can keep supporting us all year.', daysGive: 'days to go', dayGive: 'day to go', lastDay: 'last day!', cdMany: '⏳ {n} days to go · give by 31 December', cdOne: '⏳ {n} day to go · give by 31 December', cdLast: '⏳ Last day! {n} left to give', d: 'd', h: 'h', m: 'm',
       afterNote: 'The PayPal match has ended, but there is still time to give. Every gift goes straight to our programs, and everything we run is free for families. Give by 31 December and you may be able to deduct it on your 2026 taxes (please check with your tax adviser). If your employer matches gifts through Benevity, we are an approved charity there, so your gift may be doubled.',
       tuH: 'Gave today? Tell us so we can thank you.', tuP: 'Send us a short message with your name and how you would like it to appear (or tell us you’d rather stay private), and we’ll add you to our Stars of Giving Tuesday. We never share the amount unless you ask us to.',
       s1: 'free for families', s2: 'at our last festival', daysTo: 'days to go', hoursTo: 'to go', today: 'today!', thanks: 'thank you',
@@ -939,7 +940,7 @@
       lede: 'Todo lo que hacemos es gratis para las familias y lo hacen solo voluntarios. Tu donación apoya nuestros programas de 2027.',
       gtDate: 'Martes 1 de diciembre', stripBefore: 'Empieza en', stripBeforeDay: '📅 GivingTuesday es el martes 1 de diciembre', gtProud: 'Orgullosos de participar en #GivingTuesday', press: '📰 Visto en el Mountain House Observer ↗', pressNew: '📰 Nuevo: “Local Nonprofit Aaria’s Blue Elephant Launches GivingTuesday Campaign to Expand Inclusive Youth Programs in 2027” · Mountain House Observer, 29 de nov. (en inglés) ↗', gtLogoAlt: 'Logo de GivingTuesday',
       giveNow: '💙 Dona ahora', stripDuring: '🎉 ¡Hoy es GivingTuesday! Dona hoy',
-      stripAfter: 'GivingTuesday fue el 1 de diciembre, y todavía puedes donar hasta el 31 de diciembre', stripClosed: '💙 ¡Gracias por apoyar a Aaria’s Blue Elephant! Puedes seguir apoyándonos todo el año.', daysGive: 'días restantes', dayGive: 'día restante', lastDay: '¡último día!', cdMany: '⏳ Faltan {n} días · dona hasta el 31 de diciembre', cdOne: '⏳ Falta {n} día · dona hasta el 31 de diciembre', cdLast: '⏳ ¡Último día para donar en 2026!', d: 'd', h: 'h', m: 'min',
+      stripAfter: 'GivingTuesday fue el 1 de diciembre, y todavía puedes donar hasta el 31 de diciembre', stripClosed: '💙 ¡Gracias por apoyar a Aaria’s Blue Elephant! Puedes seguir apoyándonos todo el año.', daysGive: 'días restantes', dayGive: 'día restante', lastDay: '¡último día!', cdMany: '⏳ Faltan {n} días · dona hasta el 31 de diciembre', cdOne: '⏳ Falta {n} día · dona hasta el 31 de diciembre', cdLast: '⏳ ¡Último día! Quedan {n}', d: 'd', h: 'h', m: 'min',
       afterNote: 'El aporte igualado de PayPal ya terminó, pero todavía hay tiempo para donar. Cada donación va directo a nuestros programas, y todo lo que hacemos es gratis para las familias. Si donas antes del 31 de diciembre, podrías deducirla en tus impuestos de 2026 (consulta con tu asesor de impuestos). Si tu empleador iguala donaciones a través de Benevity, somos una organización aprobada allí, así que tu donación podría duplicarse.',
       tuH: '¿Donaste hoy? Avísanos para darte las gracias.', tuP: 'Envíanos un mensaje corto con tu nombre y cómo te gustaría que aparezca (o dinos si prefieres mantenerlo privado), y te agregaremos a nuestras Estrellas de GivingTuesday. Nunca compartimos el monto, a menos que nos lo pidas.',
       s1: 'gratis para familias', s2: 'en nuestro último festival', daysTo: 'días restantes', hoursTo: 'restantes', today: '¡hoy!', thanks: 'gracias',
@@ -1644,9 +1645,8 @@
     if (now >= CLOSE) { strip.textContent = t.stripClosed; $('daysLeft').textContent = '💙'; $('daysLbl').textContent = t.thanks; return; }
     if (now >= START) {   // "N days to go": whole days after today until Dec. 31 (30 on Dec. 1, 0 on Dec. 31)
       var d0 = new Date(now); d0.setHours(0, 0, 0, 0);
-      var left = Math.round((CLOSE - d0.getTime()) / 86400000) - 1, cd = $('cd'), tpl = left > 1 ? t.cdMany : left === 1 ? t.cdOne : t.cdLast, parts = tpl.split('{n}');
-      cd.textContent = parts[0];
-      if (parts.length > 1) { var b = document.createElement('b'); b.textContent = left; cd.appendChild(b); cd.appendChild(document.createTextNode(parts[1])); }
+      var left = Math.round((CLOSE - d0.getTime()) / 86400000) - 1;
+      cdDraw(left);
     }
     if (now >= END) {
       strip.textContent = t.stripAfter;
@@ -1725,6 +1725,22 @@
 
   render();
   setInterval(clock, 30000);
+  /* the banner countdown: "N days to go" through Dec. 30, then a live hh:mm:ss clock on Dec. 31 */
+  function cdDraw(left) {
+    var t = T[lang], cd = $('cd'), n = left, tpl = left > 1 ? t.cdMany : left === 1 ? t.cdOne : t.cdLast;
+    if (left <= 0) {
+      var s = Math.max(0, Math.floor((CLOSE - Date.now()) / 1000));
+      function two(x) { return x < 10 ? '0' + x : '' + x; }
+      n = two(Math.floor(s / 3600)) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60);
+    }
+    var parts = tpl.split('{n}'), b = document.createElement('b');
+    cd.textContent = parts[0]; b.textContent = n; cd.appendChild(b); cd.appendChild(document.createTextNode(parts[1] || ''));
+    cd.classList.toggle('ticking', left <= 0);
+  }
+  setInterval(function () {   // tick every second, but only on the last day
+    var now = Date.now(), d0 = new Date(now); d0.setHours(0, 0, 0, 0);
+    if (now >= START && now < CLOSE && !document.hidden && Math.round((CLOSE - d0.getTime()) / 86400000) - 1 <= 0) cdDraw(0);
+  }, 1000);
 })();
 </script>
 </body>
