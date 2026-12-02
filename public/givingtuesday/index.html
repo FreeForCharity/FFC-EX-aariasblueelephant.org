@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>GivingTuesday 2026 · Aaria's Blue Elephant · Autism &amp; neurodiversity nonprofit in Mountain House, CA</title>
-<meta name="description" content="Free, volunteer-run programs for autistic, neurodivergent and special-needs kids and their families in Mountain House and Tracy, CA. Give this GivingTuesday, Dec. 1.">
+<meta name="description" content="Free, volunteer-run programs for autistic, neurodivergent and special-needs kids and their families in Mountain House and Tracy, CA. There is still time to give: give by 31 December.">
 <link rel="canonical" href="https://aariasblueelephant.org/givingtuesday/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aaria's Blue Elephant">
@@ -12,7 +12,7 @@
 <meta property="og:locale:alternate" content="es_US">
 <meta property="og:url" content="https://aariasblueelephant.org/givingtuesday/">
 <meta property="og:title" content="GivingTuesday: help keep every ABE program free in 2027">
-<meta property="og:description" content="Everything we run is free for families and run by volunteers. Give on 1 December; PayPal may match your gift.">
+<meta property="og:description" content="Everything we run is free for families and run by volunteers. There is still time to give: give by 31 December.">
 <meta property="og:image" content="https://aariasblueelephant.org/givingtuesday/share.jpg">
 <meta property="og:image:secure_url" content="https://aariasblueelephant.org/givingtuesday/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="#GivingTuesday, Tuesday, December 1. Help keep every program free for families in 2027. Aaria's Blue Elephant: our elephant Nilu made of event photos.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GivingTuesday: help keep every ABE program free in 2027">
-<meta name="twitter:description" content="Everything we run is free for families and run by volunteers. Give on 1 December; PayPal may match your gift.">
+<meta name="twitter:description" content="Everything we run is free for families and run by volunteers. There is still time to give: give by 31 December.">
 <meta name="twitter:image" content="https://aariasblueelephant.org/givingtuesday/share.jpg">
 <meta name="theme-color" content="#0C4A6E">
 <link rel="icon" href="/favicon.png">
@@ -94,12 +94,12 @@
 }
 </script>
 <!-- © 2026 Aaria's Blue Elephant · aariasblueelephant.org
-     GivingTuesday page: navy banner (GivingTuesday + match, logo, mosaic Nilu), then the
+     GivingTuesday page: navy banner (GivingTuesday, logo, mosaic Nilu), then the
      headline and videos on the left with the donate panel on the right (sticky on tall
      screens). On phones the donate panel comes straight after the banner, with a give bar.
      Bilingual EN/ES via localStorage 'abe.lang'; Spanish is AI-translated (see the general
      disclosure). English text is also written into the HTML so the page works without JS.
-     Only approved facts; PayPal's match wording is PayPal's own. Photos with children are
+     Only approved facts. PayPal's Dec. 1 offer ended, so the page no longer mentions it. Photos with children are
      used with the families' consent (AJ, Nov 2026); our own text never names a child
      (published news clippings are shown as printed). -->
 <style>
@@ -118,9 +118,9 @@
      and a little burst of hearts that fall when you tap an empty spot. Both canvases ignore the pointer. */
   #bgnet { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .9; }
   #burst { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
-  /* ── hero: one navy banner. GivingTuesday and the PayPal match on the left, the logo
+  /* ── hero: one navy banner. GivingTuesday and the give button on the left, the logo
      in the middle, the mosaic Nilu (photo collage, drawn by the script from PHOTOS) on the other.
-     Phones stack it: brand, GivingTuesday, Nilu, match + give. ── */
+     Phones stack it: brand, GivingTuesday, Nilu, give. ── */
   .hero { position: relative; color: #fff; padding: 18px 14px 24px; overflow: hidden;
     background: #0b2238 radial-gradient(rgba(255, 255, 255, .08) 1.5px, transparent 1.7px) 0 0 / 18px 18px; }
   .heroIn { max-width: 1200px; margin: 0 auto; display: grid; gap: 16px; grid-template-areas: "brand" "gt" "art" "cta"; }
@@ -186,7 +186,8 @@
   }
 
   /* on PayPal / Zeffy: Nilu pops up, hops, then zooms away into the distance before the payment page opens */
-  body.gtOver .match, body.gtOver .matchtag, body.gtOver .ppfine { display: none; }   /* the match is over */
+  /* the "there is still time" notice shows from Dec. 1 to Dec. 31 (visitor's own date) */
+  body.gtBefore .afterNote, body.gtClosed .afterNote { display: none; }
   .bye { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 24, 44, 0); transition: background .25s ease; pointer-events: none; }
   .bye[hidden] { display: none; }
   .bye.go { background: rgba(8, 24, 44, .93); pointer-events: auto; }
@@ -223,13 +224,8 @@
   .ribbon::before, .ribbon::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
   .ribbon::before { left: -11px; border-right: 12px solid #c25a2c; }
   .ribbon::after { right: -11px; border-left: 12px solid #c25a2c; }
-  /* the PayPal match sign + give button */
+  /* the give button */
   .cta { grid-area: cta; display: grid; gap: 14px; justify-items: center; }
-  .match { display: flex; gap: 12px; align-items: center; max-width: 470px; padding: 12px 18px; border-radius: 18px; text-decoration: none; text-align: left;
-    background: var(--pp); color: var(--ink); box-shadow: 0 0 0 4px rgba(255, 196, 57, .28), 0 16px 30px -16px rgba(0, 0, 0, .7); }
-  .match .mi { font-size: 2rem; line-height: 1; }
-  .match b { display: block; font-size: 1.2rem; font-weight: 900; line-height: 1.15; }
-  .match small { display: block; font-size: .9rem; font-weight: 700; line-height: 1.3; margin-top: 2px; }
   .ctaRow { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
   .give { display: inline-flex; align-items: center; min-height: 50px; padding: 0 28px; border-radius: 999px; background: #fff; color: var(--ink);
     font-weight: 900; font-size: 1.08rem; text-decoration: none; box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .7); }
@@ -351,9 +347,6 @@
 
   /* ── donate panel ── */
   .panel { border-radius: 20px; padding: 18px 16px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 18px 40px -26px rgba(12, 74, 110, .55); }
-  .matchtag { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: #fff7da; box-shadow: inset 0 0 0 1.5px #f6cf55;
-    font-weight: 800; color: #7c5300; font-size: .92rem; line-height: 1.3; }
-  .matchtag span:first-child { font-size: 1.4rem; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; text-align: center; }
   .stats div { padding: 8px 4px; border-radius: 12px; background: #f8fafc; }
   .stats b { display: block; font-size: 1.25rem; line-height: 1.1; color: var(--navy); font-weight: 900; font-variant-numeric: tabular-nums; }
@@ -374,9 +367,13 @@
   .own.on { box-shadow: inset 0 0 0 3px var(--navy); background: #fff; }
   .sponsorLine { margin: 10px 2px 0; font-size: .84rem; line-height: 1.4; color: var(--ink2); text-align: center; }
   .sponsorLine a { font-weight: 800; color: var(--navy); white-space: nowrap; }
-  .starsLine { margin: 10px 2px 0; padding: 10px 12px; border-radius: 12px; background: #fffbea; box-shadow: inset 0 0 0 1px #f3dc8f;
-    font-size: .84rem; line-height: 1.45; color: #6b4e00; text-align: center; }
-  .starsLine a { font-weight: 800; color: var(--navy); }
+  .afterNote { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #eef7ff; box-shadow: inset 0 0 0 1.5px #bfdcf5;
+    color: var(--ink); font-size: .98rem; font-weight: 600; line-height: 1.5; }
+  /* "tell us you gave", right under the donate buttons */
+  .tellUs { margin: 12px 2px 0; padding: 12px 14px; border-radius: 12px; background: #fffbea; box-shadow: inset 0 0 0 1px #f3dc8f; font-size: .88rem; line-height: 1.45; color: var(--ink2); }
+  .tellUs h2 { margin: 0 0 4px; font-size: 1rem; font-weight: 900; color: var(--navy); line-height: 1.3; }
+  .tellUs p { margin: 0 0 6px; }
+  .tellUs a { font-weight: 800; color: var(--navy); overflow-wrap: anywhere; }
   .chosen { margin: 12px 0 0; font-size: .85rem; color: var(--muted); text-align: center; min-height: 1.3em; }
   .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 14px 16px; margin-top: 10px;
     border-radius: 999px; font-weight: 900; font-size: 1.08rem; text-decoration: none; text-align: center; border: 0; cursor: pointer;
@@ -410,7 +407,7 @@
 
   /* ── laptops: story left, donate panel right and in view ── */
   @media (min-width: 960px) {
-    /* laptops: GivingTuesday + match on the left, the logo in the middle, Nilu on the right */
+    /* laptops: GivingTuesday + give on the left, the logo in the middle, Nilu on the right */
     .hero { padding: 26px 28px 36px; }
     .heroIn { max-width: 1400px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.05fr); grid-template-areas: "gt brand art" "cta brand art";
       column-gap: clamp(36px, 5.5vw, 110px); row-gap: 22px; align-items: center; }
@@ -484,17 +481,16 @@
   /* ── gold where it matters: the give buttons, the chosen gift, the donate panel ──
      Gentle motion only (a slow shine and glow); all of it stops with prefers-reduced-motion. */
   :root { --foil: linear-gradient(135deg, #fff4b8 0%, #f8d457 24%, #e3a521 50%, #fbe08a 72%, #cf8e12 100%); }
-  .btn.paypal, .give, .match { position: relative; overflow: hidden; isolation: isolate; }
+  .btn.paypal, .give { position: relative; overflow: hidden; isolation: isolate; }
   .btn.paypal, .give { background: var(--foil); color: #16255c; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
   .btn.paypal { box-shadow: 0 14px 26px -12px rgba(170, 110, 0, .9), inset 0 -3px 0 rgba(120, 70, 0, .18); animation: goldGlow 3.2s ease-in-out infinite; }
   .give { box-shadow: 0 0 24px -2px rgba(245, 197, 66, .55), 0 14px 26px -14px rgba(0, 0, 0, .7); }
   .give:hover { background: var(--foil); filter: brightness(1.06); }
-  .match { background: var(--foil); box-shadow: 0 0 30px -4px rgba(245, 197, 66, .5), 0 16px 30px -16px rgba(0, 0, 0, .7); }
   /* a soft light sweeps across every few seconds */
-  .btn.paypal::after, .give::after, .match::after { content: ""; position: absolute; z-index: -1; top: -30%; bottom: -30%; left: -60%; width: 40%;
+  .btn.paypal::after, .give::after { content: ""; position: absolute; z-index: -1; top: -30%; bottom: -30%; left: -60%; width: 40%;
     transform: skewX(-22deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .8), transparent); animation: sweep 4.8s ease-in-out infinite; }
-  .give::after { animation-delay: 1.2s; } .match::after { animation-delay: 2.4s; }
-  .btn.paypal > *, .give > *, .match > * { position: relative; }
+  .give::after { animation-delay: 1.2s; }
+  .btn.paypal > *, .give > * { position: relative; }
   @keyframes sweep { 0%, 68% { left: -60%; } 100% { left: 130%; } }
   @keyframes goldGlow { 0%, 100% { box-shadow: 0 14px 26px -12px rgba(170, 110, 0, .9), 0 0 0 0 rgba(245, 197, 66, 0); }
     50% { box-shadow: 0 14px 26px -12px rgba(170, 110, 0, .9), 0 0 0 9px rgba(245, 197, 66, .3); } }
@@ -508,7 +504,6 @@
     background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--ga), #fff1b8, #f2c14e, #d99a1e, #f8d66d, #b9780f, #fff1b8) border-box;
     box-shadow: 0 22px 44px -24px rgba(201, 139, 18, .6); animation: goldRing 10s linear infinite; }
   @keyframes goldRing { to { --ga: 360deg; } }
-  .matchtag { background: linear-gradient(135deg, #fffbea, #fff1c4); box-shadow: inset 0 0 0 1.5px #ecc04a; }
   /* the chosen gift glows gold */
   .amt.on { box-shadow: inset 0 0 0 3px #d99a1e, 0 0 0 4px rgba(245, 197, 66, .32), 0 12px 22px -14px rgba(201, 139, 18, .9); }
   .amt.on::after { background: var(--foil); color: #16255c; }
@@ -524,7 +519,7 @@
 
   @media (max-width: 374px) {
     .brandTxt { min-width: 0; } .hero .name { font-size: 1.2rem; } .ribbon { white-space: normal; font-size: .85rem; }
-    .gtName { font-size: 1.95rem; } .badge { width: 84px; height: 84px; } .match { padding: 10px 12px; } .match b { font-size: 1.05rem; }
+    .gtName { font-size: 1.95rem; } .badge { width: 84px; height: 84px; }
   }
   /* small laptops: keep the middle column slim so Nilu still gets room */
   @media (min-width: 960px) and (max-width: 1199px) {
@@ -535,7 +530,6 @@
   /* short laptop screens (pinned ribbon on top): keep the PayPal button in view; the ribbon's Give now does the pointing */
   @media (min-width: 960px) and (max-height: 820px) {
     .panel .pointer { display: none; }
-    .panel .matchtag { padding: 7px 10px; }
     .panel .lbl { margin-top: 6px; }
   }
 </style>
@@ -549,7 +543,7 @@
        Pauses under the pointer (or for a few seconds after a tap); tapping a name pops hearts. -->
   <div class="stars" id="stars" role="region" aria-labelledby="starsL">
     <span class="starsTag"><span aria-hidden="true">🌟</span><span class="tl" id="starsL" data-t="starsL">GivingTuesday Stars</span><span class="starsCount" id="starsCount"></span></span>
-    <div class="starsTrack" id="starsTrack"><div class="starsRow" id="starsRow"><a class="starsFirst" href="#panel" data-t="starsFirst">⭐ Be our first GivingTuesday Star! Give today →</a></div></div>
+    <div class="starsTrack" id="starsTrack"><div class="starsRow" id="starsRow"><a class="starsFirst" href="#panel" data-t="starsFirst">⭐ Be our first star. Give and tell us →</a></div></div>
     <a class="starsGive" href="#panel" data-t="giveNow">💙 Give now</a>
     <button class="lang" id="lang" type="button"></button>
   </div>
@@ -577,7 +571,6 @@
       <p class="lookCloser" data-t="lookCloser">🔍 Look closer: our celebrations, from a sensory‑friendly egg hunt to the Inclusion Festival</p>
     </div>
     <div class="cta">
-      <a class="match" href="#panel"><span class="mi" aria-hidden="true">🎁</span><span><b data-t="matchHead">We’re eligible for PayPal’s GivingTuesday match</b><small data-t="matchSub">On Dec. 1, give with PayPal and your gift may be matched (up to $250 per donor, while funds last). Give early!</small></span></a>
       <div class="ctaRow">
         <a class="give" href="#panel" data-t="giveNow">💙 Give now</a>
         <div class="icons">
@@ -656,12 +649,12 @@
   <div class="head">
     <h1 data-t="h1">This GivingTuesday, help keep every program free in 2027</h1>
     <p class="lede" data-t="lede">Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.</p>
+    <p class="afterNote" data-t="afterNote">The PayPal match has ended, but there is still time to give. Every gift goes straight to our programs, and everything we run is free for families. Give by 31 December and you may be able to deduct it on your 2026 taxes (please check with your tax adviser). If your employer matches gifts through Benevity, we are an approved charity there, so your gift may be doubled.</p>
   </div>
 
   <!-- donate panel: right column on laptops, straight after the banner on phones -->
   <aside class="aside">
     <div class="panel" id="panel">
-      <div class="matchtag"><span aria-hidden="true">🎁</span><span data-t="matchTag">We’re eligible: on Dec. 1, PayPal may match your gift, up to $250 per donor, while funds last.</span></div>
       <p class="lbl" data-t="pick">Choose your gift</p>
       <div class="amts" id="amts">
         <button class="amt" type="button" aria-pressed="false" data-amt="20"><img src="t_jersey.webp" alt=""><span class="v">$20</span><span class="d" data-t="g20">puts a jersey on 1 Special Olympics athlete or coach</span></button>
@@ -675,17 +668,20 @@
       <a class="btn paypal" id="giveTop" href="https://www.paypal.com/us/fundraiser/charity/5767054" data-href="paypal"><span data-t="paypal">Give with PayPal</span></a>
       <a class="btn zeffy" href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" data-href="zeffy"><span data-t="zeffy">Give on our Zeffy page</span></a>
       <p class="nofee" data-t="nofee">✅ Neither one charges ABE a fee. Zeffy may suggest an optional tip for Zeffy; you can change it.</p>
+      <!-- "tell us you gave": the site's existing contact address; we add Stars by hand in Dashboard → GivingTuesday Stars, names only -->
+      <div class="tellUs">
+        <h2 data-t="tuH">Gave today? Tell us so we can thank you.</h2>
+        <p data-t="tuP">Send us a short message with your name and how you would like it to appear (or tell us you’d rather stay private), and we’ll add you to our Stars of Giving Tuesday. We never share the amount unless you ask us to.</p>
+        <a href="mailto:info@aariasblueelephant.org?subject=GivingTuesday%20Star">✉️ info@aariasblueelephant.org</a>
+      </div>
       <p class="sponsorLine"><span data-t="sponsor">Sponsoring a whole sport? A $500 Gold sponsorship sponsors one Special Olympics sport for the season, with your logo.</span>
         <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" data-href="zeffy" data-t="sponsorGo">Give it on our Zeffy page →</a></p>
-      <p class="starsLine"><span data-t="stars">⭐ Thank you from all of us at Aaria’s Blue Elephant! Want to be celebrated as one of our GivingTuesday Stars? After you give, email us and we’ll thank you publicly, only with your OK:</span>
-        <a href="mailto:info@aariasblueelephant.org?subject=GivingTuesday%20Star">info@aariasblueelephant.org</a></p>
       <div class="stats">
         <div><b>100%</b><span data-t="s1">free for families</span></div>
         <div><b>150+</b><span data-t="s2">at our last festival</span></div>
         <div><b id="daysLeft">–</b><span id="daysLbl"></span></div>
       </div>
       <a class="stretchLink" href="#kerry" data-t="stPanel">🗣️ We hope to bring autistic speaker Dr. Kerry Magro to our April Speaker Series. Watch his message →</a>
-      <p class="fine ppfine"><span data-t="paypalFine">PayPal has committed $1 million to match eligible donations to support charities. Beginning on December 1st, eligible donations can be matched up to $250 USD per donor, with each charity eligible to receive up to $10,000 USD in additional matching funds.</span> <a href="https://www.paypal.com/fundraiser/128347937940251433" data-href="ppterms" target="_blank" rel="noopener" data-t="terms">Terms and conditions apply.</a></p>
       <div class="share">
         <span class="t" data-t="shareT">Share</span>
         <a id="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg></a>
@@ -793,13 +789,12 @@
   'use strict';
   var LINKS = {
     paypal: 'https://www.paypal.com/us/fundraiser/charity/5767054',
-    // PayPal's own campaign page for the match (from PayPal's email), where the terms live
-    ppterms: 'https://www.paypal.com/fundraiser/128347937940251433',
     // the site's existing Zeffy donation form (same link the home page uses; confirmed by AJ, Nov 29, 2026)
     zeffy: 'https://www.zeffy.com/en-US/donation-form/aariasblueelephant'
   };
   var URL_SELF = 'https://aariasblueelephant.org/givingtuesday';
-  var START = Date.parse('2026-12-01T00:00:00-08:00'), END = Date.parse('2026-12-02T00:00:00-08:00');   // Pacific time
+  // the visitor's own calendar: before Dec. 1 / on Dec. 1 / Dec. 2–31 (still time to give) / from Jan. 1 (thank-you)
+  var START = new Date(2026, 11, 1).getTime(), END = new Date(2026, 11, 2).getTime(), CLOSE = new Date(2027, 0, 1).getTime();
 
   /* The collage: Nilu (our elephant from the Thanksgiving card) filled with
      small 40-unit colored tiles, with 50 photos from our event albums set in as
@@ -868,15 +863,14 @@
       h1: 'This GivingTuesday, help keep every program free in 2027',
       lede: 'Everything we run is free for families and run entirely by volunteers. Your gift goes toward our 2027 programs.',
       gtDate: 'Tuesday, December 1', stripBefore: 'Starts in', stripBeforeDay: '📅 GivingTuesday is Tuesday, December 1', gtProud: 'Proud to take part in #GivingTuesday', press: '📰 As seen in the Mountain House Observer ↗', pressNew: '📰 New: “Local Nonprofit Aaria’s Blue Elephant Launches GivingTuesday Campaign to Expand Inclusive Youth Programs in 2027” · Mountain House Observer, Nov. 29 ↗', gtLogoAlt: 'GivingTuesday logo',
-      matchHead: 'We’re eligible for PayPal’s GivingTuesday match', matchSub: 'On Dec. 1, give with PayPal and your gift may be matched (up to $250 per donor, while funds last). Give early!', giveNow: '💙 Give now', stripDuring: '🎉 It’s GivingTuesday! Give today',
-      stripAfter: '💙 Thank you! Gifts are still welcome through December', d: 'd', h: 'h', m: 'm',
-      matchTag: 'We’re eligible: on Dec. 1, PayPal may match your gift, up to $250 per donor, while funds last.',
+      giveNow: '💙 Give now', stripDuring: '🎉 It’s GivingTuesday! Give today',
+      stripAfter: 'Giving Tuesday was 1 December, and you can still give until 31 December', stripClosed: '💙 Thank you for supporting Aaria’s Blue Elephant! You can keep supporting us all year.', daysGive: 'days left to give', dayGive: 'day left to give', d: 'd', h: 'h', m: 'm',
+      afterNote: 'The PayPal match has ended, but there is still time to give. Every gift goes straight to our programs, and everything we run is free for families. Give by 31 December and you may be able to deduct it on your 2026 taxes (please check with your tax adviser). If your employer matches gifts through Benevity, we are an approved charity there, so your gift may be doubled.',
+      tuH: 'Gave today? Tell us so we can thank you.', tuP: 'Send us a short message with your name and how you would like it to appear (or tell us you’d rather stay private), and we’ll add you to our Stars of Giving Tuesday. We never share the amount unless you ask us to.',
       s1: 'free for families', s2: 'at our last festival', daysTo: 'days to go', hoursTo: 'to go', today: 'today!', thanks: 'thank you',
       pick: 'Choose your gift', own: 'Choose your own amount',
       chosen: 'You picked $AMT. You’ll enter it on the next screen.', chosenOwn: 'You’ll enter your amount on the next screen.',
       paypal: 'Give with PayPal',
-      paypalFine: 'PayPal has committed $1 million to match eligible donations to support charities. Beginning on December 1st, eligible donations can be matched up to $250 USD per donor, with each charity eligible to receive up to $10,000 USD in additional matching funds.',
-      terms: 'Terms and conditions apply.',
       zeffy: 'Give on our Zeffy page',
       giveHere: 'Your gift starts here', byePP: 'Thank you! 💙 Opening PayPal…', byeZ: 'Thank you! 💙 Opening Zeffy…',
       nofee: '✅ Neither one charges ABE a fee. Zeffy may suggest an optional tip for Zeffy; you can change it.',
@@ -887,11 +881,10 @@
       g250: '2 of these sponsor 1 Special Olympics sport for the season',
       sponsor: 'Sponsoring a whole sport? A $500 Gold sponsorship sponsors one Special Olympics sport for the season, with your logo.',
       sponsorGo: 'Give it on our Zeffy page →',
-      starsL: 'GivingTuesday Stars', starsFirst: '⭐ Be our first GivingTuesday Star! Give today →', starsThanks: '⭐ Thank you, GivingTuesday Stars:',
-      tkFree: '💙 Everything we run is free for families', tkMatch: '🎁 We’re eligible for PayPal’s GivingTuesday match: on Dec. 1, gifts may be matched up to $250 per donor, while funds last',
+      starsL: 'GivingTuesday Stars', starsFirst: '⭐ Be our first star. Give and tell us →', starsThanks: '⭐ Thank you, GivingTuesday Stars:',
+      tkFree: '💙 Everything we run is free for families',
       tkJersey: '🎽 $20 puts a jersey on a Special Olympics athlete', tkKit: '🎨 2 gifts of $50 stock a whole art workshop at the library', tkKit2: '🧸 4 gifts of $100 = 10 HERO sensory kits for families & first responders',
       starsNext: 'Be the next Star →', starsCount: 'N and counting',
-      stars: '⭐ Thank you from all of us at Aaria’s Blue Elephant! Want to be celebrated as one of our GivingTuesday Stars? After you give, email us and we’ll thank you publicly, only with your OK:',
       giftsNote: 'Gift examples show what a gift can do. Every gift goes toward our 2027 programs.',
       storyH: 'Our story',
       mission: '“We envision a world where neurodivergent and neurotypical children grow together.”',
@@ -940,15 +933,14 @@
       h1: 'Este GivingTuesday, ayúdanos a que cada programa siga siendo gratis en 2027',
       lede: 'Todo lo que hacemos es gratis para las familias y lo hacen solo voluntarios. Tu donación apoya nuestros programas de 2027.',
       gtDate: 'Martes 1 de diciembre', stripBefore: 'Empieza en', stripBeforeDay: '📅 GivingTuesday es el martes 1 de diciembre', gtProud: 'Orgullosos de participar en #GivingTuesday', press: '📰 Visto en el Mountain House Observer ↗', pressNew: '📰 Nuevo: “Local Nonprofit Aaria’s Blue Elephant Launches GivingTuesday Campaign to Expand Inclusive Youth Programs in 2027” · Mountain House Observer, 29 de nov. (en inglés) ↗', gtLogoAlt: 'Logo de GivingTuesday',
-      matchHead: 'Somos elegibles para el aporte igualado de PayPal de GivingTuesday', matchSub: 'El 1 de dic., dona con PayPal y tu donación podría igualarse (hasta $250 por donante, mientras haya fondos). ¡Dona temprano!', giveNow: '💙 Dona ahora', stripDuring: '🎉 ¡Hoy es GivingTuesday! Dona hoy',
-      stripAfter: '💙 ¡Gracias! Seguimos recibiendo donaciones durante todo diciembre', d: 'd', h: 'h', m: 'min',
-      matchTag: 'Somos elegibles: el 1 de dic., PayPal podría igualar tu donación, hasta $250 por donante, mientras haya fondos.',
+      giveNow: '💙 Dona ahora', stripDuring: '🎉 ¡Hoy es GivingTuesday! Dona hoy',
+      stripAfter: 'GivingTuesday fue el 1 de diciembre, y todavía puedes donar hasta el 31 de diciembre', stripClosed: '💙 ¡Gracias por apoyar a Aaria’s Blue Elephant! Puedes seguir apoyándonos todo el año.', daysGive: 'días para donar', dayGive: 'día para donar', d: 'd', h: 'h', m: 'min',
+      afterNote: 'El aporte igualado de PayPal ya terminó, pero todavía hay tiempo para donar. Cada donación va directo a nuestros programas, y todo lo que hacemos es gratis para las familias. Si donas antes del 31 de diciembre, podrías deducirla en tus impuestos de 2026 (consulta con tu asesor de impuestos). Si tu empleador iguala donaciones a través de Benevity, somos una organización aprobada allí, así que tu donación podría duplicarse.',
+      tuH: '¿Donaste hoy? Avísanos para darte las gracias.', tuP: 'Envíanos un mensaje corto con tu nombre y cómo te gustaría que aparezca (o dinos si prefieres mantenerlo privado), y te agregaremos a nuestras Estrellas de GivingTuesday. Nunca compartimos el monto, a menos que nos lo pidas.',
       s1: 'gratis para familias', s2: 'en nuestro último festival', daysTo: 'días restantes', hoursTo: 'restantes', today: '¡hoy!', thanks: 'gracias',
       pick: 'Elige tu donación', own: 'Elige tu propio monto',
       chosen: 'Elegiste $AMT. Lo escribirás en la siguiente pantalla.', chosenOwn: 'Escribirás tu monto en la siguiente pantalla.',
       paypal: 'Dona con PayPal',
-      paypalFine: 'PayPal se ha comprometido a aportar $1 millón para igualar donaciones elegibles a organizaciones benéficas. A partir del 1 de diciembre, las donaciones elegibles pueden igualarse hasta $250 USD por donante, y cada organización puede recibir hasta $10,000 USD en fondos de aporte igualado adicionales.',
-      terms: 'Aplican términos y condiciones.',
       zeffy: 'Dona en nuestra página de Zeffy',
       giveHere: 'Tu donación empieza aquí', byePP: '¡Gracias! 💙 Abriendo PayPal…', byeZ: '¡Gracias! 💙 Abriendo Zeffy…',
       nofee: '✅ Ninguna de las dos le cobra comisiones a ABE. Zeffy puede sugerir una propina opcional para Zeffy; puedes cambiarla.',
@@ -959,11 +951,10 @@
       g250: '2 de estas patrocinan 1 deporte de Olimpiadas Especiales durante la temporada',
       sponsor: '¿Quieres patrocinar un deporte completo? Un patrocinio Oro de $500 patrocina un deporte de Olimpiadas Especiales durante la temporada, con tu logo.',
       sponsorGo: 'Hazlo en nuestra página de Zeffy →',
-      starsL: 'Estrellas de GivingTuesday', starsFirst: '⭐ ¡Sé nuestra primera Estrella de GivingTuesday! Dona hoy →', starsThanks: '⭐ Gracias, Estrellas de GivingTuesday:',
-      tkFree: '💙 Todo lo que hacemos es gratis para las familias', tkMatch: '🎁 Somos elegibles para el aporte igualado de PayPal: el 1 de dic., las donaciones podrían igualarse hasta $250 por donante, mientras haya fondos',
+      starsL: 'Estrellas de GivingTuesday', starsFirst: '⭐ Sé nuestra primera estrella. Dona y avísanos →', starsThanks: '⭐ Gracias, Estrellas de GivingTuesday:',
+      tkFree: '💙 Todo lo que hacemos es gratis para las familias',
       tkJersey: '🎽 $20 le da una camiseta a un atleta de Olimpiadas Especiales', tkKit: '🎨 2 donaciones de $50 surten todo un taller de arte en la biblioteca', tkKit2: '🧸 4 donaciones de $100 = 10 kits sensoriales HERO para familias y equipos de emergencia',
       starsNext: 'Sé la próxima Estrella →', starsCount: 'N y contando',
-      stars: '⭐ ¡Gracias de parte de todos en Aaria’s Blue Elephant! ¿Quieres que te celebremos como una de nuestras Estrellas de GivingTuesday? Después de donar, escríbenos y te agradeceremos públicamente, solo con tu permiso:',
       giftsNote: 'Los ejemplos muestran lo que puede hacer una donación. Cada donación apoya nuestros programas de 2027.',
       storyH: 'Nuestra historia',
       mission: '“Imaginamos un mundo donde los niños neurodivergentes y neurotípicos crecen juntos.”',
@@ -1407,6 +1398,7 @@
   var starsItems = null;   // [{ name, kind: 'star' | 'news' }] from gt_stars
   function tickClock() {
     var t = T[lang], now = Date.now();
+    if (now >= CLOSE) return t.stripClosed;
     if (now >= END) return t.stripAfter;
     if (now >= START) return t.stripDuring;
     return t.stripBeforeDay;
@@ -1432,7 +1424,6 @@
       }
       news.forEach(function (x) { txt('newsChip', x.name, copy); });
       txt('tk', t.tkFree, copy);
-      if (Date.now() < END) txt('tk', t.tkMatch, copy);
       txt('tk', t.tkJersey, copy); txt('tk', t.tkKit, copy); txt('tk', t.tkKit2, copy);
       if (stars.length) link('starNext', t.starsNext, copy);
     }
@@ -1642,9 +1633,14 @@
   /* ── countdown in the strip and the "days to go" stat ── */
   function clock() {
     var t = T[lang], now = Date.now(), strip = $('strip');
-    document.body.classList.toggle('gtOver', now >= END);
+    document.body.classList.toggle('gtBefore', now < START);
+    document.body.classList.toggle('gtClosed', now >= CLOSE);
     document.querySelectorAll('.tkClock').forEach(function (e) { e.textContent = tickClock(); });
-    if (now >= END) { strip.textContent = t.stripAfter; $('daysLeft').textContent = '💙'; $('daysLbl').textContent = t.thanks; return; }
+    if (now >= CLOSE) { strip.textContent = t.stripClosed; $('daysLeft').textContent = '💙'; $('daysLbl').textContent = t.thanks; return; }
+    if (now >= END) {   // Dec. 2–31: count the days left in December, today included
+      var left = Math.ceil((CLOSE - now) / 86400000);
+      strip.textContent = t.stripAfter; $('daysLeft').textContent = left; $('daysLbl').textContent = left > 1 ? t.daysGive : t.dayGive; return;
+    }
     if (now >= START) { strip.textContent = t.stripDuring; $('daysLeft').textContent = '🎉'; $('daysLbl').textContent = t.today; return; }
     var s = Math.floor((START - now) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     strip.textContent = t.stripBeforeDay;
