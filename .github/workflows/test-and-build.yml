@@ -40,10 +40,15 @@ jobs:
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+        env:
+          # prerender uses the runner's preinstalled Chrome, as deploy.yml does
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
       - name: Run lint
         run: pnpm run lint
       - name: Run build
         run: pnpm run build
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
