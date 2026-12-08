@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Heart, CheckCircle, Send, ArrowRight, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Button from '../components/Button';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
 import { tr, isEs } from '../lib/lang';
+import { byId, isSelfServe } from '../data/volunteer';
 
 const INTEREST_LABELS_ES: Record<string, string> = {
   'Event Support': 'Apoyo en Eventos',
@@ -18,13 +19,23 @@ const Volunteer: React.FC = () => {
   const { submitVolunteerApp, volunteerApplications } = useData();
   const { user } = useAuth();
   const [submitted, setSubmitted] = useState(false);
+  // ?opp=G01 from a catalog page pre-selects that opportunity
+  const [params] = useSearchParams();
+  const opp = byId(params.get('opp') || '');
+  const oppInterest = opp ? `Opportunity ${opp.id}: ${opp.title[0]}` : '';
+  const [agreed, setAgreed] = useState(false);
+  const [adultOk, setAdultOk] = useState(false);
+  const [bgOk, setBgOk] = useState(false);
+  const [errMsg, setErrMsg] = useState('');
+  const selfServe = !!opp && isSelfServe(opp);
+  const inPerson = opp?.where === 'inperson';
 
   const pendingApp = volunteerApplications.find(app => app.email === user?.email && app.status === 'Pending');
   const [formData, setFormData] = useState({
     name: user?.name || '',
     email: user?.email || '',
     phone: '',
-    interest: 'Event Support',
+    interest: oppInterest || 'Event Support',
     message: ''
   });
 
@@ -44,13 +55,15 @@ const Volunteer: React.FC = () => {
     const result = await submitVolunteerApp({
       name: formData.name,
       email: formData.email,
-      interest: formData.interest,
-    });
+      interest: formData.interest + (inPerson ? ' [18+ confirmed; background check consent]' : ''),
+      phone: formData.phone || undefined,
+      experience: formData.message || undefined,
+    } as any);
 
     if (result.success) {
       setSubmitted(true);
     } else {
-      alert(tr('Submission failed: ', 'Error al enviar: ') + result.error);
+      setErrMsg(tr('Sorry, that didn\u2019t go through. Please try again, or email info@aariasblueelephant.org.', 'Lo sentimos, no se envió. Inténtalo de nuevo o escribe a info@aariasblueelephant.org.'));
     }
   };
 
@@ -93,7 +106,7 @@ const Volunteer: React.FC = () => {
     );
   }
 
-  if (pendingApp) {
+  if (pendingApp && !opp) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 text-center max-w-xl mx-auto">
         <div className="h-16 w-16 rounded-full bg-amber-500/10 flex items-center justify-center mb-6">
@@ -124,18 +137,33 @@ const Volunteer: React.FC = () => {
         <div className="h-16 w-16 rounded-full bg-sky-100 dark:bg-sky-900/20 flex items-center justify-center mb-6">
           <Users className="h-8 w-8 text-sky-600 dark:text-sky-400" />
         </div>
-        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">{tr('Want to Collaborate?', '¿Quieres Colaborar?')}</h2>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">{tr('Sign in to reserve your spot', 'Inicia sesión para reservar tu lugar')}</h2>
         <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
           {tr(
-            'To submit a volunteer application and get involved with our events and events, please sign in or create an account first. This helps us stay connected!',
-            'Para enviar una solicitud de voluntariado y participar en nuestros eventos, primero inicia sesión o crea una cuenta. ¡Esto nos ayuda a mantenernos conectados!'
+            'One click with Google. We ask so we know who is coming, can confirm your hours to your employer, and can thank you. We never share your email.',
+            'Un clic con Google. Lo pedimos para saber quién viene, poder confirmar tus horas a tu empleador y agradecerte. Nunca compartimos tu correo.'
           )}
         </p>
-        <Link to="/login" state={{ returnTo: '/volunteer' }}>
+        {selfServe && (
+          <div className="mb-6 w-full rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-900/20">
+            <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-200">{tr('Good news: you don\u2019t need an account to start this one.', 'Buenas noticias: no necesitas cuenta para empezar este.')}</p>
+            <Link to={`/volunteer/opportunities/${opp!.id}#start`} className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#0C4A6E] px-6 py-3 font-bold text-white hover:bg-sky-900">{tr('Start now', 'Empieza ahora')} <ArrowRight className="h-4 w-4" /></Link>
+            <p className="mt-2 text-xs text-emerald-800 dark:text-emerald-300">{tr('Sign in below only if you want to reserve a spot or get reminders.', 'Inicia sesión abajo solo si quieres reservar un lugar o recibir recordatorios.')}</p>
+          </div>
+        )}
+        {opp && (
+          <p className="mb-6 rounded-xl bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-800 px-4 py-3 text-sm text-sky-900 dark:text-sky-200">
+            {tr('You picked:', 'Elegiste:')} <b>{opp.emoji} {tr(opp.title[0], opp.title[1])}</b>
+          </p>
+        )}
+        <Link to="/login" state={{ returnTo: opp ? `/volunteer?opp=${opp.id}` : '/volunteer' }}>
           <Button size="lg" className="flex items-center gap-2 shadow-lg shadow-sky-500/25">
             {tr('Sign In to Volunteer', 'Iniciar Sesión para Ser Voluntario')} <ArrowRight className="h-4 w-4" />
           </Button>
         </Link>
+        {opp && <Link to="/volunteer/opportunities" className="mt-5 text-sm font-bold text-sky-700 dark:text-sky-400 hover:underline">
+          {tr('Browse remote and team volunteer projects first →', 'Mira primero los proyectos a distancia y en equipo →')}
+        </Link>}
       </div>
     );
   }
@@ -149,10 +177,13 @@ const Volunteer: React.FC = () => {
         <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">{tr('Volunteer With Us', 'Sé Voluntario con Nosotros')}</h1>
         <p className="text-xl text-slate-600 dark:text-slate-300">
           {tr(
-            'Help us create inclusive spaces. We need compassionate individuals for events, events, and administrative support.',
-            'Ayúdanos a crear espacios inclusivos. Necesitamos personas compasivas para eventos y apoyo administrativo.'
+            'Help us create inclusive spaces. We need caring people for events, remote projects and behind-the-scenes support.',
+            'Ayúdanos a crear espacios inclusivos. Necesitamos personas comprometidas para eventos, proyectos a distancia y apoyo detrás de escena.'
           )}
         </p>
+        {opp && <Link to="/volunteer/opportunities" className="mt-4 inline-block font-bold text-sky-700 dark:text-sky-400 hover:underline">
+          {tr('See remote, lunch-time and team projects →', 'Ver proyectos a distancia, a la hora del almuerzo y en equipo →')}
+        </Link>}
       </div>
 
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-xl hover:shadow-2xl hover:border-slate-300 dark:hover:border-slate-700 hover:scale-[1.01] transition-all duration-300">
@@ -201,6 +232,8 @@ const Volunteer: React.FC = () => {
                 value={formData.interest}
                 onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
               >
+                {opp && <option value={oppInterest}>{opp.emoji} {opp.id}: {tr(opp.title[0], opp.title[1])}</option>}
+                <option value="Remote / skills-based">{tr('Remote / skills-based project', 'Proyecto a distancia / de habilidades')}</option>
                 <option value="Event Support">{tr('Event Support', 'Apoyo en Eventos')}</option>
                 <option value="Event Facilitator">{tr('Event Facilitator', 'Facilitador de Eventos')}</option>
                 <option value="Administrative Help">{tr('Administrative Help', 'Ayuda Administrativa')}</option>
@@ -221,6 +254,24 @@ const Volunteer: React.FC = () => {
             ></textarea>
           </div>
 
+          {inPerson && (
+            <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-900/20 dark:text-rose-200">
+              <p className="font-semibold">{tr('This role is in person with children', 'Este rol es en persona con niños')}</p>
+              <label className="flex items-start gap-3"><input type="checkbox" required checked={adultOk} onChange={e => setAdultOk(e.target.checked)} className="mt-1 h-4 w-4 rounded" /><span>{tr('I am 18 or older.', 'Tengo 18 años o más.')}</span></label>
+              <label className="flex items-start gap-3"><input type="checkbox" required checked={bgOk} onChange={e => setBgOk(e.target.checked)} className="mt-1 h-4 w-4 rounded" /><span>{tr('I agree to a background check arranged by ABE before my first session, and to follow ABE\u2019s safety rules. We\u2019ll contact you about next steps; allow about two weeks.', 'Acepto una verificación de antecedentes gestionada por ABE antes de mi primera sesión y seguir las reglas de seguridad de ABE. Te contactaremos sobre los siguientes pasos; calcula unas dos semanas.')}</span></label>
+            </div>
+          )}
+
+          <label className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+            <input type="checkbox" required checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 h-4 w-4 rounded" />
+            <span>
+              {tr('I agree to the volunteer rules: I won\u2019t ask for or share family or donor data, I\u2019ll use only original or licensed work on my personal accounts, and ABE may use and adapt what I make.',
+                  'Acepto las reglas de voluntariado: no pediré ni compartiré datos de familias o donantes, usaré solo trabajo original o con licencia en mis cuentas personales, y ABE puede usar y adaptar lo que yo haga.')}{' '}
+              <Link to="/volunteer/opportunities#vo-rules" className="font-bold text-sky-700 dark:text-sky-400 hover:underline">{tr('Read the rules', 'Leer las reglas')}</Link>
+            </span>
+          </label>
+
+          {errMsg && <p className="rounded-xl bg-rose-50 p-3 text-sm font-semibold text-rose-800 dark:bg-rose-900/20 dark:text-rose-300">{errMsg}</p>}
           <Button type="submit" fullWidth size="lg" className="flex items-center justify-center gap-2">
             {tr('Submit Application', 'Enviar Solicitud')} <Send className="h-4 w-4" />
           </Button>

@@ -172,16 +172,23 @@ const SignInNudge: React.FC = () => {
    disclaimer checkpoint, not an access gate, so it only blocks the landing
    page once per device (localStorage), never individual game URLs. */
 const DISCLAIMER_KEY = 'abe.games.disclaimerAck';
+const VOLUNTEER_ACK_KEY = 'abe.games.disclaimerAck.volunteer';
+/** Volunteers arriving from /volunteer/... (links carry ?from=volunteer) always see the
+ *  notice, even if this device accepted it before; once per browser session. */
+const fromVolunteer = () => { try { return new URLSearchParams(window.location.search).get('from') === 'volunteer'; } catch { return false; } };
 const DisclaimerGate: React.FC = () => {
   const [accepted, setAccepted] = useState(() => {
-    try { return localStorage.getItem(DISCLAIMER_KEY) === '1'; } catch { return true; }
+    try {
+      if (fromVolunteer()) return sessionStorage.getItem(VOLUNTEER_ACK_KEY) === '1';
+      return localStorage.getItem(DISCLAIMER_KEY) === '1';
+    } catch { return true; }
   });
   const [checked, setChecked] = useState(false);
 
   if (accepted) return null;
 
   const acknowledge = () => {
-    try { localStorage.setItem(DISCLAIMER_KEY, '1'); } catch { /* private mode */ }
+    try { localStorage.setItem(DISCLAIMER_KEY, '1'); if (fromVolunteer()) sessionStorage.setItem(VOLUNTEER_ACK_KEY, '1'); } catch { /* private mode */ }
     setAccepted(true);
   };
 
