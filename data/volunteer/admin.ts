@@ -7,8 +7,8 @@ export const ADMIN: Opportunity[] = [
     emoji: '🏀',
     title: ['Find bigger gyms for Special Olympics', 'Encontrar gimnasios más grandes para Special Olympics'],
     summary: [
-      'Research 15 venues near Mountain House, score them and shortlist 6. ABE contacts the venues.',
-      'Investiga 15 espacios cerca de Mountain House, califícalos y elige 6. ABE contacta a los espacios.',
+      'Research 15 venues near our home base, score them and shortlist 6. ABE contacts the venues.',
+      'Investiga 15 espacios cerca de nuestra sede, califícalos y elige 6. ABE contacta a los espacios.',
     ],
     format: 'half',
     hours: 4,
@@ -409,12 +409,12 @@ export const ADMIN: Opportunity[] = [
     audience: ['corporate', 'student', 'family', 'adopt'],
     status: 'open',
     why: [
-      'Families often do not know which local supports exist. A clear guide in English and Spanish saves them time and helps them find help.',
+      'Families often do not know which supports exist. A clear guide in English and Spanish saves them time and helps them find help.',
       'Muchas familias no saben qué apoyos existen cerca de ellas. Una guía clara en inglés y español les ahorra tiempo y les ayuda a encontrar ayuda.',
     ],
     build: [
-      'A Google Doc directory of 24 public resources in 6 categories (4 each) for San Joaquin County and the Tri-Valley, with a link and a one-line description in English and Spanish. ABE reviews it before publishing.',
-      'Un directorio en un documento de Google con 24 recursos públicos en 6 categorías (4 cada una) para el condado de San Joaquín y el Tri-Valley, con enlace y una descripción de una línea en inglés y español. ABE lo revisa antes de publicarlo.',
+      'A Google Doc directory of 24 public resources in 6 categories (4 each) for California families: statewide services plus San Joaquin County and the Tri-Valley, with a link and a one-line description in English and Spanish. ABE reviews it before publishing.',
+      'Un directorio en un documento de Google con 24 recursos públicos en 6 categorías (4 cada una) para familias de California: servicios estatales más el condado de San Joaquín y el Tri-Valley, con enlace y una descripción de una línea en inglés y español. ABE lo revisa antes de publicarlo.',
     ],
     reference: [
       { label: ['ABE website', 'Sitio web de ABE'], url: 'https://aariasblueelephant.org' },

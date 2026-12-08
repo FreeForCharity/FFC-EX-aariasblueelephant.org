@@ -105,8 +105,8 @@ const dayOf = (e: Ev): Opportunity => ({
   where: 'inperson', audience: ['corporate', 'adopt'], status: 'open', bundle: tag(e),
   why: ['Calm, friendly adults at every station are what turn a busy event into a good day for a child who finds crowds hard.',
         'Adultos tranquilos y amables en cada estación convierten un evento concurrido en un buen día para un niño al que le cuestan las multitudes.'],
-  build: [`One shift at the event (${e.name[0]}) near Mountain House: ${e.stations[0]}. You’ll get your role before the day.`,
-          `Un turno en el evento (${e.name[1]}) cerca de Mountain House: ${e.stations[1]}. Recibirás tu rol antes del día.`],
+  build: [`One shift at the event (${e.name[0]}): ${e.stations[0]}. You’ll get your role and the location before the day.`,
+          `Un turno en el evento (${e.name[1]}): ${e.stations[1]}. Recibirás tu rol y la ubicación antes del día.`],
   reference: ref,
   provided: [['A short briefing and safeguarding rules', 'Una charla breve y las reglas de protección'], ['Your role card and the event run-of-show', 'Tu tarjeta de rol y el guion del evento'], ['An ABE volunteer lead on the day', 'Un líder voluntario de ABE ese día']],
   steps: [

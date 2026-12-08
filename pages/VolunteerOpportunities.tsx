@@ -277,7 +277,7 @@ const VolunteerOpportunities: React.FC = () => {
           <div className="motion-safe:animate-[voIn_.6s_ease-out_both]">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-sky-100 ring-1 ring-inset ring-white/20 backdrop-blur">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
-              {tr(`${openCount} projects open now · remote or in person`, `${openCount} proyectos abiertos · a distancia o en persona`)}
+              {tr(`${OPPORTUNITIES.length} volunteer projects · ${openCount} ready to start today`, `${OPPORTUNITIES.length} proyectos de voluntariado · ${openCount} listos para empezar hoy`)}
             </p>
             <h1 className="mt-6 text-[44px] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[56px]">
               {tr('Give an hour.', 'Regala una hora.')}<br />

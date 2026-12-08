@@ -11,7 +11,7 @@ export const OUTINGS: Opportunity[] = [
   {
     id: 'O01', track: 'outings', emoji: '🥾',
     title: ['Scout sensory-friendly trails', 'Explora senderos amigables con lo sensorial'],
-    summary: ['Find 12 public trails near Mountain House and shortlist 4 calm, accessible ones for our weekend family hikes.', 'Encuentra 12 senderos públicos cerca de Mountain House y elige 4 tranquilos y accesibles para nuestras caminatas familiares.'],
+    summary: ['Find 12 public trails near where our families live and shortlist 4 calm, accessible ones for our weekend family hikes.', 'Encuentra 12 senderos públicos cerca de donde viven nuestras familias y elige 4 tranquilos y accesibles para nuestras caminatas familiares.'],
     format: 'half', hours: 4, team: ['1–3 people', '1–3 personas'],
     skills: [['Web research', 'Investigación en internet'], ['Google Sheets', 'Google Sheets']],
     where: 'remote', audience: ['corporate', 'student', 'family', 'adopt'], status: 'open',
