@@ -173,5 +173,10 @@ $$;
 revoke all on function volunteer_stories() from public;
 grant execute on function volunteer_stories() to anon, authenticated;
 
+-- v3 (Dec 8 2026): the form takes hours in 15-minute steps (e.g. 1.25), so keep 2 decimals
+alter table volunteer_feedback alter column hours type numeric(6,2);
+alter table volunteer_completions alter column hours type numeric(7,2);
+
 notify pgrst, 'reload schema';
+
 select 'Volunteer projects ready' as result;
