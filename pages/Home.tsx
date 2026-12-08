@@ -17,6 +17,7 @@ import { tr } from '../lib/lang';
 import FeaturedMessage from '../components/FeaturedMessage';
 import Recognition from '../components/Recognition';
 import GivingTuesdayBanner from '../components/GivingTuesdayBanner';
+import BugBingoCard from '../components/BugBingoCard';
 
 // Move static data outside to allow random initialization
 const pastEvents = [
@@ -318,6 +319,9 @@ const Home: React.FC = () => {
                     </div>
                 </div>
             </section>
+
+            {/* Volunteer team challenge: Bug Hunt Bingo (project G16) */}
+            <BugBingoCard />
 
             {/* Featured message — just above the testimonials */}
             <FeaturedMessage />

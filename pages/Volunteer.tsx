@@ -161,9 +161,9 @@ const Volunteer: React.FC = () => {
             {tr('Sign In to Volunteer', 'Iniciar Sesión para Ser Voluntario')} <ArrowRight className="h-4 w-4" />
           </Button>
         </Link>
-        {opp && <Link to="/volunteer/opportunities" className="mt-5 text-sm font-bold text-sky-700 dark:text-sky-400 hover:underline">
+        <Link to="/volunteer/opportunities" className="mt-5 text-sm font-bold text-sky-700 dark:text-sky-400 hover:underline">
           {tr('Browse remote and team volunteer projects first →', 'Mira primero los proyectos a distancia y en equipo →')}
-        </Link>}
+        </Link>
       </div>
     );
   }
@@ -181,9 +181,9 @@ const Volunteer: React.FC = () => {
             'Ayúdanos a crear espacios inclusivos. Necesitamos personas comprometidas para eventos, proyectos a distancia y apoyo detrás de escena.'
           )}
         </p>
-        {opp && <Link to="/volunteer/opportunities" className="mt-4 inline-block font-bold text-sky-700 dark:text-sky-400 hover:underline">
+        <Link to="/volunteer/opportunities" className="mt-4 inline-block font-bold text-sky-700 dark:text-sky-400 hover:underline">
           {tr('See remote, lunch-time and team projects →', 'Ver proyectos a distancia, a la hora del almuerzo y en equipo →')}
-        </Link>}
+        </Link>
       </div>
 
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-xl hover:shadow-2xl hover:border-slate-300 dark:hover:border-slate-700 hover:scale-[1.01] transition-all duration-300">
