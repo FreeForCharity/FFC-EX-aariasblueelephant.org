@@ -16,9 +16,7 @@ import MediaLightbox from '../components/MediaLightbox';
 import { tr } from '../lib/lang';
 import FeaturedMessage from '../components/FeaturedMessage';
 import Recognition from '../components/Recognition';
-
-// GivingTuesday (Dec 1, 2026) banner stays up through Dec 2 Pacific time
-const GT_BANNER_UNTIL = Date.UTC(2026, 11, 3, 8, 0, 0);
+import GivingTuesdayBanner from '../components/GivingTuesdayBanner';
 
 // Move static data outside to allow random initialization
 const pastEvents = [
@@ -146,15 +144,8 @@ const Home: React.FC = () => {
     return (
         <div className="flex flex-col min-h-screen pt-0 overflow-x-clip bg-slate-50 dark:bg-slate-950 font-sans transition-colors">
 
-            {/* GivingTuesday 2026: banner to the campaign page; hides itself after the campaign */}
-            {Date.now() < GT_BANNER_UNTIL && (
-                <a href="/givingtuesday/" className="group block bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-200 px-4 py-3 text-center text-slate-900 shadow-sm hover:from-amber-300 hover:to-yellow-300">
-                    <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-bold sm:text-base">
-                        <span>💙 {tr('GivingTuesday is Dec. 1: help keep every program free in 2027', 'GivingTuesday es el 1 de dic.: ayúdanos a que cada programa siga siendo gratis en 2027')}</span>
-                        <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-black text-amber-300 group-hover:bg-slate-800 sm:text-sm">{tr('See how →', 'Descubre cómo →')}</span>
-                    </span>
-                </a>
-            )}
+            {/* GivingTuesday 2026: strip to the campaign page with a countdown to Dec 31; hides itself in 2027 */}
+            <GivingTuesdayBanner />
 
             {/* Combined Hero & Track Record Section */}
             <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50/50 via-white to-sky-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-8 lg:py-12 transition-colors">
