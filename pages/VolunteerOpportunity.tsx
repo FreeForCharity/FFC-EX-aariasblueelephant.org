@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Wrench, CheckCircle2, BookOpen, Gift, Package, Target, Mail, Eye } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Wrench, CheckCircle2, BookOpen, Gift, Package, Target, Mail, Eye, Sparkles, RotateCcw, Hourglass } from 'lucide-react';
+import { SkillsBody, HoursCountBody, UnfinishedBody } from '../components/VolunteerExtras';
 import { tr } from '../lib/lang';
 import { byId, FORMATS, TRACKS, RULES, STATUS_LABEL, WHERE_LABEL, AUDIENCE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, type L } from '../data/volunteer';
 import { Badge, StatusBadge, Spots, Progress, TRACK_ICON, TRACK_TINT } from './VolunteerOpportunities';
@@ -88,6 +89,7 @@ const VolunteerOpportunity: React.FC = () => {
           <div className="space-y-5 min-w-0">
             <Section icon={<Target className="h-5 w-5 text-sky-600" />} title={tr('Why it matters', 'Por qué importa')}><p>{t(o.why)}</p></Section>
             <Section icon={<Wrench className="h-5 w-5 text-sky-600" />} title={tr('What you’ll make', 'Qué vas a hacer')}><p>{t(o.build)}</p></Section>
+            <Section icon={<Sparkles className="h-5 w-5 text-sky-600" />} title={tr('Skills needed', 'Habilidades necesarias')}><SkillsBody o={o} /></Section>
 
             <Section icon={<Clock className="h-5 w-5 text-sky-600" />} title={tr('Step by step', 'Paso a paso')}>
               <ol className="space-y-2">
@@ -115,6 +117,8 @@ const VolunteerOpportunity: React.FC = () => {
             <Section icon={<CheckCircle2 className="h-5 w-5 text-emerald-600" />} title={tr('Done means', 'Terminado significa')}>
               <ul className="space-y-1.5">{o.done.map((d, i) => <li key={i} className="flex gap-2 text-sm"><span aria-hidden="true">☐</span><span>{t(d)}</span></li>)}</ul>
             </Section>
+
+            <Section icon={<RotateCcw className="h-5 w-5 text-sky-600" />} title={tr('Didn’t finish? That’s OK', '¿No terminaste? No pasa nada')}><UnfinishedBody /></Section>
 
             <Section icon={<BookOpen className="h-5 w-5 text-sky-600" />} title={tr('Read or copy first', 'Lee o copia primero')}>
               <ul className="space-y-1.5 text-sm">
@@ -145,6 +149,8 @@ const VolunteerOpportunity: React.FC = () => {
               </section>
             )}
 
+            <Section icon={<Hourglass className="h-5 w-5 text-sky-600" />} title={tr('What counts as hours', 'Qué cuenta como horas')}><HoursCountBody /></Section>
+
             <section id="log-hours" className="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-5 sm:p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">⏱️ {t(BENEVITY.title)}</h2>
               <ol className="mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
@@ -155,7 +161,7 @@ const VolunteerOpportunity: React.FC = () => {
                 <code className="flex-1 min-w-0 rounded-lg bg-slate-100 dark:bg-slate-900 px-3 py-2 text-xs text-slate-800 dark:text-slate-200 break-words">{logLine}</code>
                 <button type="button" onClick={copyLog} className="rounded-full bg-[#0C4A6E] px-4 py-2 text-xs font-bold text-white hover:bg-sky-800">{copied ? tr('Copied ✓', 'Copiado ✓') : tr('Copy', 'Copiar')}</button>
               </div>
-              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{tr(`Log the time you actually worked (about ${workHours(o)} h on your own). `, `Registra el tiempo que trabajaste (unas ${workHours(o)} h por tu cuenta). `)}{t(BENEVITY.fine)}</p>
+              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{tr(`Log all the real time you spent, prep included. The work itself is about ${workHours(o)} h. `, `Registra todo el tiempo real que dedicaste, con la preparación. El trabajo en sí son unas ${workHours(o)} h. `)}{t(BENEVITY.fine)}</p>
             </section>
 
             <details className="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-5">

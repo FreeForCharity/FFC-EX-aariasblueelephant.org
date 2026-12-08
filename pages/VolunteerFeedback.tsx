@@ -114,7 +114,7 @@ const VolunteerFeedback: React.FC = () => {
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           <div><label htmlFor="fb-date" className={label}>{tr('Date', 'Fecha')}</label><input id="fb-date" type="date" value={date} onChange={e => setDate(e.target.value)} className={field} /></div>
-          <div><label htmlFor="fb-hours" className={label}>{tr('Hours you actually worked', 'Horas que trabajaste')}</label><input id="fb-hours" type="number" min={0.5} step={0.5} value={hours} onChange={e => setHours(Number(e.target.value))} className={field} /></div>
+          <div><label htmlFor="fb-hours" className={label}>{tr('Real hours you spent (prep included)', 'Horas reales que dedicaste (con preparación)')}</label><input id="fb-hours" type="number" min={0.25} step={0.25} value={hours} onChange={e => setHours(Number(e.target.value))} className={field} /></div>
           <div><label htmlFor="fb-people" className={label}>{tr('People in your group', 'Personas en tu grupo')}</label><input id="fb-people" type="number" min={1} value={people} onChange={e => setPeople(Number(e.target.value))} className={field} /></div>
         </div>
         <fieldset>
@@ -133,9 +133,9 @@ const VolunteerFeedback: React.FC = () => {
           <p className="mt-1 text-xs text-slate-400">{quote.length}/280</p>
         </div>
         <div>
-          <label htmlFor="fb-handed" className={label}>{tr('What did you hand in? (a link, or the file name you emailed us)', '¿Qué entregaste? (un enlace o el nombre del archivo que nos enviaste)')}</label>
+          <label htmlFor="fb-handed" className={label}>{tr('What did you hand in? (a link, or the file name you emailed us; if unfinished, add PARTIAL and the step you stopped at)', '¿Qué entregaste? (un enlace o el nombre del archivo que nos enviaste; si no terminaste, agrega PARCIAL y el paso en que te quedaste)')}</label>
           <input id="fb-handed" value={handedIn} onChange={e => setHandedIn(e.target.value)} maxLength={300} required className={field} placeholder={tr('e.g. link to your review sheet', 'p. ej. enlace a tu hoja de revisión')} />
-          <p className="mt-1 text-xs text-slate-500">{tr('We use this to confirm your hours with your employer. Log only the time you actually worked.', 'Lo usamos para confirmar tus horas con tu empleador. Registra solo el tiempo que trabajaste.')}</p>
+          <p className="mt-1 text-xs text-slate-500">{tr('We use this to confirm your hours with your employer. Count all the real time: learning about ABE, reading, planning, the work and checking it. Unfinished work counts too.', 'Lo usamos para confirmar tus horas con tu empleador. Cuenta todo el tiempo real: conocer ABE, leer, planificar, el trabajo y revisarlo. El trabajo sin terminar también cuenta.')}</p>
         </div>
         <div>
           <label htmlFor="fb-improve" className={label}>{tr('What could we do better? (private, only our team sees this)', '¿Qué podríamos mejorar? (privado, solo lo ve nuestro equipo)')}</label>

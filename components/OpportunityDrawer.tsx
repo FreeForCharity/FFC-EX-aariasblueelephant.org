@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, X, ArrowRight, Clock, MapPin, Users, Target, Wrench, Package, CheckCircle2, BookOpen, Gift, ExternalLink, Copy, Check, Mail, Eye, ShieldCheck, ChevronDown } from 'lucide-react';
+import { Download, X, ArrowRight, Clock, MapPin, Users, Target, Wrench, Package, CheckCircle2, BookOpen, Gift, ExternalLink, Copy, Check, Mail, Eye, ShieldCheck, ChevronDown, Sparkles, RotateCcw, Hourglass } from 'lucide-react';
+import { SkillsBody, HoursCountBody, UnfinishedBody } from './VolunteerExtras';
 import { tr } from '../lib/lang';
 import { byId, FORMATS, TRACKS, RULES, WHERE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, type L } from '../data/volunteer';
 import { liveStatus, type VolunteerLive } from '../lib/volunteerLive';
@@ -130,6 +131,7 @@ const OpportunityDrawer: React.FC<{ id: string | null; live: VolunteerLive; onCl
           )}
           <Block i={0} icon={<Target className="h-4 w-4" />} title={tr('Why it matters', 'Por qué importa')}><p>{t(c.why)}</p></Block>
           <Block i={1} icon={<Wrench className="h-4 w-4" />} title={tr('What you’ll make', 'Qué vas a hacer')}><p>{t(c.build)}</p></Block>
+          <Block i={1} icon={<Sparkles className="h-4 w-4" />} title={tr('Skills needed', 'Habilidades necesarias')}><SkillsBody o={c} /></Block>
           <Block i={2} icon={<Clock className="h-4 w-4" />} title={tr('Step by step', 'Paso a paso')}>
             <ol className="relative space-y-3 border-l border-slate-200 pl-5 dark:border-slate-800">
               <li className="relative"><span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-[#F5C542] ring-4 ring-white dark:ring-slate-950" /><span className="mr-2 text-xs font-semibold text-amber-700 dark:text-amber-300">{tr('Start', 'Inicio')}</span>{tr('Teams: a live 15-minute welcome from ABE. On your own: read "Before you start" below (1 minute).', 'Equipos: una bienvenida en vivo de 15 minutos con ABE. Por tu cuenta: lee "Antes de empezar" abajo (1 minuto).')}</li>
@@ -143,6 +145,7 @@ const OpportunityDrawer: React.FC<{ id: string | null; live: VolunteerLive; onCl
           <Block i={4} icon={<CheckCircle2 className="h-4 w-4" />} title={tr('Done means', 'Terminado significa')}>
             <ul className="space-y-1.5">{c.done.map((d, i) => <li key={i} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{t(d)}</li>)}</ul>
           </Block>
+          <Block i={4} icon={<RotateCcw className="h-4 w-4" />} title={tr('Didn’t finish? That’s OK', '¿No terminaste? No pasa nada')}><UnfinishedBody /></Block>
           <Block i={5} icon={<Gift className="h-4 w-4" />} title={tr('We give you', 'Te damos')}>
             <ul className="space-y-1.5">{c.provided.map((p, i) => <li key={i} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />{t(p)}</li>)}</ul>
           </Block>
@@ -155,8 +158,9 @@ const OpportunityDrawer: React.FC<{ id: string | null; live: VolunteerLive; onCl
           <Block i={7} icon={<ShieldCheck className="h-4 w-4" />} title={tr('Before you start (on your own)', 'Antes de empezar (por tu cuenta)')}>
             <ul className="space-y-1.5 text-sm">{before.map((x, i) => <li key={i} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{t(x)}</li>)}</ul>
           </Block>
+          <Block i={8} icon={<Hourglass className="h-4 w-4" />} title={tr('What counts as hours', 'Qué cuenta como horas')}><HoursCountBody /></Block>
           <Block i={8} icon={<Clock className="h-4 w-4" />} title={tr('Log your hours', 'Registra tus horas')}>
-            <p className="text-sm">{t(BENEVITY.steps[2].body)} {tr(`Log the time you actually worked (about ${workHours(c)} h on your own).`, `Registra el tiempo que trabajaste (unas ${workHours(c)} h por tu cuenta).`)}</p>
+            <p className="text-sm">{t(BENEVITY.steps[2].body)} {tr(`Log all the real time you spent, prep included. The work itself is about ${workHours(c)} h.`, `Registra todo el tiempo real que dedicaste, con la preparación. El trabajo en sí son unas ${workHours(c)} h.`)}</p>
             <div className="mt-2 flex items-center gap-2">
               <code className="min-w-0 flex-1 break-words rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-800 dark:bg-slate-900 dark:text-slate-200">{logLine}</code>
               <button type="button" onClick={copy} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-sky-400 dark:border-slate-700 dark:text-slate-200">{copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}{copied ? tr('Copied', 'Copiado') : tr('Copy', 'Copiar')}</button>

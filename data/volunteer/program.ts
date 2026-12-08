@@ -9,7 +9,7 @@
  * that hours will be matched, that the welcome counts, or that students'
  * hours are matched. Each person logs only their own time.
  */
-import type { L, Format, Track } from './types';
+import type { L, Format, Track, Where } from './types';
 
 export const FORMATS: { key: Format; emoji: string; label: L; length: L; blurb: L }[] = [
   {
@@ -360,5 +360,43 @@ export const BEFORE_YOU_START: L[] = [
   ['By sending us your work, you agree ABE may use and adapt it (see our volunteer terms).', 'Al enviarnos tu trabajo, aceptas que ABE pueda usarlo y adaptarlo (consulta nuestros términos de voluntariado).'],
   ['No family or donor data, no real children\u2019s photos or names, and no AI images of children.', 'Sin datos de familias o donantes, sin fotos ni nombres reales de niños y sin imágenes de niños hechas con IA.'],
   ['You draft, we send: please don\u2019t contact families, venues, funders or media for ABE.', 'Tú preparas, nosotros enviamos: por favor no contactes a familias, lugares, financiadores ni medios por ABE.'],
-  ['Log only the time you actually worked, on Benevity or your company\u2019s platform (copy the line below).', 'Registra solo el tiempo que trabajaste, en Benevity o en la plataforma de tu empresa (copia la línea de abajo).'],
+  ['Log all the real time you spent, prep included (see "What counts as hours"), on Benevity or your company\u2019s platform (copy the line below).', 'Registra todo el tiempo real que dedicaste, incluida la preparación (mira "Qué cuenta como horas"), en Benevity o en la plataforma de tu empresa (copia la línea de abajo).'],
 ];
+
+/** Baseline needs on top of each project's own skills list. */
+export const BASICS: Record<Where, L[]> = {
+  remote: [['A computer with a web browser and email', 'Una computadora con navegador web y correo electrónico']],
+  inperson: [['Age 18 or older', 'Tener 18 años o más'], ['A background check arranged by ABE before your first session', 'Una verificación de antecedentes gestionada por ABE antes de tu primera sesión']],
+};
+
+/** What counts as volunteer hours: all the real time, not just the "doing". */
+export const HOURS_COUNT: { title: L; intro: L; counts: L[]; tips: L[] } = {
+  title: ['What counts as hours', 'Qué cuenta como horas'],
+  intro: ['All the real time you spend on the project counts, not just the making.', 'Cuenta todo el tiempo real que dedicas al proyecto, no solo el de hacerlo.'],
+  counts: [
+    ['Learning about ABE: our mission, the website, the games and who we serve', 'Conocer ABE: nuestra misión, el sitio web, los juegos y a quién servimos'],
+    ['Reading this project page, the rules and the template', 'Leer esta página del proyecto, las reglas y la plantilla'],
+    ['Thinking it through, research and planning', 'Pensarlo, investigar y planificar'],
+    ['The work itself', 'El trabajo en sí'],
+    ['Checking your work, writing your handoff note and sending it', 'Revisar tu trabajo, escribir tu nota de traspaso y enviarla'],
+    ['The 15-minute team welcome, and any check-in with ABE', 'La bienvenida de 15 minutos del equipo y cualquier reunión con ABE'],
+  ],
+  tips: [
+    ['Log your true time, rounded to the nearest 15 minutes. It\u2019s fine if it\u2019s more or less than our estimate.', 'Registra tu tiempo real, redondeado a los 15 minutos más cercanos. Está bien si es más o menos que nuestro cálculo.'],
+    ['Your employer\u2019s policy decides what it matches (some exclude travel time). Check it if you\u2019re not sure.', 'La política de tu empleador decide qué iguala (algunas no incluyen el tiempo de traslado). Revísala si tienes dudas.'],
+  ],
+};
+
+/** What to do with unfinished work: every project is built to be picked up again. */
+export const UNFINISHED: { title: L; intro: L; points: L[] } = {
+  title: ['Didn\u2019t finish? That\u2019s OK', '¿No terminaste? No pasa nada'],
+  intro: ['Every project is built so the next person can pick up where you stopped. Half-done work still helps.', 'Cada proyecto está pensado para que la siguiente persona continúe donde te quedaste. El trabajo a medias también ayuda.'],
+  points: [
+    ['Send what you have. Put PARTIAL and the project code in the email subject.', 'Envía lo que tengas. Pon PARCIAL y el código del proyecto en el asunto del correo.'],
+    ['Add a short handoff note at the top: what\u2019s done, the step you stopped at, what\u2019s left, and anything tricky.', 'Agrega una nota de traspaso breve al inicio: qué está hecho, en qué paso te quedaste, qué falta y cualquier dificultad.'],
+    ['Keep the template\u2019s layout and name the file with the project code and date, so it\u2019s easy to continue.', 'Mantén el formato de la plantilla y nombra el archivo con el código del proyecto y la fecha, para que sea fácil continuar.'],
+    ['Log the real time you spent. It counts, finished or not.', 'Registra el tiempo real que dedicaste. Cuenta, lo hayas terminado o no.'],
+    ['Want to finish it later? Say so in your note. Otherwise the next volunteer or team continues from your note.', '¿Quieres terminarlo después? Dilo en tu nota. Si no, el siguiente voluntario o equipo continúa a partir de tu nota.'],
+    ['Teams: before the session ends, one person gathers everyone\u2019s pieces into one file and writes the note.', 'Equipos: antes de que termine la sesión, una persona junta las partes de todos en un solo archivo y escribe la nota.'],
+  ],
+};
