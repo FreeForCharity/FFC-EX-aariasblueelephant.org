@@ -9,7 +9,7 @@
          off for the whole session even if the visitor later navigates elsewhere. -->
     <script>
       ;(function () {
-        var kidRoute = /^\/(nelus-world|nilus-world|belus-world)\/?$/.test(location.pathname)
+        var kidRoute = /^\/(nelus-world|nilus-world|belus-world|[0-9]{1,2})\/?$/.test(location.pathname)
         // a shop's private page: its key must never reach an analytics account
         var privateRoute = /^\/inclusionfestival\/myshop/i.test(location.pathname)
         if (kidRoute || privateRoute) { window['ga-disable-G-66RGGXFPWC'] = true; return }

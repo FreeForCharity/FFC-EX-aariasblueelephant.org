@@ -440,12 +440,16 @@
     cfg.onPause && cfg.onPause(p);
   }
 
+  // Only the live site counts plays. Local copies (volunteers running a fork,
+  // previews, file://) send nothing, so test sessions never inflate the tallies.
+  const LIVE_SITE = /(^|\.)aariasblueelephant\.org$/.test(location.hostname);
+
   // ---------- anonymous play-time tally (aggregate seconds only, ZERO identifiers) ----------
   // Counts only ACTIVE play: after Play is pressed, not paused, tab visible.
   // Flushed in small batches so a closed tab loses at most a minute.
   const TIME = { acc: 0, last: 0, on: false };
   function timeFlush() {
-    if (window.Capacitor) return;     // native app builds send NOTHING (Kids Category)
+    if (window.Capacitor || !LIVE_SITE) return;     // native app builds send NOTHING (Kids Category); local copies neither
     const s = Math.floor(TIME.acc);
     if (s < 5 || !cfg.anonKey) { return; }
     TIME.acc -= s;
@@ -468,7 +472,7 @@
   // ---------- anonymous play tally (one per session, ZERO identifiers) ----------
   function ping() {
     try {
-      if (window.Capacitor) return;   // native app builds send NOTHING (Kids Category)
+      if (window.Capacitor || !LIVE_SITE) return;   // native app builds send NOTHING (Kids Category); local copies neither
       if (sessionStorage.getItem(`abe_played_${cfg.slug}`)) return;
       sessionStorage.setItem(`abe_played_${cfg.slug}`, '1');
       const KEY = cfg.anonKey; if (!KEY) return;

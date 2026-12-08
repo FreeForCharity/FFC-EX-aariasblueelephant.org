@@ -110,6 +110,9 @@ const Join = lazy(() => import('./pages/Join'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Donate = lazy(() => import('./pages/Donate'));
 const Volunteer = lazy(() => import('./pages/Volunteer'));
+const VolunteerOpportunities = lazy(() => import('./pages/VolunteerOpportunities'));
+const VolunteerOpportunity = lazy(() => import('./pages/VolunteerOpportunity'));
+const VolunteerFeedback = lazy(() => import('./pages/VolunteerFeedback'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const WheelPage = lazy(() => import('./pages/WheelPage'));
 const Resources = lazy(() => import('./pages/Resources'));
@@ -175,6 +178,11 @@ const App: React.FC = () => {
                 <Route path="/permission-denied" element={<PermissionDenied />} />
                 <Route path="/donate" element={<Donate />} />
                 <Route path="/volunteer" element={<Volunteer />} />
+                {/* public catalog of volunteer projects (no sign-in to browse) */}
+                <Route path="/volunteer/opportunities" element={<VolunteerOpportunities />} />
+                <Route path="/volunteer/opportunities/:id" element={<VolunteerOpportunity />} />
+                <Route path="/volunteer/feedback" element={<VolunteerFeedback />} />
+                <Route path="/opportunities" element={<Navigate to="/volunteer/opportunities" replace />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/wheel" element={<WheelPage />} />
                 <Route path="/resources" element={<Resources />} />

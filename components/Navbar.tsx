@@ -118,7 +118,7 @@ const Navbar: React.FC = () => {
 
       <nav className="w-full border-b border-sky-800/10 dark:border-sky-800/50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl transition-colors">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="flex min-h-[90px] lg:h-36 items-center justify-between py-4 lg:py-0">
+          <div className="flex min-h-[90px] lg:h-24 items-center justify-between py-4 lg:py-0">
             {/* Zone 1: Identity (Logo & QR) */}
             <div className="flex items-center gap-4 sm:gap-6 flex-1 justify-start relative">
               <Link id="elephant-mascot" to="/" onClick={(e) => handleNavClick('/', e)} className="flex flex-col items-center gap-2 shrink-0 group relative z-10 -mt-1.5">
@@ -145,18 +145,18 @@ const Navbar: React.FC = () => {
                       <path d="M 75 20 C 130 20, 160 20, 260 20" stroke="url(#iridescent-flow)" strokeWidth="1" strokeOpacity="0.55" strokeLinecap="round" className="opacity-45 xl:opacity-65 group-hover:opacity-100 transition-opacity duration-700 delay-100 stroke-dasharray-[160] stroke-dashoffset-0 group-hover:animate-[dash_2s_linear]" filter="url(#subtle-glow)" />
                     </svg>
                   </div>
-                  <div className="relative z-10 h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg border border-slate-200 dark:border-none group-hover:scale-105 transition-transform duration-300 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                  <div className="relative z-10 h-16 w-16 sm:h-20 sm:w-20 lg:h-14 lg:w-14 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg border border-slate-200 dark:border-none group-hover:scale-105 transition-transform duration-300 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.2)]">
                     <Logo src="/logo.webp" className="h-full w-full relative z-10" alt="Organization Logo" />
                   </div>
                 </div>
-                <span className="font-bold text-slate-800 dark:text-white text-xs sm:text-sm lg:text-base tracking-tight whitespace-nowrap z-10 relative mt-1.5 text-center sm:text-left hidden xs:block">Aaria's Blue Elephant</span>
+                <span className="font-bold text-slate-800 dark:text-white text-xs sm:text-sm lg:text-xs tracking-tight whitespace-nowrap z-10 relative mt-1 lg:mt-0.5 text-center sm:text-left hidden xs:block">Aaria's Blue Elephant</span>
               </Link>
 
               {/* Navbar QR Code CTA */}
               <div className="hidden xl:flex flex-col items-center gap-1.5 pl-4 sm:pl-6 border-l border-slate-200 dark:border-slate-800 shrink-0">
                 <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="group relative shrink-0" title="Make a Donation">
                   <div className="absolute -inset-2 bg-sky-500/40 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition duration-500 group-hover:duration-200 animate-pulse"></div>
-                  <div className="relative z-10 h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 bg-white rounded-2xl border-2 border-sky-500/40 shadow-[0_0_20px_rgba(14,165,233,0.2)] group-hover:shadow-[0_0_25px_rgba(14,165,233,0.5)] transition-all duration-300 ring-4 ring-sky-500/10 group-hover:ring-sky-500 overflow-hidden flex items-center justify-center">
+                  <div className="relative z-10 h-16 w-16 sm:h-20 sm:w-20 lg:h-[68px] lg:w-[68px] bg-white rounded-2xl border-2 border-sky-500/40 shadow-[0_0_20px_rgba(14,165,233,0.2)] group-hover:shadow-[0_0_25px_rgba(14,165,233,0.5)] transition-all duration-300 ring-4 ring-sky-500/10 group-hover:ring-sky-500 overflow-hidden flex items-center justify-center">
                     {/* The Actual QR Code */}
                     <img
                       src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.zeffy.com/en-US/donation-form/aariasblueelephant&margin=2"
@@ -173,7 +173,7 @@ const Navbar: React.FC = () => {
                     <div className="absolute inset-0 flex items-center justify-center bg-transparent backdrop-blur-[2px] transition-all duration-500 group-hover:opacity-0 group-hover:backdrop-blur-none z-30 ring-inset ring-1 ring-white/5 text-slate-800">
                       {/* Horizontal Strip */}
                       <div className="w-full bg-white/90 dark:bg-slate-800/90 py-1.5 shadow-lg border-y border-slate-200/50 dark:border-slate-700/50 transform transition-transform group-hover:scale-95 flex flex-col items-center justify-center">
-                        <span className="font-sans font-black uppercase text-slate-900 dark:text-white tracking-[0.1em] text-[10px] leading-none">
+                        <span className="font-sans font-black uppercase text-slate-900 dark:text-white tracking-[0.1em] text-[10px] lg:text-[8px] leading-none">
                           {tr('CLICK OR SCAN', 'TOCA O ESCANEA')}
                         </span>
                       </div>
@@ -181,7 +181,7 @@ const Navbar: React.FC = () => {
                   </div>
                 </a>
                 <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center select-none cursor-pointer mt-1">
-                  <span className="font-bold text-slate-800 dark:text-white text-sm sm:text-base tracking-tight whitespace-nowrap hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Signify Impact</span>
+                  <span className="font-bold text-slate-800 dark:text-white text-sm sm:text-base lg:text-xs tracking-tight whitespace-nowrap hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Signify Impact</span>
                 </a>
               </div>
             </div>
