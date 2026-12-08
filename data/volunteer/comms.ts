@@ -253,8 +253,8 @@ export const COMMS: Opportunity[] = [
       'Las noticias locales y los boletines comunitarios pueden llegar a familias que nunca han oído de ABE. Una hoja de datos clara y una lista lista para usar le facilitan a ABE el contacto.',
     ],
     build: [
-      'A one-page fact sheet in English and Spanish, built only from the ABE facts we give you, and a Google Sheet of 15 local outlets with their public contact pages and three pitch ideas.',
-      'Una hoja de datos de una página en inglés y español, hecha solo con los datos de ABE que te damos, y un Google Sheet con 15 medios locales con sus páginas públicas de contacto y tres ideas de propuesta.',
+      'A one-page fact sheet in English and Spanish, built only from the ABE facts we give you, and a Google Sheet of 15 outlets (local, Bay Area and California-wide) with their public contact pages and three pitch ideas.',
+      'Una hoja de datos de una página en inglés y español, hecha solo con los datos de ABE que te damos, y un Google Sheet con 15 medios (locales, del Área de la Bahía y de todo California) con sus páginas públicas de contacto y tres ideas de propuesta.',
     ],
     reference: [
       { label: ['ABE 2027 plan: programs and events', 'Plan 2027 de ABE: programas y eventos'], url: 'https://aariasblueelephant.org/events/2027/' },
@@ -268,7 +268,7 @@ export const COMMS: Opportunity[] = [
     steps: [
       { min: 20, text: ['Read the approved fact list and the 2027 plan page. Note the 5 facts a reporter would care about most.', 'Lee la lista de datos aprobados y la página del plan 2027. Anota los 5 datos que más le importarían a un periodista.'] },
       { min: 50, text: ['Design the English fact sheet on one page: who we are, what we do, where, who it is for, how to learn more. Then write the Spanish version. Use no children’s names or photos.', 'Diseña la hoja de datos en inglés en una página: quiénes somos, qué hacemos, dónde, para quién es, cómo saber más. Luego escribe la versión en español. Sin nombres ni fotos de niños.'] },
-      { min: 80, text: ['Search public sources for 15 outlets near Mountain House, River Islands, Tracy, Brentwood and Livermore. Columns: outlet, type, area covered, language, public contact page link, what they cover, notes.', 'Busca en fuentes públicas 15 medios cerca de Mountain House, River Islands, Tracy, Brentwood y Livermore. Columnas: medio, tipo, zona que cubre, idioma, enlace a la página pública de contacto, qué cubren, notas.'] },
+      { min: 80, text: ['Search public sources for 15 outlets: local ones (Mountain House, River Islands, Tracy, Brentwood, Livermore), Bay Area ones, and California-wide disability and parenting media. Columns: outlet, type, area covered, language, public contact page link, what they cover, notes.', 'Busca en fuentes públicas 15 medios: locales (Mountain House, River Islands, Tracy, Brentwood, Livermore), del Área de la Bahía y medios de todo California sobre discapacidad y crianza. Columnas: medio, tipo, zona que cubre, idioma, enlace a la página pública de contacto, qué cubren, notas.'] },
       { min: 40, text: ['Write 3 short pitch ideas (2 to 3 sentences each) in English and Spanish that ABE could send, each linked to a real ABE program from the fact list.', 'Escribe 3 ideas de propuesta breves (2 a 3 frases cada una) en inglés y español que ABE podría enviar, cada una ligada a un programa real de ABE de la lista de datos.'] },
       { min: 20, text: ['Check every fact on the sheet against the approved list. Remove anything that is not on it.', 'Revisa cada dato de la hoja con la lista aprobada. Quita lo que no esté en ella.'] },
       { min: 15, text: ['Share both files with ABE. Do not contact any outlet, reporter or anyone else.', 'Comparte los dos archivos con ABE. No contactes a ningún medio, periodista ni a nadie más.'] },
