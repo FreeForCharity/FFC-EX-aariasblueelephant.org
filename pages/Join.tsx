@@ -6,7 +6,7 @@ import Button from '../components/Button';
 import Logo from '../components/Logo';
 import { tr } from '../lib/lang';
 
-const WHATSAPP_COMMUNITY = 'https://chat.whatsapp.com/FPEmQYA8TKd4wzRGB5PXtb';
+const WHATSAPP_COMMUNITY = 'https://chat.whatsapp.com/DTkgqjIUQRCALOPWCtvnFe';
 
 // Landing page for the printed banner / digital card ("Join the Herd").
 // Google is the only sign-in method; signed-in visitors see a welcome instead.
