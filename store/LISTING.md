@@ -45,7 +45,7 @@ Built with love by Aaria and her friends. 🐘💙
 aariasblueelephant.org
 
 ## Keywords (Apple, ≤100 chars)
-neurodivergent,autism,kids,sensory,calm,special needs,ASD,visual schedule,life skills,games,free,offline
+neurodivergent,autism,kids,sensory,calm,special needs,visual schedule,life skills,games,free,offline
 
 ## Category
 Apple: Kids (ages 6–8) · Education
