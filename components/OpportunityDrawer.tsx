@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Download, X, ArrowRight, Clock, MapPin, Users, Target, Wrench, Package, CheckCircle2, BookOpen, Gift, ExternalLink, Copy, Check, Mail, Eye, ShieldCheck, ChevronDown, Sparkles, RotateCcw, Hourglass } from 'lucide-react';
 import { SkillsBody, HoursCountBody, UnfinishedBody } from './VolunteerExtras';
 import { tr } from '../lib/lang';
-import { byId, FORMATS, TRACKS, RULES, WHERE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, type L } from '../data/volunteer';
+import { byId, FORMATS, TRACKS, RULES, WHERE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, hoursLabel, type L } from '../data/volunteer';
 import { liveStatus, type VolunteerLive } from '../lib/volunteerLive';
 import { StatusBadge, Spots, Progress, TRACK_ICON, TRACK_TINT } from '../pages/VolunteerOpportunities';
 
@@ -102,7 +102,7 @@ const OpportunityDrawer: React.FC<{ id: string | null; live: VolunteerLive; onCl
           <h2 id="drawer-title" className="relative mt-4 text-2xl font-extrabold leading-tight tracking-tight sm:text-[28px] motion-safe:animate-[drIn_.45s_ease-out_both]">{t(c.title)}</h2>
           <p className="relative mt-2 text-[15px] leading-6 text-sky-100 motion-safe:animate-[drIn_.45s_ease-out_both]" style={{ animationDelay: '60ms' }}>{t(c.summary)}</p>
           <p className="relative mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-sky-100">
-            <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" aria-hidden="true" />{c.format === 'ongoing' ? tr(`${c.hours} h/month`, `${c.hours} h/mes`) : `${c.hours} h · ${t(f.label)}`}</span>
+            <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" aria-hidden="true" />{t(hoursLabel(c))}</span>
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" aria-hidden="true" />{t(WHERE_LABEL[c.where])}</span>
             <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4" aria-hidden="true" />{t(c.team)}</span>
             {st !== 'open' && <StatusBadge s={st} />}
@@ -181,9 +181,8 @@ const OpportunityDrawer: React.FC<{ id: string | null; live: VolunteerLive; onCl
         <div className="shrink-0 border-t border-slate-200 bg-white/95 px-6 py-4 backdrop-blur sm:px-8 dark:border-slate-800 dark:bg-slate-950/95">
           {startNow && (
             <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
-              {tr('No account needed to start.', 'No necesitas cuenta para empezar.')}{' '}
-              <Link to={`/volunteer/feedback?opp=${c.id}`} className="font-semibold text-sky-700 hover:underline dark:text-sky-300">{tr('Done? Tell us how it went', '¿Terminaste? Cuéntanos cómo te fue')}</Link>
-              {' · '}{tr('that\u2019s how we confirm your hours.', 'así confirmamos tus horas.')}
+              {tr(`No account needed to start. Done? Email your work to info@aariasblueelephant.org with "${c.id}" in the subject; that\u2019s what we check your logged hours against.`, `No necesitas cuenta para empezar. ¿Terminaste? Envía tu trabajo a info@aariasblueelephant.org con "${c.id}" en el asunto; con eso verificamos las horas que registres.`)}{' '}
+              <Link to={`/volunteer/feedback?opp=${c.id}`} className="font-semibold text-sky-700 hover:underline dark:text-sky-300">{tr('Tell us how it went', 'Cuéntanos cómo te fue')}</Link>
             </p>
           )}
           <div className="flex flex-wrap items-center gap-2">

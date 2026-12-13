@@ -78,6 +78,8 @@ export interface Opportunity {
   done: L[];
   /** what you need before starting (empty = nothing) */
   prereq?: L[];
+  /** an in-person shift on one day (event or trip): hours are per day, not per month */
+  oneDay?: boolean;
   /** suggested follow-on opportunity ids */
   next?: string[];
 }

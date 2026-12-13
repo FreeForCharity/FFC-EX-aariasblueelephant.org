@@ -19,7 +19,7 @@ const mission = (o: {
   where: 'remote', audience: ['corporate', 'student', 'family', 'adopt'], status: 'open', bundle: LAB,
   why: o.why, build: o.build,
   reference: [{ label: ['All 14 games', 'Los 14 juegos'], url: GAMES_URL }, ...(o.extraRef ?? [])],
-  provided: [['The review sheet and your mission card', 'La hoja de revisión y tu tarjeta de misión'], ['Which game to test (so nobody doubles up)', 'Qué juego probar (para no repetir)']],
+  provided: [['The review sheet and your mission card', 'La hoja de revisión y tu tarjeta de misión'], ['A list of our games: pick any one. Teams split the list so nobody doubles up.', 'Una lista de nuestros juegos: elige cualquiera. Los equipos se reparten la lista para no repetir.']],
   steps: o.steps,
   deliverable: ['Your findings in the review sheet ABE shares: what you tried, what happened, screenshots with no children, and your top 3 fixes.', 'Tus hallazgos en la hoja de revisión que comparte ABE: qué probaste, qué pasó, capturas sin niños y tus 3 arreglos principales.'],
   done: o.done,

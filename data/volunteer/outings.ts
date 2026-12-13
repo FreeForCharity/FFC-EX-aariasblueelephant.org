@@ -207,7 +207,7 @@ export const OUTINGS: Opportunity[] = [
     id: 'O08', track: 'outings', emoji: '🚌',
     title: ['Trip-day helper (in person)', 'Ayudante del día de paseo (en persona)'],
     summary: ['Come along on a hike, beach day or picnic: help with set-up, the quiet tent and keeping the group together.', 'Acompáñanos en una caminata, un día de playa o un picnic: ayuda con la preparación, la carpa de calma y a mantener al grupo unido.'],
-    format: 'ongoing', hours: 6, team: ['2–8 people per trip', '2–8 personas por paseo'],
+    format: 'ongoing', oneDay: true, hours: 6, team: ['2–8 people per trip', '2–8 personas por paseo'],
     skills: [['Patience and a calm voice', 'Paciencia y voz tranquila']],
     where: 'inperson', audience: ['corporate', 'adopt'], status: 'soon',
     why: ['More calm adults on a trip means families can relax and enjoy the day.', 'Más adultos tranquilos en un paseo significa que las familias pueden relajarse y disfrutar el día.'],

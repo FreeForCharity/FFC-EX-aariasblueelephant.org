@@ -154,13 +154,13 @@ const Navbar: React.FC = () => {
 
               {/* Navbar QR Code CTA */}
               <div className="hidden xl:flex flex-col items-center gap-1.5 pl-4 sm:pl-6 border-l border-slate-200 dark:border-slate-800 shrink-0">
-                <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="group relative shrink-0" title="Make a Donation">
+                <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="group relative shrink-0" title={tr('Make a donation', 'Haz una donación')}>
                   <div className="absolute -inset-2 bg-sky-500/40 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition duration-500 group-hover:duration-200 animate-pulse"></div>
                   <div className="relative z-10 h-16 w-16 sm:h-20 sm:w-20 lg:h-[68px] lg:w-[68px] bg-white rounded-2xl border-2 border-sky-500/40 shadow-[0_0_20px_rgba(14,165,233,0.2)] group-hover:shadow-[0_0_25px_rgba(14,165,233,0.5)] transition-all duration-300 ring-4 ring-sky-500/10 group-hover:ring-sky-500 overflow-hidden flex items-center justify-center">
                     {/* The Actual QR Code */}
                     <img
                       src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.zeffy.com/en-US/donation-form/aariasblueelephant&margin=2"
-                      alt="Signify Impact QR"
+                      alt={tr('Donation QR code', 'Código QR para donar')}
                       className="w-full h-full object-contain relative z-20"
                       loading="lazy"
                       decoding="async"
@@ -313,7 +313,7 @@ const Navbar: React.FC = () => {
                 <button
                   onClick={toggleTheme}
                   className="group relative inline-flex h-9 w-16 flex-shrink-0 cursor-pointer items-center justify-center rounded-full p-1 transition-all duration-500 ease-in-out bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-inner overflow-hidden shrink-0"
-                  aria-label="Toggle theme"
+                  aria-label={tr('Toggle light or dark theme', 'Cambiar tema claro u oscuro')}
                   title="Toggle Theme"
                 >
                   <div className="absolute inset-0 flex items-center justify-between px-2.5 pointer-events-none opacity-40 transition-opacity group-hover:opacity-100">
@@ -372,7 +372,7 @@ const Navbar: React.FC = () => {
               <button
                 onClick={toggleTheme}
                 className="group relative inline-flex h-8 w-14 flex-shrink-0 cursor-pointer items-center justify-center rounded-full p-1 transition-all duration-500 ease-in-out bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-inner overflow-hidden shrink-0"
-                aria-label="Toggle theme"
+                aria-label={tr('Toggle light or dark theme', 'Cambiar tema claro u oscuro')}
               >
                 <div className="absolute inset-0 flex items-center justify-between px-2 pointer-events-none opacity-40">
                   <Mountain className={`h-2.5 w-2.5 text-slate-400 transition-all duration-500 transform ${isDarkMode ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`} />
@@ -472,7 +472,7 @@ const Navbar: React.FC = () => {
                 className="flex items-center gap-4 rounded-2xl px-4 py-3 text-base font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800"
               >
                 <HeartPulse className="h-6 w-6 text-red-500" />
-                <span className="uppercase tracking-widest text-sm">Signify Impact</span>
+                <span className="uppercase tracking-widest text-sm">{tr('Donate', 'Donar')} <span className="normal-case tracking-normal font-semibold text-slate-400">· Signify Impact</span></span>
               </a>
 
               {/* Mobile Auth Links */}

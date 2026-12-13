@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Wrench, CheckCircle2, BookOpen, Gift, Package, Target, Mail, Eye, Sparkles, RotateCcw, Hourglass } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Wrench, CheckCircle2, BookOpen, Gift, Package, Target, Mail, Eye, Sparkles, RotateCcw, Hourglass, ShieldCheck } from 'lucide-react';
 import { SkillsBody, HoursCountBody, UnfinishedBody } from '../components/VolunteerExtras';
 import { tr } from '../lib/lang';
-import { byId, FORMATS, TRACKS, RULES, STATUS_LABEL, WHERE_LABEL, AUDIENCE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, type L } from '../data/volunteer';
+import { byId, FORMATS, TRACKS, RULES, STATUS_LABEL, WHERE_LABEL, AUDIENCE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, hoursLabel, type L } from '../data/volunteer';
 import { Badge, StatusBadge, Spots, Progress, TRACK_ICON, TRACK_TINT } from './VolunteerOpportunities';
 import { useVolunteerLive, liveStatus } from '../lib/volunteerLive';
 
@@ -57,7 +57,7 @@ const VolunteerOpportunity: React.FC = () => {
   const signup = `/volunteer?opp=${encodeURIComponent(o.id)}`;
   const logLine = `Aaria's Blue Elephant (EIN 39-4799956) · ${o.id} ${o.title[0]}`;
   const copyLog = () => { navigator.clipboard?.writeText(logLine).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 2000); }).catch(() => {}); };
-  const mail = 'mailto:info@aariasblueelephant.org?subject=' + encodeURIComponent(`Volunteer: ${o.id} ${o.title[0]}`);
+  const mail = 'mailto:info@aariasblueelephant.org?subject=' + encodeURIComponent(tr(`Volunteer: ${o.id} ${o.title[0]}`, `Voluntariado: ${o.id} ${o.title[1]}`));
   const fmtMin = (m: number) => (m >= 60 ? tr(`${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`, `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`) : `${m} min`);
 
   return (
@@ -175,7 +175,7 @@ const VolunteerOpportunity: React.FC = () => {
             <div className="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
               <dl className="space-y-3 text-sm">
                 <div><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">{tr('Length', 'Duración')}</dt>
-                  <dd className="font-bold text-slate-900 dark:text-white">{f.emoji} {t(f.label)} · {o.hours} {o.format === 'ongoing' ? tr('h/month', 'h/mes') : o.hours === 1 ? tr('hour', 'hora') : tr('hours', 'horas')}</dd></div>
+                  <dd className="font-bold text-slate-900 dark:text-white">{f.emoji} {o.oneDay ? t(hoursLabel(o)) : `${t(f.label)} · ${o.hours} ${o.format === 'ongoing' ? tr('h/month', 'h/mes') : o.hours === 1 ? tr('hour', 'hora') : tr('hours', 'horas')}`}</dd></div>
                 <div><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">{tr('Where', 'Dónde')}</dt>
                   <dd className="font-bold text-slate-900 dark:text-white flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {t(WHERE_LABEL[o.where])}</dd></div>
                 <div><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">{tr('Team', 'Equipo')}</dt>
@@ -194,8 +194,7 @@ const VolunteerOpportunity: React.FC = () => {
                 <>
                   <a href="#start" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#0C4A6E] px-5 py-3 font-bold text-white shadow hover:bg-sky-900">{tr('How to start', 'Cómo empezar')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
                   <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{tr('No account needed to start.', 'No necesitas cuenta para empezar.')}</p>
-                  <Link to={`/volunteer/feedback?opp=${o.id}`} className="mt-3 block text-center text-sm font-semibold text-sky-700 hover:underline dark:text-sky-300">{tr('Done? Tell us how it went', '¿Terminaste? Cuéntanos cómo te fue')}</Link>
-                  <p className="text-center text-xs text-slate-500 dark:text-slate-400">{tr('That\u2019s how we confirm your hours and thank you.', 'Así confirmamos tus horas y te agradecemos.')}</p>
+                  <p className="mt-3 text-center text-xs text-slate-600 dark:text-slate-300">{tr(`Done? Email your work to info@aariasblueelephant.org with "${o.id}" in the subject. That\u2019s what we check your logged hours against.`, `¿Terminaste? Envía tu trabajo a info@aariasblueelephant.org con "${o.id}" en el asunto. Con eso verificamos las horas que registres.`)}</p>
                   <Link to={signup} className="mt-3 block text-center text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300">{tr('Want reminders or to reserve a spot? Sign in', '¿Quieres recordatorios o reservar lugar? Inicia sesión')}</Link>
                 </>
               ) : status === 'core' || status === 'closed'
@@ -207,10 +206,14 @@ const VolunteerOpportunity: React.FC = () => {
                 <Mail className="h-4 w-4" /> {tr('Bring a team / ask a question', 'Trae un equipo / haz una pregunta')}
               </a>
               <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t(STATUS_LABEL[status])}</p>
+              <p className="mt-3 flex gap-2 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-600 dark:border-slate-700 dark:text-slate-300">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <span>{tr('No project ever involves data about children or families.', 'Ningún proyecto usa datos de niños ni de familias.')} <Link to="/privacy-policy#volunteers" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">{tr('What we collect from volunteers', 'Lo que recopilamos de los voluntarios')}</Link></span>
+              </p>
             </div>
             <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 border border-emerald-200 dark:border-emerald-800 p-5">
               <p className="font-bold text-slate-900 dark:text-white">✅ {tr('Done this one?', '¿Ya lo hiciste?')}</p>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tr('Tell us how it went. We\u2019ll thank you on our site (with your OK) and give you a ready-made LinkedIn post.', 'Cuéntanos cómo te fue. Te agradeceremos en nuestro sitio (con tu permiso) y te daremos un mensaje listo para LinkedIn.')}</p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tr('Optional: tell us how it went (Google sign-in). We\u2019ll thank you on our site only with your OK, and give you a ready-made LinkedIn post.', 'Opcional: cuéntanos cómo te fue (con Google). Te agradeceremos en nuestro sitio solo con tu permiso y te daremos un mensaje listo para LinkedIn.')}</p>
               <Link to={`/volunteer/feedback?opp=${o.id}`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500">{tr('Tell us how it went', 'Cuéntanos cómo te fue')} <ArrowRight className="h-4 w-4" /></Link>
             </div>
             {doneBy.length > 0 && (

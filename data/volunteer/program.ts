@@ -122,6 +122,10 @@ export const PACKAGES: { key: string; emoji: string; title: L; format: Format; t
     blurb: ['Everyone plays one of our games against our review checklist and sends their top 3 recommendations. We apply them.',
             'Cada persona juega uno de nuestros juegos con nuestra lista de revisión y envía sus 3 mejores recomendaciones. Nosotros las aplicamos.'],
     ids: ['G01', 'G06', 'G07', 'S11'] },
+  { key: 'lunch-helpers', emoji: '🥪', title: ['Lunch-hour helpers', 'Ayuda a la hora del almuerzo'], format: 'sprint', team: ['3–12 people', '3–12 personas'],
+    blurb: ['Everyone picks one: alt text for our site, a plain-language rewrite, sensory-friendly places in their city, or which employers match volunteer hours.',
+            'Cada persona elige uno: texto alternativo para nuestro sitio, una reescritura en lenguaje sencillo, lugares amigables con lo sensorial en su ciudad o qué empresas igualan horas de voluntariado.'],
+    ids: ['C08', 'C09', 'A10', 'F13'] },
   { key: 'cue-cards', emoji: '🏀', title: ['Sports cue-card sprint', 'Sprint de tarjetas deportivas'], format: 'sprint', team: ['4–12 people', '4–12 personas'],
     blurb: ['Split into small groups and write the bilingual cue cards our Special Olympics games will read aloud.',
             'Tu equipo se divide en grupos pequeños y escribe las tarjetas bilingües que nuestros juegos de Olimpiadas Especiales leerán en voz alta.'],
@@ -215,7 +219,7 @@ export const WHERE_LABEL: Record<'remote' | 'inperson', L> = {
 
 export const AUDIENCE_LABEL: Record<'corporate' | 'student' | 'family' | 'adopt', L> = {
   corporate: ['Employees & teams', 'Empleados y equipos'],
-  student: ['Students (with a guardian)', 'Estudiantes (con un tutor)'],
+  student: ['Students, from 2027 (with a guardian)', 'Estudiantes, desde 2027 (con un tutor)'],
   family: ['Parent + teen', 'Padre/madre + adolescente'],
   adopt: ['Adopt-a-program teams', 'Equipos que adoptan un programa'],
 };
@@ -284,8 +288,8 @@ export const FUNDS_NOTE: L = [
 /** Why volunteer with ABE — the three reasons shown near the top of the catalog. */
 export const WHY: { key: string; title: L; body: L }[] = [
   { key: 'impact', title: ['Your hour becomes real help', 'Tu hora se convierte en ayuda real'],
-    body: ['Everything you make helps our programs for autistic, neurodivergent and special-needs kids: practices, events, trips, sensory kits and games. All of it is 100% free for families.',
-           'Todo lo que haces ayuda a nuestros programas para niños autistas, neurodivergentes y con necesidades especiales: prácticas, eventos, paseos, kits sensoriales y juegos. Todo es 100% gratis para las familias.'] },
+    body: ['Everything you make helps our programs for neurodivergent kids: practices, events, trips, sensory kits and games. All of it is 100% free for families.',
+           'Todo lo que haces ayuda a nuestros programas para niños neurodivergentes: prácticas, eventos, paseos, kits sensoriales y juegos. Todo es 100% gratis para las familias.'] },
   { key: 'fund', title: ['Your hours can become a donation', 'Tus horas pueden convertirse en una donación'],
     body: ['Many companies donate for the time their employees volunteer. Log your hours on Benevity or your company’s giving platform, and if your company offers volunteer grants, that donation can come to ABE.',
            'Muchas empresas donan por el tiempo que sus empleados dedican al voluntariado. Registra tus horas en Benevity o en la plataforma de tu empresa, y si tu empresa ofrece donaciones por voluntariado, esa donación puede llegar a ABE.'] },
@@ -300,7 +304,7 @@ export const WHY: { key: string; title: L; body: L }[] = [
 /** How a logged hour can turn into funding (shown as a 4-step flow; never a promise). */
 export const HOURS_FLOW: { title: L; body: L }[] = [
   { title: ['You volunteer', 'Haces voluntariado'], body: ['A 1-hour lunch sprint, a half day or a team day.', 'Un sprint de 1 hora, medio día o un día en equipo.'] },
-  { title: ['You log your hours', 'Registras tus horas'], body: ['On Benevity or your company’s giving platform. We aim to confirm them within about a week.', 'En Benevity o en la plataforma de tu empresa. Buscamos confirmarlas en aproximadamente una semana.'] },
+  { title: ['You log your hours', 'Registras tus horas'], body: ['On Benevity or your company’s giving platform. We approve them there, usually within a week, for work we received or a session we ran.', 'En Benevity o en la plataforma de tu empresa. Las aprobamos ahí, por lo general en una semana, por el trabajo que recibimos o una sesión que organizamos.'] },
   { title: ['Your company may donate', 'Tu empresa puede donar'], body: ['If it has a volunteer-grant program, it gives to ABE for your time.', 'Si tiene un programa de donaciones por voluntariado, dona a ABE por tu tiempo.'] },
   { title: ['Kids benefit, for free', 'Los niños se benefician, gratis'], body: ['Sensory kits, jerseys, food, event supplies, trips and day-to-day costs, never a fee for families.', 'Kits sensoriales, camisetas, comida, materiales, paseos y gastos diarios, sin costo para las familias.'] },
 ];
@@ -355,9 +359,9 @@ export const ALL_VOLUNTEER: L = [
 
 /** One-minute checklist for anyone volunteering on their own (no intro session). */
 export const BEFORE_YOU_START: L[] = [
-  ['You\u2019re helping autistic, neurodivergent and special-needs kids, and every program is free for their families.', 'Estás ayudando a niños autistas, neurodivergentes y con necesidades especiales, y cada programa es gratis para sus familias.'],
+  ['You\u2019re helping neurodivergent kids, and every program is free for their families.', 'Estás ayudando a niños neurodivergentes, y cada programa es gratis para sus familias.'],
   ['Use the template on this page. When you\u2019re done, email it to info@aariasblueelephant.org with the project code in the subject; we aim to reply within about a week.', 'Usa la plantilla de esta página. Cuando termines, envíala a info@aariasblueelephant.org con el código del proyecto en el asunto; buscamos responder en aproximadamente una semana.'],
-  ['By sending us your work, you agree ABE may use and adapt it (see our volunteer terms).', 'Al enviarnos tu trabajo, aceptas que ABE pueda usarlo y adaptarlo (consulta nuestros términos de voluntariado).'],
+  ['By sending us your work, you agree ABE may use and adapt it.', 'Al enviarnos tu trabajo, aceptas que ABE pueda usarlo y adaptarlo.'],
   ['No family or donor data, no real children\u2019s photos or names, and no AI images of children.', 'Sin datos de familias o donantes, sin fotos ni nombres reales de niños y sin imágenes de niños hechas con IA.'],
   ['You draft, we send: please don\u2019t contact families, venues, funders or media for ABE.', 'Tú preparas, nosotros enviamos: por favor no contactes a familias, lugares, financiadores ni medios por ABE.'],
   ['Log all the real time you spent, prep included (see "What counts as hours"), on Benevity or your company\u2019s platform (copy the line below).', 'Registra todo el tiempo real que dedicaste, incluida la preparación (mira "Qué cuenta como horas"), en Benevity o en la plataforma de tu empresa (copia la línea de abajo).'],
@@ -383,6 +387,7 @@ export const HOURS_COUNT: { title: L; intro: L; counts: L[]; tips: L[] } = {
   ],
   tips: [
     ['Log your true time, rounded to the nearest 15 minutes. It\u2019s fine if it\u2019s more or less than our estimate.', 'Registra tu tiempo real, redondeado a los 15 minutos más cercanos. Está bien si es más o menos que nuestro cálculo.'],
+    ['Keep it in proportion: on a 1-hour project, getting started and wrapping up usually take about 15 minutes in total.', 'Mantén la proporción: en un proyecto de 1 hora, empezar y cerrar suele tomar unos 15 minutos en total.'],
     ['Your employer\u2019s policy decides what it matches (some exclude travel time). Check it if you\u2019re not sure.', 'La política de tu empleador decide qué iguala (algunas no incluyen el tiempo de traslado). Revísala si tienes dudas.'],
   ],
 };
@@ -400,3 +405,48 @@ export const UNFINISHED: { title: L; intro: L; points: L[] } = {
     ['Teams: before the session ends, one person gathers everyone\u2019s pieces into one file and writes the note.', 'Equipos: antes de que termine la sesión, una persona junta las partes de todos en un solo archivo y escribe la nota.'],
   ],
 };
+
+/** What we collect from volunteers, and what we never collect. Keep in sync with
+ *  pages/PrivacyPolicy.tsx (Volunteers section) and the real forms. */
+export const PRIVACY: { title: L; intro: L; never: L[]; collect: { what: L; why: L }[]; note: L } = {
+  title: ['Your privacy, and the privacy of the families we serve', 'Tu privacidad y la de las familias a las que servimos'],
+  intro: ['Volunteer projects never involve data about children or families. Here is exactly what we ask from you, and when.',
+          'Los proyectos de voluntariado nunca usan datos de niños ni de familias. Esto es exactamente lo que te pedimos y cuándo.'],
+  never: [
+    ['You never see or collect information about children or families, and no project asks you to.', 'Nunca ves ni recopilas información de niños o familias, y ningún proyecto te lo pide.'],
+    ['Browsing projects and starting a self-serve project need no account and no form.', 'Ver proyectos y empezar uno por tu cuenta no requiere cuenta ni formulario.'],
+    ['We never sell or share your details, and we never send your employer anything beyond confirming the hours you logged.', 'Nunca vendemos ni compartimos tus datos, y nunca enviamos a tu empleador nada más que la confirmación de las horas que registraste.'],
+  ],
+  collect: [
+    { what: ['If you email us your work', 'Si nos envías tu trabajo por correo'],
+      why: ['We see your email address and the file. We use them only to review your work and to check the hours you log.', 'Vemos tu correo y el archivo. Solo los usamos para revisar tu trabajo y verificar las horas que registras.'] },
+    { what: ['If you log hours on Benevity or a similar platform', 'Si registras horas en Benevity u otra plataforma similar'],
+      why: ['The platform shows us the entry you made (your name, the date and your hours) so we can approve it.', 'La plataforma nos muestra el registro que hiciste (tu nombre, la fecha y tus horas) para que podamos aprobarlo.'] },
+    { what: ['If you fill in "How did it go?" (Google sign-in)', 'Si llenas "¿Cómo te fue?" (con Google)'],
+      why: ['The project, date, hours, what you handed in, a rating, optional comments and how you would like to be named. Nothing appears on our site unless you tick the box and our team approves it.', 'El proyecto, la fecha, las horas, lo que entregaste, una calificación, comentarios opcionales y cómo quieres aparecer. Nada aparece en nuestro sitio a menos que marques la casilla y nuestro equipo lo apruebe.'] },
+    { what: ['If you apply for an in-person role', 'Si solicitas un rol en persona'],
+      why: ['Your name, email, an optional phone number and a short note, so we can plan the day. Roles with children also need a background check; we tell you who runs it before you start.', 'Tu nombre, correo, un teléfono opcional y una nota corta, para planear el día. Los roles con niños también requieren una verificación de antecedentes; te decimos quién la hace antes de empezar.'] },
+  ],
+  note: ['Like most websites, ours uses Google Analytics to count visits. It uses cookies and does not tell us who you are. It does not run inside the children\u2019s games.',
+         'Como la mayoría de los sitios web, el nuestro usa Google Analytics para contar visitas. Usa cookies y no nos dice quién eres. No funciona dentro de los juegos infantiles.'],
+};
+
+/** For HR, employee-giving and CSR teams: the facts they check before approving a charity. */
+export const FOR_HR: { title: L; sub: L; facts: { label: L; value: L; href?: string }[]; verify: L } = {
+  title: ['For HR and employee-giving teams', 'Para equipos de RR. HH. y donaciones de empleados'],
+  sub: ['Everything you need to approve us for your volunteer or giving program.', 'Todo lo que necesitas para aprobarnos en tu programa de voluntariado o donaciones.'],
+  facts: [
+    { label: ['Legal status', 'Estatus legal'], value: ['501(c)(3) public charity · EIN 39-4799956', 'Organización benéfica 501(c)(3) · EIN 39-4799956'] },
+    { label: ['Transparency', 'Transparencia'], value: ['Candid Platinum Seal of Transparency 2026', 'Sello Platino de Transparencia de Candid 2026'], href: 'https://app.candid.org/profile/16447686/aarias-blue-elephant-39-4799956/' },
+    { label: ['Find us on your platform', 'Encuéntranos en tu plataforma'], value: ['Search "Aaria\u2019s Blue Elephant" or EIN 39-4799956 on Benevity or your company\u2019s giving portal', 'Busca "Aaria\u2019s Blue Elephant" o el EIN 39-4799956 en Benevity o el portal de donaciones de tu empresa'] },
+    { label: ['Contact', 'Contacto'], value: ['info@aariasblueelephant.org', 'info@aariasblueelephant.org'], href: 'mailto:info@aariasblueelephant.org?subject=Employee%20giving%20question' },
+  ],
+  verify: ['How we verify hours: we approve an hours entry only for work we received or a session we ran, usually within a week. In-person roles with children require a background check, and remote volunteers never contact children.',
+           'Cómo verificamos las horas: aprobamos un registro de horas solo por trabajo que recibimos o una sesión que organizamos, por lo general en una semana. Los roles en persona con niños requieren verificación de antecedentes, y los voluntarios a distancia nunca contactan a niños.'],
+};
+
+/** Body text for team-booking emails, so a request arrives with what we need. */
+export const TEAM_MAIL_BODY: L = [
+  'Hi ABE team,\n\nWe would like to plan a volunteer session.\n\nCompany or group:\nTeam size:\nRemote or in person:\nPreferred dates (2 or 3 options):\nProject or package:\nYour name and role:\n\nThank you!',
+  'Hola, equipo de ABE:\n\nQueremos planear una sesión de voluntariado.\n\nEmpresa o grupo:\nTamaño del equipo:\nA distancia o en persona:\nFechas preferidas (2 o 3 opciones):\nProyecto o paquete:\nTu nombre y cargo:\n\n¡Gracias!',
+];
