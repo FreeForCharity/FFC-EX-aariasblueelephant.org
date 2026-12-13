@@ -113,14 +113,14 @@ export const Progress: React.FC<{ o: Opportunity; slot?: Slot; big?: boolean }> 
   );
 };
 
-/** "Want to give too?" — one quiet line. Until Dec 31, 2026 it points to the GivingTuesday page. */
+/** "Want to give too?" — one quiet line. Goes to /donate, which carries the matching note. */
 export const GiveBox: React.FC<{ compact?: boolean }> = () => {
   const gt = Date.now() < new Date(2027, 0, 1).getTime();
   return (
     <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
       <Gift className="h-4 w-4 text-amber-600" aria-hidden="true" />
       {gt ? tr('Want to give too? There’s still time to give in 2026.', '¿Quieres donar también? Aún hay tiempo para donar en 2026.') : tr('Want to give too?', '¿Quieres donar también?')}
-      <a href={gt ? '/givingtuesday/' : '/donate'} className="inline-flex items-center gap-1 font-semibold text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-700 dark:text-sky-300">
+      <a href="/donate" className="inline-flex items-center gap-1 font-semibold text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-700 dark:text-sky-300">
         {gt ? tr('Give before Dec 31', 'Dona antes del 31 de dic.') : tr('Give', 'Donar')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </a>
     </p>
@@ -288,8 +288,8 @@ const VolunteerOpportunities: React.FC = () => {
               <span className="bg-gradient-to-r from-[#F5C542] via-amber-300 to-[#F5C542] bg-clip-text text-transparent lg:whitespace-nowrap">{tr('Change a childhood.', 'Cambia una infancia.')}</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-sky-100/90">
-              {tr('Ready-made volunteer projects that help every child belong, designed with autistic and neurodivergent kids in mind. Do one in a lunch hour or a day, and your logged hours can turn into a donation that keeps every program free.',
-                  'Proyectos de voluntariado listos que ayudan a que cada niño pertenezca, pensados para niños autistas y neurodivergentes. Hazlo en una hora de almuerzo o un día, y tus horas registradas pueden convertirse en una donación que mantiene gratis cada programa.')}
+              {tr('Ready-made volunteer projects that help every child belong, designed with neurodivergent kids in mind. Do one in a lunch hour or a day, and your logged hours can turn into a donation that keeps every program free.',
+                  'Proyectos de voluntariado listos que ayudan a que cada niño pertenezca, pensados para niños neurodivergentes. Hazlo en una hora de almuerzo o un día, y tus horas registradas pueden convertirse en una donación que mantiene gratis cada programa.')}
             </p>
             <div className="mt-9">
               <p className="text-sm font-semibold text-sky-100">{tr('How would you like to help?', '¿Cómo te gustaría ayudar?')}</p>
@@ -651,6 +651,11 @@ const VolunteerOpportunities: React.FC = () => {
                   <a href={TEAM_MAIL(tr(`Team session: ${p.title[0]}`, `Sesión en equipo: ${p.title[1]}`))} className={btnSecondary + ' shrink-0'}>{tr('Plan this session', 'Planear esta sesión')}</a>
                 </li>
               ); })}
+              <li className="p-5 text-sm text-slate-600 dark:text-slate-300">
+                {tr('Mail link not opening on your work laptop? Write to ', '¿El enlace de correo no se abre en tu computadora del trabajo? Escribe a ')}
+                <span className="select-all font-semibold text-slate-900 dark:text-white">info@aariasblueelephant.org</span>
+                {tr(' with your company, team size, remote or in person, 2 or 3 dates, and the package.', ' con tu empresa, el tamaño del equipo, si es a distancia o en persona, 2 o 3 fechas y el paquete.')}
+              </li>
             </ul>
             <div className="h-fit rounded-2xl bg-[#0C4A6E] p-8 text-white">
               <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F5C542]"><HeartHandshake className="h-4 w-4" aria-hidden="true" /> {tr('For a leader and their team', 'Para un líder y su equipo')}</p>
@@ -661,6 +666,7 @@ const VolunteerOpportunities: React.FC = () => {
               <p className="mt-5 text-sm font-semibold">{tr('What you get', 'Lo que recibes')}</p>
               <ul className="mt-2 space-y-1.5 text-sm text-sky-100">{ADOPT.gets.map((x, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{t(x)}</li>)}</ul>
               <a href={TEAM_MAIL(tr('Adopt a program', 'Adoptar un programa'))} className={btnPrimary + ' mt-7 w-full'}><Mail className="h-5 w-5" aria-hidden="true" /> {tr('Talk to us about your team', 'Hablemos de tu equipo')}</a>
+              <p className="mt-3 text-center text-xs text-sky-100">{tr('Or write to ', 'O escribe a ')}<span className="select-all font-semibold text-white">info@aariasblueelephant.org</span></p>
               <p className="mt-4 text-xs leading-5 text-sky-200">{ADOPT.limits.map(t).join(' ')}</p>
             </div>
           </div>
@@ -746,7 +752,7 @@ const VolunteerOpportunities: React.FC = () => {
               ))}
             </dl>
             <p className="mt-6 border-t border-emerald-200 pt-4 text-xs leading-5 text-slate-600 dark:border-emerald-500/30 dark:text-slate-400">
-              {t(PRIVACY.note)} <Link to="/privacy-policy" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">{tr('Privacy policy', 'Política de privacidad')}</Link>
+              {t(PRIVACY.note)} <Link to="/privacy-policy#volunteers" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">{tr('Privacy policy', 'Política de privacidad')}</Link>
             </p>
           </div>
         </section>

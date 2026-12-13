@@ -102,7 +102,7 @@ const Navbar: React.FC = () => {
   const navLinks: { name: string; path: string; icon: any; color: string; also?: string[] }[] = [
     { name: tr('Home', 'Inicio'), path: '/', icon: Home, color: '#0ea5e9' },
     { name: tr('Our Story', 'Nuestra Historia'), path: '/about', icon: Heart, color: '#f43f5e' },
-    { name: tr('Events', 'Eventos'), path: '/events', icon: Stars, color: '#8b5cf6', also: ['/events/', '/circle-of-friends', '/volunteer'] },
+    { name: tr('Events', 'Eventos'), path: '/events', icon: Stars, color: '#8b5cf6', also: ['/events/', '/circle-of-friends'] },
     { name: tr('Games', 'Juegos'), path: '/games', icon: Gamepad2, color: '#ec4899' },
     { name: tr('Learning Center', 'Centro de Aprendizaje'), path: '/videos', icon: GraduationCap, color: '#14b8a6', also: ['/resources'] },
   ];

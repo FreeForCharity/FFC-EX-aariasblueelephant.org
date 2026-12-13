@@ -21,8 +21,8 @@ export const FUNDRAISING: Opportunity[] = [
     audience: ['corporate', 'student', 'family', 'adopt'],
     status: 'open',
     why: [
-      'ABE runs free programs for autistic and special-needs children, and every new funder helps keep them free. A sourced list lets ABE decide where to apply first.',
-      'ABE ofrece programas gratuitos para niños autistas y con necesidades especiales, y cada nuevo financiador ayuda a mantenerlos gratis. Una lista con fuentes permite a ABE decidir dónde postular primero.',
+      'ABE runs free programs for neurodivergent children, and every new funder helps keep them free. A sourced list lets ABE decide where to apply first.',
+      'ABE ofrece programas gratuitos para niños neurodivergentes, y cada nuevo financiador ayuda a mantenerlos gratis. Una lista con fuentes permite a ABE decidir dónde postular primero.',
     ],
     build: [
       'A Google Sheet of 10–15 foundations or corporate giving programs that fund disability inclusion, youth sports or outdoor access in San Joaquin County, the Bay Area or California. Every row has a link to the funder\'s own public page.',

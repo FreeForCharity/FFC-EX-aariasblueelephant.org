@@ -80,6 +80,7 @@ const BugBingoCard: React.FC = () => {
                   {tr('See all volunteer projects', 'Ver todos los proyectos de voluntariado')}
                 </Link>
               </p>
+              <p className="mt-1 text-xs text-sky-200">{tr('To book, you can also write to ', 'Para reservar, también puedes escribir a ')}<span className="select-all font-semibold text-white">info@aariasblueelephant.org</span></p>
             </div>
           </div>
         </div>

@@ -8,6 +8,11 @@ import type { Opportunity, L } from './types';
 
 const LUNCH: L = ['Lunch-hour helpers', 'Ayuda a la hora del almuerzo'];
 const SITE = 'https://aariasblueelephant.org';
+/** Which page to take, by the first letter of your last name, so two volunteers don't do the same page. */
+const PAGE_SPLIT: L = [
+  'Your page, by the first letter of your last name: A–C Home (/) · D–G About (/about) · H–L Games (/games) · M–P Resources (/resources) · Q–S Events 2027 (/events/2027) · T–Z Volunteer projects (/volunteer/opportunities). Put the page in your email subject. Teams: one page per person.',
+  'Tu página, según la primera letra de tu apellido: A–C Inicio (/) · D–G Nosotros (/about) · H–L Juegos (/games) · M–P Recursos (/resources) · Q–S Eventos 2027 (/events/2027) · T–Z Proyectos de voluntariado (/volunteer/opportunities). Pon la página en el asunto de tu correo. Equipos: una página por persona.',
+];
 const SEND: L = ['Email it to info@aariasblueelephant.org with the project code in the subject.', 'Envíalo a info@aariasblueelephant.org con el código del proyecto en el asunto.'];
 
 export const LUNCH_OPPS: Opportunity[] = [
@@ -27,13 +32,13 @@ export const LUNCH_OPPS: Opportunity[] = [
       { label: ['Our website', 'Nuestro sitio web'], url: SITE },
       { label: ['W3C alt text decision tree', 'Árbol de decisión de texto alternativo del W3C'], url: 'https://www.w3.org/WAI/tutorials/images/decision-tree/' },
     ],
-    provided: [['The rules on this page; make your own Google Sheet with the columns in step 2', 'Las reglas de esta página; crea tu propia hoja de Google con las columnas del paso 2']],
+    provided: [PAGE_SPLIT, ['The rules on this page; make your own Google Sheet with the columns in step 2', 'Las reglas de esta página; crea tu propia hoja de Google con las columnas del paso 2']],
     steps: [
-      { min: 5, text: ['Read the W3C decision tree. Skip any photo that shows people.', 'Lee el árbol de decisión del W3C. Omite cualquier foto que muestre personas.'] },
+      { min: 5, text: ['Find your page in "We give you" (it goes by your last name). Read the W3C decision tree. Skip any photo that shows people.', 'Busca tu página en "Te damos" (va según tu apellido). Lee el árbol de decisión del W3C. Omite cualquier foto que muestre personas.'] },
       { min: 30, text: ['Make a sheet with columns: page link, what the image is, alt text (English), alt text (Spanish). Fill up to 25 rows.', 'Crea una hoja con columnas: enlace de la página, qué es la imagen, texto alternativo (inglés), texto alternativo (español). Llena hasta 25 filas.'] },
       { min: 10, text: ['Check each line is short and says what matters. Then send it.', 'Revisa que cada línea sea corta y diga lo importante. Luego envíala.'] },
     ],
-    deliverable: SEND,
+    deliverable: ['Email it to info@aariasblueelephant.org with "C08" and your page in the subject.', 'Envíalo a info@aariasblueelephant.org con "C08" y tu página en el asunto.'],
     done: [['Up to 25 images, none showing people', 'Hasta 25 imágenes, ninguna con personas'], ['English and Spanish for each', 'Inglés y español en cada una'], ['Each under 125 characters', 'Cada una de menos de 125 caracteres']],
     next: ['C09', 'G19'],
   },
@@ -54,14 +59,14 @@ export const LUNCH_OPPS: Opportunity[] = [
       { label: ['Our story page', 'Nuestra historia'], url: `${SITE}/about` },
       { label: ['Plain language guidelines (US government)', 'Guía de lenguaje sencillo (gobierno de EE. UU.)'], url: 'https://www.plainlanguage.gov/guidelines/' },
     ],
-    provided: [['Pick any page or event description on our site', 'Elige cualquier página o descripción de evento de nuestro sitio']],
+    provided: [PAGE_SPLIT],
     steps: [
-      { min: 5, text: ['Pick a page and copy its text into a doc.', 'Elige una página y copia su texto en un documento.'] },
+      { min: 5, text: ['Find your page in "We give you" (it goes by your last name) and copy its main text into a doc.', 'Busca tu página en "Te damos" (va según tu apellido) y copia su texto principal en un documento.'] },
       { min: 5, text: ['Check its reading level with any free readability checker.', 'Revisa su nivel de lectura con cualquier verificador gratuito.'] },
       { min: 25, text: ['Rewrite it: short sentences, everyday words, the most useful facts first. Keep every fact true; don’t add new ones.', 'Reescríbelo: oraciones cortas, palabras comunes y lo más útil primero. Mantén cada dato verdadero; no agregues datos nuevos.'] },
       { min: 10, text: ['Re-check the reading level, list your main changes, and send it.', 'Revisa de nuevo el nivel de lectura, enumera tus cambios principales y envíalo.'] },
     ],
-    deliverable: SEND,
+    deliverable: ['Email it to info@aariasblueelephant.org with "C09" and your page in the subject.', 'Envíalo a info@aariasblueelephant.org con "C09" y tu página en el asunto.'],
     done: [['Original and rewrite side by side', 'Original y versión nueva lado a lado'], ['About a 6th-grade reading level', 'Nivel de lectura de 6.º grado aprox.'], ['No new facts added', 'Ningún dato nuevo agregado']],
     next: ['C08', 'C06'],
   },
@@ -107,7 +112,7 @@ export const LUNCH_OPPS: Opportunity[] = [
       { min: 35, text: ['Fill the sheet from public pages only (company sites, press releases, matching-gift directories). Write "unknown" rather than guess.', 'Llena la hoja solo con páginas públicas (sitios de empresas, comunicados, directorios de igualación). Escribe "desconocido" en vez de adivinar.'] },
       { min: 5, text: ['Add the link for every fact and send it.', 'Agrega el enlace de cada dato y envíala.'] },
     ],
-    deliverable: SEND,
+    deliverable: ['Email it to info@aariasblueelephant.org with "F13" in the subject. Teams: split the list so each company appears once.', 'Envíalo a info@aariasblueelephant.org con "F13" en el asunto. Equipos: repartan la lista para que cada empresa aparezca una sola vez.'],
     done: [['15 employers with a source link for every fact', '15 empresas con un enlace de fuente para cada dato'], ['Public information only; nothing from internal company sites', 'Solo información pública; nada de sitios internos de empresas'], ['"Unknown" instead of guesses', '"Desconocido" en vez de suposiciones']],
     next: ['F14', 'F06'],
   },
@@ -154,7 +159,7 @@ export const LUNCH_OPPS: Opportunity[] = [
       { min: 35, text: ['Search official websites only (libraries, museums, parks, theaters). Don’t call or email places; we do that.', 'Busca solo en sitios oficiales (bibliotecas, museos, parques, teatros). No llames ni escribas a los lugares; eso lo hacemos nosotros.'] },
       { min: 5, text: ['Add the link and the date checked for each, and send it.', 'Agrega el enlace y la fecha de revisión de cada uno, y envíala.'] },
     ],
-    deliverable: SEND,
+    deliverable: ['Email it to info@aariasblueelephant.org with "A10" and your city in the subject. Teams: one city per person.', 'Envíalo a info@aariasblueelephant.org con "A10" y tu ciudad en el asunto. Equipos: una ciudad por persona.'],
     done: [['10 places with official links', '10 lugares con enlaces oficiales'], ['Day, time and cost for each, or "unknown"', 'Día, hora y costo de cada uno, o "desconocido"'], ['No places contacted', 'Ningún lugar contactado']],
     next: ['O01', 'A08'],
   },

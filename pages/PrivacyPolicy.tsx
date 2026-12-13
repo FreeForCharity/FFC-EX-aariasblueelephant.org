@@ -37,6 +37,7 @@ const PrivacyPolicy: React.FC = () => {
                         <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 m-0 p-0 list-none text-sm">
                             <li><a href="#privacy-policy" className="text-sky-600 dark:text-sky-400 hover:underline">{tr('1. Privacy Policy (Including CCPA)', '1. Política de Privacidad (Incluyendo CCPA)')}</a></li>
                             <li><a href="#data-collection" className="text-sky-600 dark:text-sky-400 hover:underline">{tr('2. Data Collection & Authentication', '2. Recopilación de Datos y Autenticación')}</a></li>
+                            <li className="pl-4"><a href="#volunteers" className="text-sky-600 dark:text-sky-400 hover:underline">{tr('2a. Volunteers', '2a. Voluntarios')}</a></li>
                             <li><a href="#age-restrictions" className="text-sky-600 dark:text-sky-400 hover:underline">{tr('3. Age Restrictions & COPPA', '3. Restricciones de Edad y COPPA')}</a></li>
                             <li><a href="#user-content" className="text-sky-600 dark:text-sky-400 hover:underline">{tr('4. User-Generated Content', '4. Contenido Generado por Usuarios')}</a></li>
                             <li><a href="#cookie-policy" className="text-sky-600 dark:text-sky-400 hover:underline">{tr('5. Cookie Policy', '5. Política de Cookies')}</a></li>
