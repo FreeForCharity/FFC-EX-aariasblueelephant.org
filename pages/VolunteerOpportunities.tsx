@@ -444,10 +444,10 @@ const VolunteerOpportunities: React.FC = () => {
             ['$0', tr('cost to families, for every program and event', 'costo para las familias, en cada programa y evento')],
             ['150+', tr('families at our 2026 Inclusion Festival', 'familias en nuestro Festival de Inclusión 2026')],
             ['14', tr('free learning games for every child, no ads, no accounts', 'juegos gratuitos para todos los niños, sin anuncios ni cuentas')],
-            ['4th', tr('at Special Olympics Regionals in our first season', 'lugar en los Regionales de Olimpiadas Especiales en nuestra primera temporada')],
+            [tr('4th', '4.º'), tr('at Special Olympics Regionals in our first season', 'lugar en los Regionales de Olimpiadas Especiales en nuestra primera temporada')],
           ] as [string, string][]).map(([n, l], i) => (
-            <div key={i} className="flex flex-col-reverse bg-white p-5 dark:bg-slate-900">
-              <dt className="mt-1.5 text-sm leading-5 text-slate-600 dark:text-slate-400">{l}</dt>
+            <div key={i} className="flex flex-col-reverse justify-end bg-white p-5 dark:bg-slate-900">
+              <dt className="mt-1.5 text-sm leading-5 text-slate-600 dark:text-slate-300">{l}</dt>
               <dd className="bg-gradient-to-br from-[#0C4A6E] to-sky-600 bg-clip-text text-[34px] font-extrabold tracking-tight text-transparent dark:from-sky-300 dark:to-[#F5C542]">{n}</dd>
             </div>
           ))}
@@ -474,7 +474,7 @@ const VolunteerOpportunities: React.FC = () => {
                 {w.key === 'badge' && (
                   <div className="mt-5 flex items-center gap-3 rounded-xl bg-gradient-to-br from-[#0C4A6E] to-sky-700 p-3 text-white" aria-hidden="true">
                     <img src="/abe-logo-badge.png" alt="" className="h-11 w-11 rounded-full bg-white p-0.5" />
-                    <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-[#F5C542]">{tr('I help build', 'Ayudo a construir')}</p><p className="truncate text-sm font-bold">{tr('an inclusive community', 'una comunidad inclusiva')}</p></div>
+                    <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-[#F5C542]">{tr('I help build', 'Ayudo a construir')}</p><p className="text-sm font-bold leading-tight">{tr('an inclusive community', 'una comunidad inclusiva')}</p></div>
                   </div>
                 )}
               </div>
