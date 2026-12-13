@@ -12,8 +12,8 @@ export const FAMILY: Opportunity[] = [
     emoji: '🎤',
     title: ['Lead a parent seminar', 'Dirige un seminario para padres'],
     summary: [
-      'Give a 45-minute online seminar with Q&A for parents of autistic and special-needs children.',
-      'Da un seminario en línea de 45 minutos con preguntas y respuestas para padres de niños autistas y con necesidades especiales.',
+      'Give a 45-minute online seminar with Q&A for parents of neurodivergent children.',
+      'Da un seminario en línea de 45 minutos con preguntas y respuestas para padres de niños neurodivergentes.',
     ],
     format: 'ongoing',
     hours: 3,

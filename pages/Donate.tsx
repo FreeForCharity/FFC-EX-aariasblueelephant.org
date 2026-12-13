@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart } from 'lucide-react';
+import { Heart, Building2 } from 'lucide-react';
 import DonationQR from '../components/DonationQR';
 import { tr } from '../lib/lang';
 
@@ -13,8 +13,8 @@ const Donate: React.FC = () => {
         <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">{tr('Support Our Mission', 'Apoya Nuestra Misión')}</h1>
         <p className="text-xl text-slate-600 dark:text-slate-300">
           {tr(
-            'Your contribution directly funds inclusive events and resources for neurodiverse families in California.',
-            'Tu contribución financia directamente eventos y recursos inclusivos para familias neurodiversas en California.'
+            'Your contribution directly funds inclusive events and resources for neurodivergent kids and their families across California.',
+            'Tu contribución financia directamente eventos y recursos inclusivos para niños neurodivergentes y sus familias en todo California.'
           )}
         </p>
       </div>
@@ -45,6 +45,20 @@ const Donate: React.FC = () => {
             'Aaria\'s Blue Elephant es una organización sin fines de lucro registrada bajo la sección 501(c)(3). Las contribuciones son deducibles de impuestos en la medida permitida por la ley.'
           )}
         </p>
+      </div>
+
+      <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/30 dark:bg-amber-500/10 sm:p-8">
+        <div className="flex items-start gap-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-amber-600 dark:bg-slate-900"><Building2 className="h-5 w-5" aria-hidden="true" /></span>
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">{tr('Want your company to match it?', '¿Quieres que tu empresa iguale tu donación?')}</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700 dark:text-slate-300">
+              <li>{tr('Give through your company\u2019s giving portal, such as Benevity: search "Aaria\u2019s Blue Elephant" or EIN 39-4799956. The portal handles the match.', 'Dona desde el portal de donaciones de tu empresa, como Benevity: busca "Aaria\u2019s Blue Elephant" o el EIN 39-4799956. El portal se encarga de la igualación.')}</li>
+              <li>{tr('Or give here. Zeffy emails you an official tax receipt right away; then request the match in your company\u2019s portal.', 'O dona aquí. Zeffy te envía por correo un recibo fiscal oficial al instante; luego pide la igualación en el portal de tu empresa.')}</li>
+            </ul>
+            <p className="mt-3 text-xs leading-5 text-slate-600 dark:text-slate-400">{tr('Rules differ by company. HR question? Email info@aariasblueelephant.org.', 'Las reglas cambian según la empresa. ¿Una pregunta de RR. HH.? Escribe a info@aariasblueelephant.org.')}</p>
+          </div>
+        </div>
       </div>
     </div>
   );

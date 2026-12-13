@@ -48,8 +48,8 @@ export const TRACKS: { key: Track; emoji: string; label: L; blurb: L }[] = [
     blurb: ['Scout trails and beaches, plan our camping trip and picnic, and make trip previews so every family can come along.',
             'Explora senderos y playas, planea nuestro campamento y picnic, y crea avances del paseo para que todas las familias puedan venir.'] },
   { key: 'games', emoji: '🎮', label: ['Learning games & tools', 'Juegos y herramientas'],
-    blurb: ['Play, review, design and build free learning games and tools for autistic and neurodivergent kids.',
-            'Juega, revisa, diseña y crea juegos y herramientas gratuitas para niños autistas y neurodivergentes.'] },
+    blurb: ['Play, review, design and build free learning games and tools for neurodivergent kids.',
+            'Juega, revisa, diseña y crea juegos y herramientas gratuitas para niños neurodivergentes.'] },
   { key: 'fundraising', emoji: '💛', label: ['Grants & fundraising', 'Subvenciones y recaudación'],
     blurb: ['Research funders, draft grant sections and design sponsor materials. We send everything ourselves.',
             'Investiga financiadores, redacta secciones de subvenciones y diseña materiales para patrocinadores. Nosotros enviamos todo.'] },
@@ -87,8 +87,8 @@ export const HOW: { emoji: string; title: L; body: L }[] = [
     body: ['Each open project is a complete mini plan: what to make, what to read first, step-by-step to-dos with times, and what "done" looks like.',
            'Cada tarjeta es un mini proyecto completo: qué hacer, qué leer primero, pasos con tiempos y cómo se ve "terminado".'] },
   { emoji: '2️⃣', title: ['Start, or reserve a spot', 'Empieza o reserva un lugar'],
-    body: ['Open projects with a template need no account: download it and begin. Sign in with Google only to reserve a limited spot, join in person, or log your hours.',
-           'Los proyectos abiertos con plantilla no necesitan cuenta: descárgala y empieza. Inicia sesión con Google solo para reservar un lugar limitado, participar en persona o registrar tus horas.'] },
+    body: ['Open projects with a template need no account: download it and begin. Sign in with Google only to reserve a limited spot or join in person.',
+           'Los proyectos abiertos con plantilla no necesitan cuenta: descárgala y empieza. Inicia sesión con Google solo para reservar un lugar limitado o participar en persona.'] },
   { emoji: '3️⃣', title: ['Do the work', 'Haz el trabajo'],
     body: ['Lunch sprints happen in your browser: Google Sheets, Docs, Slides, Canva or Figma. Code work goes through GitHub (fork + pull request).',
            'Los sprints de almuerzo se hacen en tu navegador: Google Sheets, Docs, Slides, Canva o Figma. El código va por GitHub (fork + pull request).'] },
@@ -315,7 +315,7 @@ export const HOURS_FLOW_NOTE: L = [
 
 /** What makes our learning games different (checked against the games' code). */
 export const GAME_PROMISES: { title: L; body: L }[] = [
-  { title: ['For every child', 'Para todos los niños'], body: ['Made with autistic kids in mind, and fun for any child. Free, in English and Spanish, on Chromebooks, tablets and phones.', 'Pensados para niños autistas y divertidos para cualquier niño. Gratis, en inglés y español, en Chromebooks, tabletas y teléfonos.'] },
+  { title: ['For every child', 'Para todos los niños'], body: ['Made with neurodivergent kids in mind, and fun for any child. Free, in English and Spanish, on Chromebooks, tablets and phones.', 'Pensados para niños neurodivergentes y divertidos para cualquier niño. Gratis, en inglés y español, en Chromebooks, tabletas y teléfonos.'] },
   { title: ['Never competitive', 'Nunca competitivos'], body: ['No leaderboards and no playing against other kids. Any best score stays on the child’s own device.', 'Sin tablas de posiciones ni competir contra otros niños. Cualquier mejor puntaje se queda en el dispositivo del niño.'] },
   { title: ['No pressure', 'Sin presión'], body: ['No "game over" screens and no messages that a child did something wrong. Starts are predictable, and a child can stop anytime.', 'Sin pantallas de "perdiste" ni mensajes de que el niño hizo algo mal. Los inicios son predecibles y el niño puede parar cuando quiera.'] },
   { title: ['No personal data', 'Sin datos personales'], body: ['No ads and no accounts. Inside the games we only count plays anonymously (game name and minutes), and the mobile app sends nothing.', 'Sin anuncios, sin cuentas y sin datos personales. Solo contamos partidas de forma anónima (nombre del juego y minutos), y la app móvil no envía nada.'] },

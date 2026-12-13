@@ -394,8 +394,8 @@ export const ADMIN: Opportunity[] = [
     emoji: '🧭',
     title: ['Bilingual family resource guide', 'Guía bilingüe de recursos para familias'],
     summary: [
-      'Build a bilingual directory of local supports for autistic and special-needs families, from public sources.',
-      'Crea un directorio bilingüe de apoyos locales para familias con niños autistas o con necesidades especiales, con fuentes públicas.',
+      'Build a bilingual directory of local supports for families of neurodivergent kids, from public sources.',
+      'Crea un directorio bilingüe de apoyos locales para familias con niños neurodivergentes, con fuentes públicas.',
     ],
     format: 'full',
     hours: 8,
