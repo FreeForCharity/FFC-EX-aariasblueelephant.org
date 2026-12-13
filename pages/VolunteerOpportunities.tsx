@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   Search, Clock, MapPin, Users, ShieldCheck, HeartHandshake, GraduationCap, ArrowRight, Mail, Gift, Check, ChevronDown,
   Gamepad2, Trophy, Medal, PartyPopper, Tent, HandCoins, Table2, Megaphone, Package, FlaskConical, Sandwich, SunMedium, Sun, Repeat,
-  Laptop, Sparkles, BadgeCheck, X, ArrowLeft, Building2, Heart, Shirt, Apple, Palette, Bus, Settings, type LucideIcon,
+  Laptop, Sparkles, BadgeCheck, X, ArrowLeft, Building2, Heart, Shirt, Apple, Palette, Bus, Settings, FileDown, type LucideIcon,
 } from 'lucide-react';
 import { tr } from '../lib/lang';
 import { useVolunteerLive, liveStatus, type VolunteerLive, type Slot } from '../lib/volunteerLive';
@@ -454,6 +454,18 @@ const VolunteerOpportunities: React.FC = () => {
         </dl>
       </div>
 
+      {/* ── moments: tiny, low-res, not clickable, so nobody is recognizable ── */}
+      <div className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">{tr('Moments from our 2026 events', 'Momentos de nuestros eventos de 2026')}</p>
+        <div className="mt-3 grid grid-cols-8 gap-1.5 sm:grid-cols-[repeat(16,minmax(0,1fr))]" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, i) => (
+            <img key={i} src={`/volunteer-kit/moments/p${String(i + 1).padStart(2, '0')}.webp`} alt="" width={104} height={78} loading="lazy" draggable={false}
+              className="pointer-events-none aspect-[4/3] w-full select-none rounded-md object-cover ring-1 ring-slate-200 dark:ring-slate-800" />
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{tr('Shown small on purpose, to protect the privacy of our families.', 'Se muestran pequeñas a propósito, para proteger la privacidad de nuestras familias.')}</p>
+      </div>
+
       {/* ── thank-you strip (just below the numbers, so the headline owns the first screen) ── */}
       <div className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800">
@@ -699,6 +711,9 @@ const VolunteerOpportunities: React.FC = () => {
               ))}
             </dl>
             <p className="mt-6 flex gap-3 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-600 dark:border-slate-800 dark:text-slate-300"><BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />{t(FOR_HR.verify)}</p>
+            <a href={tr('/volunteer-kit/ABE_HR_OnePager_EN.pdf', '/volunteer-kit/ABE_HR_OnePager_ES.pdf')} target="_blank" rel="noopener noreferrer" className={btnSecondary + ' mt-5'}>
+              <FileDown className="h-4 w-4" aria-hidden="true" /> {tr('Download the one-page summary (PDF)', 'Descarga el resumen de una página (PDF)')}
+            </a>
           </div>
         </section>
 
