@@ -4,12 +4,12 @@
 Aaria's Games — Calm Play for Kids
 
 ## Subtitle / short description (≤80 chars)
-10 calm, kind games for autistic kids — no ads, no accounts, fully offline.
+14 calm games for neurodivergent kids. Free, no ads, works offline.
 
 ## Full description
-Aaria's Games is a collection of ten gentle, sensory-friendly games built by
-Aaria's Blue Elephant, a nonprofit creating a more inclusive world for autistic
-children and their families.
+Aaria's Games is a collection of 14 gentle, sensory-friendly games built by
+Aaria's Blue Elephant, a California nonprofit building a new inclusive world for
+neurodivergent children and their families.
 
 Every game is calm by design: no timers, no failure states, no flashing lights,
 and a Calm Mode that softens sound and removes pressure. Kids practice real
@@ -27,6 +27,10 @@ THE GAMES
 • Aaria's Elly-Tubbies — bouncy elephant friends in sunny Trunkland
 • Aaria's Road Safety Heroes — ride the real streets of Mountain House, safely
 • Aaria's Helping Hands — learn your world and how to get help
+• Aaria's Feelings Faces — read faces and name feelings with Nilu
+• Aaria's Rhythm & Calm — music, rhythm and calm breathing in Nilu's Music Meadow
+• Aaria's Flying Elephant — fly Nilu through the stars
+• Aaria's Softball Stars — play softball with a kind, patient coach
 • Aaria's Wheel of Fun — spin for surprises and giggles
 
 MADE FOR FAMILIES
@@ -41,7 +45,7 @@ Built with love by Aaria and her friends. 🐘💙
 aariasblueelephant.org
 
 ## Keywords (Apple, ≤100 chars)
-autism,kids,sensory,calm,special needs,ASD,visual schedule,life skills,toddler,games,free,offline
+neurodivergent,autism,kids,sensory,calm,special needs,ASD,visual schedule,life skills,games,free,offline
 
 ## Category
 Apple: Kids (ages 6–8) · Education

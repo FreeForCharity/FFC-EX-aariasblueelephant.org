@@ -14,6 +14,8 @@ import { TRAINING } from './training';
 import { OUTINGS } from './outings';
 import { EVENTS_OPPS } from './events';
 import { LAB_OPPS } from './lab';
+import { APP_OPPS } from './app';
+import { GRANT_OPPS } from './grants';
 
 export * from './types';
 export * from './program';
@@ -21,7 +23,7 @@ export * from './program';
 import { TEMPLATES } from './program';
 
 const ALL: Opportunity[] = [
-  ...GAMES, ...LAB_OPPS, ...SPORTS, ...TRAINING, ...EVENTS_OPPS, ...OUTINGS, ...FUNDRAISING, ...ADMIN, ...COMMS, ...FAMILY, ...HANDS,
+  ...GAMES, ...LAB_OPPS, ...APP_OPPS, ...SPORTS, ...TRAINING, ...EVENTS_OPPS, ...OUTINGS, ...FUNDRAISING, ...GRANT_OPPS, ...ADMIN, ...COMMS, ...FAMILY, ...HANDS,
 ];
 
 /** Remote projects that need no downloadable template to start today. */
