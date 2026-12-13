@@ -18,6 +18,9 @@ const Donate: React.FC = () => {
             'Tu contribución financia directamente eventos y recursos inclusivos para niños neurodivergentes y sus familias en todo California.'
           )}
         </p>
+        <a href="#match" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-700 dark:text-sky-300">
+          <Building2 className="h-4 w-4" aria-hidden="true" /> {tr('Want your company to match it? See how', '¿Quieres que tu empresa iguale tu donación? Mira cómo')}
+        </a>
       </div>
 
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 md:p-12 shadow-xl text-center">
@@ -48,7 +51,7 @@ const Donate: React.FC = () => {
         </p>
       </div>
 
-      <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/30 dark:bg-amber-500/10 sm:p-8">
+      <div id="match" className="mt-8 scroll-mt-28 rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/30 dark:bg-amber-500/10 sm:p-8">
         <div className="flex items-start gap-4">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-amber-600 dark:bg-slate-900"><Building2 className="h-5 w-5" aria-hidden="true" /></span>
           <div className="min-w-0">

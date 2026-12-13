@@ -119,7 +119,7 @@ const Footer: React.FC = () => {
                                         <span className="block text-[10px] uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 font-bold mb-3">{tr('Legal Identity', 'Identidad legal')}</span>
                                         <span className="text-slate-700 dark:text-slate-200 font-semibold text-sm block">{tr('501(c)(3) Nonprofit Organization', 'Organización sin fines de lucro 501(c)(3)')}</span>
                                         <span className="block text-xs text-sky-700 dark:text-sky-500/70 font-mono italic">EIN: 39-4799956</span>
-                                        <span className="block text-xs text-sky-700 dark:text-sky-500/70 font-mono italic">Entity No: B20250299015</span>
+                                        <span className="block text-xs text-sky-700 dark:text-sky-500/70 font-mono italic">{tr('Entity No', 'N.º de entidad')}: B20250299015</span>
                                     </div>
                                     <div className="hidden sm:block">
                                         <CandidSeal />
