@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Linkedin, Copy, Download, Check } from 'lucide-react';
+import { Linkedin, Copy, Download, Check, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { tr, isEs } from '../lib/lang';
 import { BADGES, type Opportunity } from '../data/volunteer';
 
@@ -93,6 +94,7 @@ const VolunteerShareKit: React.FC<{ o: Opportunity; hours?: number }> = ({ o, ho
         <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 dark:bg-white px-4 py-2 text-sm font-bold text-white dark:text-slate-900">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? tr('Copied', 'Copiado') : tr('Copy post', 'Copiar mensaje')}</button>
         <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#0A66C2] px-4 py-2 text-sm font-bold text-white hover:bg-[#004182]"><Linkedin className="h-4 w-4" /> {tr('Post on LinkedIn', 'Publicar en LinkedIn')}</a>
         <button type="button" onClick={download} className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-600 px-4 py-2 text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-sky-400"><Download className="h-4 w-4" /> {tr('Download image', 'Descargar imagen')}</button>
+        <Link to={`/volunteer/certificate?opp=${o.id}`} state={{ name, team, hours: h }} className="inline-flex items-center gap-1.5 rounded-full bg-[#F5C542] px-4 py-2 text-sm font-bold text-[#0C4A6E] hover:bg-amber-300"><Award className="h-4 w-4" /> {tr('Get your certificate', 'Obtén tu certificado')}</Link>
       </div>
       <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{tr('Tip: attach the image to your post. Please don’t share photos of children.', 'Consejo: adjunta la imagen a tu publicación. Por favor no compartas fotos de niños.')}</p>
       <canvas ref={canvasRef} className="hidden" aria-hidden="true" />

@@ -113,6 +113,7 @@ const Volunteer = lazy(() => import('./pages/Volunteer'));
 const VolunteerOpportunities = lazy(() => import('./pages/VolunteerOpportunities'));
 const VolunteerOpportunity = lazy(() => import('./pages/VolunteerOpportunity'));
 const VolunteerFeedback = lazy(() => import('./pages/VolunteerFeedback'));
+const VolunteerCertificate = lazy(() => import('./pages/VolunteerCertificate'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const WheelPage = lazy(() => import('./pages/WheelPage'));
 const Resources = lazy(() => import('./pages/Resources'));
@@ -182,6 +183,7 @@ const App: React.FC = () => {
                 <Route path="/volunteer/opportunities" element={<VolunteerOpportunities />} />
                 <Route path="/volunteer/opportunities/:id" element={<VolunteerOpportunity />} />
                 <Route path="/volunteer/feedback" element={<VolunteerFeedback />} />
+                <Route path="/volunteer/certificate" element={<VolunteerCertificate />} />
                 <Route path="/opportunities" element={<Navigate to="/volunteer/opportunities" replace />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/wheel" element={<WheelPage />} />

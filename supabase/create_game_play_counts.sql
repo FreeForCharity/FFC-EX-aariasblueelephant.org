@@ -34,7 +34,9 @@ begin
                -- cards (page views, envelope opened, watched to the end)
                'card-thanksgiving','card-thanksgiving-open','card-thanksgiving-end',
                -- GivingTuesday page: visits, PayPal clicks, Zeffy clicks
-               'gt-page','gt-paypal','gt-zeffy') then
+               'gt-page','gt-paypal','gt-zeffy',
+               -- volunteer certificates downloaded (no names, just a daily count)
+               'cert-volunteer','cert-team') then
     return;
   end if;
   insert into public.game_play_counts (game, day, plays)
@@ -66,7 +68,9 @@ begin
                'softball',
                'card-thanksgiving','card-thanksgiving-open','card-thanksgiving-end',
                -- GivingTuesday page: visits, PayPal clicks, Zeffy clicks
-               'gt-page','gt-paypal','gt-zeffy') then
+               'gt-page','gt-paypal','gt-zeffy',
+               -- volunteer certificates downloaded
+               'cert-volunteer','cert-team') then
     return;
   end if;
   insert into public.game_play_counts (game, day, plays, seconds)

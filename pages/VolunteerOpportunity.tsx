@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Wrench, CheckCircle2, BookOpen, Gift, Package, Target, Mail, Eye, Sparkles, RotateCcw, Hourglass, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Wrench, CheckCircle2, BookOpen, Gift, Package, Target, Mail, Eye, Sparkles, RotateCcw, Hourglass, ShieldCheck, Award } from 'lucide-react';
 import { SkillsBody, HoursCountBody, UnfinishedBody } from '../components/VolunteerExtras';
 import { tr } from '../lib/lang';
 import { byId, FORMATS, TRACKS, RULES, STATUS_LABEL, WHERE_LABEL, AUDIENCE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, hoursLabel, type L } from '../data/volunteer';
@@ -195,6 +195,7 @@ const VolunteerOpportunity: React.FC = () => {
                   <a href="#start" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#0C4A6E] px-5 py-3 font-bold text-white shadow hover:bg-sky-900">{tr('How to start', 'Cómo empezar')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
                   <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{tr('No account needed to start.', 'No necesitas cuenta para empezar.')}</p>
                   <p className="mt-3 text-center text-xs text-slate-600 dark:text-slate-300">{tr(`Done? Email your work to info@aariasblueelephant.org with "${o.id}" in the subject. That\u2019s what we check your logged hours against.`, `¿Terminaste? Envía tu trabajo a info@aariasblueelephant.org con "${o.id}" en el asunto. Con eso verificamos las horas que registres.`)}</p>
+                  <Link to={`/volunteer/certificate?opp=${o.id}`} className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs font-bold text-sky-700 hover:underline dark:text-sky-300"><Award className="h-3.5 w-3.5" aria-hidden="true" /> {tr('Finished? Download your certificate', '¿Terminaste? Descarga tu certificado')}</Link>
                   <Link to={signup} className="mt-3 block text-center text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300">{tr('Want reminders or to reserve a spot? Sign in', '¿Quieres recordatorios o reservar lugar? Inicia sesión')}</Link>
                 </>
               ) : status === 'core' || status === 'closed'

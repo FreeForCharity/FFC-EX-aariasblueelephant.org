@@ -130,6 +130,8 @@ const GAME_PLAY_LABELS: Record<string, string> = {
     'gt-page': tr('GivingTuesday page: visits 💙', 'Página de GivingTuesday: visitas 💙'),
     'gt-paypal': tr('GivingTuesday page: PayPal clicks 💛', 'Página de GivingTuesday: clics en PayPal 💛'),
     'gt-zeffy': tr('GivingTuesday page: Zeffy clicks 💚', 'Página de GivingTuesday: clics en Zeffy 💚'),
+    'cert-volunteer': tr('Volunteer certificates downloaded 🏅', 'Certificados de voluntariado descargados 🏅'),
+    'cert-team': tr('Team (HR) certificates downloaded 🏢', 'Certificados de equipo (RR. HH.) descargados 🏢'),
 };
 
 interface GamePlayRow {
