@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Users, Clock, Sparkles } from 'lucide-react';
 import { tr } from '../lib/lang';
+import { TEAM_MAIL_BODY } from '../data/volunteer/program';
 
 /**
  * Home page: announces Bug Hunt Bingo (volunteer project G16) as a team-building
@@ -41,7 +42,7 @@ const MiniBingo: React.FC = () => (
 );
 
 const BugBingoCard: React.FC = () => {
-  const mail = 'mailto:info@aariasblueelephant.org?subject=' + encodeURIComponent('Team Bug Hunt Bingo (G16)');
+  const mail = 'mailto:info@aariasblueelephant.org?subject=' + encodeURIComponent(tr('Team Bug Hunt Bingo (G16)', 'Bingo de cazar errores en equipo (G16)')) + '&body=' + encodeURIComponent(tr(TEAM_MAIL_BODY[0], TEAM_MAIL_BODY[1]));
   return (
     <section className="pb-20 bg-white dark:bg-slate-900 transition-colors" aria-labelledby="bb-title">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -61,6 +61,8 @@ const VolunteerThanksStrip: React.FC<{ feed: Completion[]; hours: number; onBrin
   const items = feed.slice(0, 20);
   const animate = items.length >= 5 && !reduced;
   const duration = Math.max(30, items.length * 6);
+  // An empty wall reads as "nobody has done this yet", so show nothing until the first approved thank-you.
+  if (items.length === 0) return null;
 
   return (
     <section aria-label={tr('Thank you to our volunteers', 'Gracias a nuestros voluntarios')}

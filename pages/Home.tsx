@@ -304,8 +304,8 @@ const Home: React.FC = () => {
                                 {user
                                     ? tr('Sky islands, a softball field, a music meadow and more — they are all waiting in your dashboard.',
                                          'Islas en el cielo, un campo de softbol, un prado musical y más — todos te esperan en tu panel.')
-                                    : tr('Free, no-fail games — sky islands, a softball field, a music meadow and more. Sign in and they are all in one place, and it is how we reach you about practice and events.',
-                                         'Juegos gratuitos y sin fallos — islas en el cielo, un campo de softbol, un prado musical y más. Inicia sesión y los tendrás todos en un solo lugar, y así podemos avisarte sobre las prácticas y los eventos.')}
+                                    : tr('Free, no-fail games — sky islands, a softball field, a music meadow and more. Play with no account. Sign in if you’d like them all in one place, and so we can reach you about practice and events.',
+                                         'Juegos gratuitos donde nadie pierde — islas en el cielo, un campo de softbol, un prado musical y más. Juega sin cuenta. Inicia sesión si quieres tenerlos todos en un solo lugar y para que podamos avisarte sobre las prácticas y los eventos.')}
                             </p>
                         </div>
                         <Link
@@ -452,7 +452,7 @@ const Home: React.FC = () => {
                     <div className="bg-white/10 backdrop-blur-md p-10 rounded-xl border border-white/20 shadow-2xl max-w-4xl lg:ml-0 lg:text-left text-center">
                         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 uppercase tracking-wider">{tr('Ready to Join Our Herd?', '¿Listo para Unirte a Nuestra Manada?')}</h2>
                         <p className="text-sky-50 mb-10 text-lg max-w-2xl mx-auto lg:mx-0">
-                        {tr("Whether you're looking for support, want to volunteer, or can help us grow with a donation, there's a place for you at", 'Ya sea que busques apoyo, quieras ser voluntario o puedas ayudarnos a crecer con una donación, hay un lugar para ti en')} <strong>Aaria's Blue Elephant</strong>. {tr('To support your records, your donations are', 'Para tus registros, tus donaciones son')} <strong>{tr('100% tax-deductible', '100% deducibles de impuestos')}</strong>; {tr('we ensure financial transparency by issuing official tax receipts and progress statements on a quarterly basis.', 'garantizamos transparencia financiera emitiendo recibos fiscales oficiales e informes de progreso de manera trimestral.')}
+                        {tr("Whether you're looking for support, want to volunteer, or can help us grow with a donation, there's a place for you at", 'Ya sea que busques apoyo, quieras ser voluntario o puedas ayudarnos a crecer con una donación, hay un lugar para ti en')} <strong>Aaria's Blue Elephant</strong>. {tr('To support your records, your donations are', 'Para tus registros, tus donaciones son')} <strong>{tr('tax-deductible to the extent allowed by law', 'deducibles de impuestos en la medida que lo permita la ley')}</strong>; {tr('we ensure financial transparency by issuing official tax receipts and progress statements on a quarterly basis.', 'garantizamos transparencia financiera emitiendo recibos fiscales oficiales e informes de progreso de manera trimestral.')}
                     </p>
 
                         <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-6">

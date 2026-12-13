@@ -7,7 +7,8 @@
  */
 import type { Opportunity, L } from './types';
 
-interface Ev { n: number; key: string; emoji: string; name: L; when: L; about: L; stations: L; extra?: L }
+/** next: set when this year's event is over, so its day-of helper shows "Coming soon" until the next one. */
+interface Ev { n: number; key: string; emoji: string; name: L; when: L; about: L; stations: L; extra?: L; next?: L }
 
 const EVENTS: Ev[] = [
   { n: 1, key: 'egg', emoji: '🐣', name: ['Sensory-friendly egg hunt', 'Búsqueda de huevos amigable con lo sensorial'], when: ['spring', 'primavera'],
@@ -17,12 +18,14 @@ const EVENTS: Ev[] = [
     about: ['a bike-safety day with the City of Mountain House Parks and Recreation, including an Inclusion Hour', 'un día de seguridad en bicicleta con Parques y Recreación de la Ciudad de Mountain House, con una Hora de Inclusión'],
     stations: ['helmet check, a slow-ride lane, a signals station, a quiet area and the Inclusion Hour check-in', 'revisión de cascos, un carril para andar despacio, una estación de señales, un área de calma y el registro de la Hora de Inclusión'] },
   { n: 3, key: 'halloween', emoji: '🎃', name: ['Halloween celebration', 'Celebración de Halloween'], when: ['October', 'octubre'],
+    next: ['Next one: October 2027. Sign-up opens closer to the date.', 'Próximo: octubre de 2027. Las inscripciones abren cerca de la fecha.'],
     about: ['a calm Halloween with costumes, treats and no scary surprises', 'un Halloween tranquilo con disfraces, dulces y sin sustos'],
     stations: ['a costume parade with no judging, treat tables (with allergy-friendly options), crafts and a quiet room', 'un desfile de disfraces sin concurso, mesas de dulces (con opciones para alergias), manualidades y un cuarto de calma'] },
   { n: 4, key: 'christmas', emoji: '🎄', name: ['Christmas celebration', 'Celebración de Navidad'], when: ['December', 'diciembre'],
     about: ['a gentle holiday party with crafts, music at a low volume and gifts', 'una fiesta navideña tranquila con manualidades, música a bajo volumen y regalos'],
     stations: ['a craft table, a photo corner (only with parents’ OK), a gift table, a snack table and a quiet room', 'una mesa de manualidades, un rincón de fotos (solo con permiso de los padres), una mesa de regalos, una de refrigerios y un cuarto de calma'] },
   { n: 5, key: 'festival', emoji: '🎪', name: ['Inclusion Festival & resource fair', 'Festival de Inclusión y feria de recursos'], when: ['November', 'noviembre'],
+    next: ['Next one: November 2027. Sign-up opens closer to the date.', 'Próximo: noviembre de 2027. Las inscripciones abren cerca de la fecha.'],
     about: ['our biggest day: a festival and resource fair with local vendors and service providers (in 2026: 150+ families, 200+ people)', 'nuestro día más grande: un festival y feria de recursos con negocios y proveedores de servicios locales (en 2026: más de 150 familias y 200 personas)'],
     stations: ['vendor and service-provider booths, activity stations, a sensory room, a food area, check-in and an information booth', 'puestos de negocios y proveedores de servicios, estaciones de actividades, un cuarto sensorial, área de comida, registro y un puesto de información'],
     extra: ['Include a booth map and a vendor checklist (what each booth brings, set-up time).', 'Incluye un mapa de puestos y una lista para negocios (qué lleva cada puesto, hora de montaje).'] },
@@ -98,15 +101,15 @@ const materials = (e: Ev): Opportunity => ({
 const dayOf = (e: Ev): Opportunity => ({
   id: id(e.n * 3), track: 'events', emoji: '🙋',
   title: [`Event-day helper: ${e.name[0]}`, `Ayudante del día: ${e.name[1]}`],
-  summary: [`Help on the day (${e.name[0]}, ${e.when[0]}): run a station, staff check-in or the quiet area.`,
-            `Ayuda el día del evento (${e.name[1]}, ${e.when[1]}): atiende una estación, el registro o el área de calma.`],
-  format: 'ongoing', hours: e.key === 'festival' ? 6 : 4, team: e.key === 'festival' ? ['10–30 people', '10–30 personas'] : ['4–15 people', '4–15 personas'],
+  summary: [`Help on the day (${e.name[0]}, ${e.when[0]}): run a station, welcome families or help in the quiet area.`,
+            `Ayuda el día del evento (${e.name[1]}, ${e.when[1]}): atiende una estación, da la bienvenida a las familias o ayuda en el área de calma.`],
+  format: 'ongoing', oneDay: true, hours: e.key === 'festival' ? 6 : 4, team: e.key === 'festival' ? ['10–30 people', '10–30 personas'] : ['4–15 people', '4–15 personas'],
   skills: [['Patience and a calm voice', 'Paciencia y voz tranquila']],
-  where: 'inperson', audience: ['corporate', 'adopt'], status: 'open', bundle: tag(e),
+  where: 'inperson', audience: ['corporate', 'adopt'], status: e.next ? 'soon' : 'open', bundle: tag(e),
   why: ['Calm, friendly adults at every station are what turn a busy event into a good day for a child who finds crowds hard.',
         'Adultos tranquilos y amables en cada estación convierten un evento concurrido en un buen día para un niño al que le cuestan las multitudes.'],
-  build: [`One shift at the event (${e.name[0]}): ${e.stations[0]}. You’ll get your role and the location before the day.`,
-          `Un turno en el evento (${e.name[1]}): ${e.stations[1]}. Recibirás tu rol y la ubicación antes del día.`],
+  build: [`One shift at the event (${e.name[0]}): ${e.stations[0]}. You’ll get your role and the location before the day. Welcome-table helpers greet families and point the way; an ABE lead keeps the sign-in list.`,
+          `Un turno en el evento (${e.name[1]}): ${e.stations[1]}. Recibirás tu rol y la ubicación antes del día. Quienes ayudan en la bienvenida saludan a las familias y les indican el camino; una persona de ABE se encarga de la lista de registro.`],
   reference: ref,
   provided: [['A short briefing and safeguarding rules', 'Una charla breve y las reglas de protección'], ['Your role card and the event run-of-show', 'Tu tarjeta de rol y el guion del evento'], ['An ABE volunteer lead on the day', 'Un líder voluntario de ABE ese día']],
   steps: [
@@ -121,8 +124,9 @@ const dayOf = (e: Ev): Opportunity => ({
     ['Stayed with the group; never alone with a child', 'Te mantuviste con el grupo; nunca a solas con un niño'],
     ['No photos of children on personal phones', 'Sin fotos de niños en teléfonos personales'],
     ['Followed the volunteer lead', 'Seguiste al líder voluntario'],
+    ['Never handled the sign-in list or any family details', 'Nunca manejaste la lista de registro ni datos de familias'],
   ],
-  prereq: [['Adults only (18+)', 'Solo adultos (18+)'], ['A background check arranged by ABE', 'Una verificación de antecedentes gestionada por ABE']],
+  prereq: [['Adults only (18+)', 'Solo adultos (18+)'], ['A background check arranged by ABE', 'Una verificación de antecedentes gestionada por ABE'], ...(e.next ? [e.next] : [])],
   next: ['E16'],
 });
 
@@ -132,7 +136,7 @@ export const EVENTS_OPPS: Opportunity[] = [
     id: 'E16', track: 'events', emoji: '🧹',
     title: ['Set-up and clean-up crew', 'Equipo de montaje y limpieza'],
     summary: ['Strong arms and good spirits: help set up before families arrive and pack up after any ABE event.', 'Brazos fuertes y buen ánimo: ayuda a montar antes de que lleguen las familias y a recoger después de cualquier evento de ABE.'],
-    format: 'ongoing', hours: 3, team: ['4–12 people', '4–12 personas'],
+    format: 'ongoing', oneDay: true, hours: 3, team: ['4–12 people', '4–12 personas'],
     skills: [['Lifting and carrying', 'Cargar y mover cosas']], noSkills: true,
     where: 'inperson', audience: ['corporate', 'adopt'], status: 'open',
     why: ['Set-up and clean-up are the jobs that decide whether an event happens at all. A crew of six makes it fast and fun.', 'El montaje y la limpieza deciden si un evento se puede hacer. Un equipo de seis lo hace rápido y divertido.'],

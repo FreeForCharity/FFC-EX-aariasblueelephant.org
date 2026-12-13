@@ -11,7 +11,7 @@ import VolunteerThanksStrip from '../components/VolunteerThanksStrip';
 import OpportunityDrawer from '../components/OpportunityDrawer';
 import {
   OPPORTUNITIES, START_HERE, LAB_IDS, AREA_PICKS, HERO_PICKS, byId, FORMATS, TRACKS, WELCOME, HOW, RULES, PACKAGES, ADOPT, STUDENTS,
-  MATCHING_NOTE, STATUS_LABEL, WHERE_LABEL, AUDIENCE_LABEL, BENEVITY, FUNDS, FUNDS_NOTE, WHY, HOURS_FLOW, HOURS_FLOW_NOTE, GAME_PROMISES, PAYS_FOR, ALL_VOLUNTEER,
+  MATCHING_NOTE, STATUS_LABEL, WHERE_LABEL, PRIVACY, FOR_HR, TEAM_MAIL_BODY, hoursLabel, AUDIENCE_LABEL, BENEVITY, FUNDS, FUNDS_NOTE, WHY, HOURS_FLOW, HOURS_FLOW_NOTE, GAME_PROMISES, PAYS_FOR, ALL_VOLUNTEER,
   type L, type Format, type Track, type Opportunity, type Audience, type Where,
 } from '../data/volunteer';
 
@@ -28,7 +28,7 @@ import {
  */
 
 const t = (l: L) => tr(l[0], l[1]);
-const TEAM_MAIL = (subject: string) => 'mailto:info@aariasblueelephant.org?subject=' + encodeURIComponent(subject);
+const TEAM_MAIL = (subject: string) => 'mailto:info@aariasblueelephant.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(tr(TEAM_MAIL_BODY[0], TEAM_MAIL_BODY[1]));
 
 export const TRACK_ICON: Record<Track, LucideIcon> = {
   games: Gamepad2, sports: Trophy, training: Medal, events: PartyPopper, outings: Tent,
@@ -157,7 +157,7 @@ const Card: React.FC<{ o: Opportunity; live?: VolunteerLive; hideNoSkills?: bool
       </h3>
       <p className="mt-1.5 min-h-[60px] text-sm leading-5 text-slate-600 line-clamp-3 dark:text-slate-300">{t(o.summary)}</p>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400">
-        <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{o.format === 'ongoing' ? tr(`${o.hours} h/month`, `${o.hours} h/mes`) : `${o.hours} h · ${t(f.label)}`}</span>
+        <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{t(hoursLabel(o))}</span>
         <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{t(WHERE_LABEL[o.where])}</span>
         <span className="inline-flex items-center gap-1"><Users className="h-3.5 w-3.5" aria-hidden="true" />{t(o.team)}</span>
       </p>
@@ -201,6 +201,7 @@ const VolunteerOpportunities: React.FC = () => {
   const [q, setQ] = useState('');
   const [limit, setLimit] = useState(9);
   const [allLab, setAllLab] = useState(false);
+  const [showSoon, setShowSoon] = useState(false);   // "Coming soon" projects stay hidden until asked for
   const [heroMode, setHeroMode] = useState<Where | null>(null);
   const [started, setStarted] = useState(false);   // the hero's "Start here" reveal
   const findRef = useRef<HTMLElement>(null);
@@ -252,7 +253,10 @@ const VolunteerOpportunities: React.FC = () => {
   const clear = () => { setFmt('all'); setWhere('all'); setAud('all'); setQ(''); setLimit(tab === 'start' ? 9 : 3); };
 
   const lab = LAB_IDS.map(byId).filter(Boolean) as Opportunity[];
-  const shown = results.slice(0, limit);
+  const openResults = results.filter(isOpen);
+  const visible = showSoon || openResults.length === 0 ? results : openResults;
+  const soonHidden = results.length - visible.length;
+  const shown = visible.slice(0, limit);
   const field = 'h-12 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white';
   const voices = live.stories.filter(s => s.quote).slice(0, 3);
   const areaView = tab !== 'start' && !filtering;
@@ -277,7 +281,7 @@ const VolunteerOpportunities: React.FC = () => {
           <div className="motion-safe:animate-[voIn_.6s_ease-out_both]">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-sky-100 ring-1 ring-inset ring-white/20 backdrop-blur">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
-              {tr(`${OPPORTUNITIES.length} volunteer projects · ${openCount} ready to start today`, `${OPPORTUNITIES.length} proyectos de voluntariado · ${openCount} listos para empezar hoy`)}
+              {tr(`${openCount} volunteer projects ready to start today · ${OPPORTUNITIES.length - openCount} more coming soon`, `${openCount} proyectos de voluntariado listos para empezar hoy · ${OPPORTUNITIES.length - openCount} más próximamente`)}
             </p>
             <h1 className="mt-6 text-[44px] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[56px]">
               {tr('Give an hour.', 'Regala una hora.')}<br />
@@ -409,7 +413,7 @@ const VolunteerOpportunities: React.FC = () => {
                               <span className="truncate text-xs font-medium text-slate-500">{t(trackOf(o.track).label)}</span>
                             </span>
                             <span className="mt-3 block text-[15px] font-semibold leading-snug line-clamp-2">{t(o.title)}</span>
-                            <span className="mt-1.5 block text-xs text-slate-500">{o.format === 'ongoing' ? tr(`${o.hours} h/month`, `${o.hours} h/mes`) : `${o.hours} h · ${t(f.label)}`}</span>
+                            <span className="mt-1.5 block text-xs text-slate-500">{t(hoursLabel(o))}</span>
                             <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-sky-700">{tr('Explore', 'Explorar')} <ArrowRight className="h-4 w-4 transition-transform group-hover/c:translate-x-1" aria-hidden="true" /></span>
                           </Link>
                         </li>
@@ -492,6 +496,16 @@ const VolunteerOpportunities: React.FC = () => {
             </ol>
             <p className="mt-6 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-500 dark:border-slate-800 dark:text-slate-400">{t(HOURS_FLOW_NOTE)}</p>
           </div>
+
+          {/* can't volunteer right now? give, and ask your employer to match */}
+          <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/30 dark:bg-amber-500/10 sm:flex-row sm:items-center sm:p-8">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-amber-600 dark:bg-slate-900"><Gift className="h-5 w-5" aria-hidden="true" /></span>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-slate-900 dark:text-white">{tr('No time to volunteer right now? Give, and ask your company to match it.', '¿No tienes tiempo para ser voluntario ahora? Dona y pide a tu empresa que iguale tu donación.')}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{tr('Many employers also match their employees\u2019 donations. Give through your company\u2019s giving portal (search our EIN 39-4799956), or give on our site and then request the match in your portal. Rules differ by company.', 'Muchas empresas también igualan las donaciones de sus empleados. Dona desde el portal de donaciones de tu empresa (busca nuestro EIN 39-4799956), o dona en nuestro sitio y luego pide la igualación en tu portal. Las reglas cambian según la empresa.')}</p>
+            </div>
+            <a href="/donate" className={btnSecondary + ' shrink-0'}>{tr('Give', 'Donar')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          </div>
         </section>
 
         {/* ── where your time goes ───────────────────────── */}
@@ -539,13 +553,13 @@ const VolunteerOpportunities: React.FC = () => {
           <H2 id="vo-find-h" kicker={tr('Find a project', 'Encuentra un proyecto')} title={tr('Pick your time and your area', 'Elige tu tiempo y tu área')} />
 
           <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4" role="group" aria-label={tr('How much time do you have?', '¿Cuánto tiempo tienes?')}>
-            {FORMATS.map(f => { const Icon = FORMAT_ICON[f.key]; const on = fmt === f.key; return (
-              <button key={f.key} type="button" aria-pressed={on} onClick={() => { setFmt(on ? 'all' : f.key); setLimit(9); }}
-                className={`flex items-center gap-3 rounded-xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${on ? 'border-sky-500 bg-sky-50 dark:bg-sky-500/10' : 'border-slate-200 bg-white hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900'}`}>
+            {FORMATS.map(f => { const Icon = FORMAT_ICON[f.key]; const on = fmt === f.key; const none = fmtCount(f.key) === 0 && !on; return (
+              <button key={f.key} type="button" aria-pressed={on} disabled={none} onClick={() => { setFmt(on ? 'all' : f.key); setLimit(9); }}
+                className={`flex items-center gap-3 rounded-xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50 ${on ? 'border-sky-500 bg-sky-50 dark:bg-sky-500/10' : 'border-slate-200 bg-white hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900'}`}>
                 <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${on ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
                 <span className="min-w-0">
                   <span className="block font-semibold text-slate-900 dark:text-white">{t(f.label)}</span>
-                  <span className="block text-xs text-slate-500 dark:text-slate-400">{t(f.length)} · {tr(`${fmtCount(f.key)} open`, `${fmtCount(f.key)} abiertas`)}</span>
+                  <span className="block text-xs text-slate-500 dark:text-slate-400">{t(f.length)} · {none ? tr('coming soon', 'próximamente') : tr(`${fmtCount(f.key)} open`, `${fmtCount(f.key)} abiertas`)}</span>
                 </span>
                 {on && <Check className="ml-auto h-5 w-5 shrink-0 text-sky-600" aria-hidden="true" />}
               </button>
@@ -575,11 +589,11 @@ const VolunteerOpportunities: React.FC = () => {
               {(['start', ...TRACKS.map(x => x.key)] as Tab[]).map(k => {
                 const on = tab === k; const x = k === 'start' ? null : trackOf(k); const Icon = x ? TRACK_ICON[x.key] : Sparkles;
                 return (
-                  <button key={k} type="button" aria-pressed={on} onClick={() => { setTab(k); setLimit(k === 'start' || filtering ? 9 : 3); }}
+                  <button key={k} type="button" aria-pressed={on} onClick={() => { setTab(k); setShowSoon(false); setLimit(k === 'start' || filtering ? 9 : 3); }}
                     className={`-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${on ? 'border-sky-600 text-sky-700 dark:border-sky-400 dark:text-sky-300' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'}`}>
                     <Icon className="h-4 w-4" aria-hidden="true" />
                     {x ? t(x.label) : tr('Start here', 'Empieza aquí')}
-                    {x && <span className={`rounded-full px-1.5 text-xs font-medium ${(counts[x.key] || 0) === 0 ? 'bg-transparent text-slate-400 dark:text-slate-600' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}`}>{counts[x.key] || 0}</span>}
+                    {x && <span className={`rounded-full px-1.5 text-xs font-medium ${(counts[x.key] || 0) === 0 ? 'bg-transparent text-slate-400 dark:text-slate-500' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}`}>{(counts[x.key] || 0) === 0 ? tr('soon', 'pronto') : counts[x.key]}</span>}
                   </button>
                 );
               })}
@@ -590,7 +604,8 @@ const VolunteerOpportunities: React.FC = () => {
             <p className="text-sm text-slate-600 dark:text-slate-400" aria-live="polite">
               {tab === 'start' && !filtering ? tr('One hour, no setup, no special skills:', 'Una hora, sin preparación, sin experiencia:')
                 : areaView ? t(trackOf(tab as Track).blurb)
-                : tr(`${results.length} matches`, `${results.length} resultados`)}
+                : tr(`${visible.length} matches`, `${visible.length} resultados`)}
+              {openResults.length === 0 && results.length > 0 && (tab !== 'start' || filtering) && <span className="mt-1 block font-semibold text-amber-700 dark:text-amber-300">{tr('Nothing here is open yet. These are coming soon:', 'Aquí todavía no hay nada abierto. Estos vienen pronto:')}</span>}
             </p>
             {filtering && <button type="button" onClick={clear} className="text-sm font-semibold text-sky-700 hover:underline dark:text-sky-300">{tr('Clear filters', 'Quitar filtros')}</button>}
           </div>
@@ -604,11 +619,18 @@ const VolunteerOpportunities: React.FC = () => {
               </div>
             </div>
           )}
-          {results.length > shown.length && (
-            <div className="mt-8 text-center">
-              <button type="button" onClick={() => setLimit(l => (areaView && l === 3 ? results.length : l + 9))} className={btnSecondary}>
-                {areaView && limit === 3 ? tr(`See all ${results.length} in this area`, `Ver las ${results.length} de esta área`) : tr('Show more', 'Mostrar más')} <ChevronDown className="h-4 w-4" aria-hidden="true" />
-              </button>
+          {(visible.length > shown.length || soonHidden > 0) && (
+            <div className="mt-8 flex flex-wrap justify-center gap-3 text-center">
+              {visible.length > shown.length && (
+                <button type="button" onClick={() => setLimit(l => (areaView && l === 3 ? visible.length : l + 9))} className={btnSecondary}>
+                  {areaView && limit === 3 ? tr(`See all ${visible.length} in this area`, `Ver las ${visible.length} de esta área`) : tr('Show more', 'Mostrar más')} <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+              {soonHidden > 0 && (
+                <button type="button" onClick={() => { setShowSoon(true); setLimit(l => Math.max(l, visible.length + soonHidden)); }} className="text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-sky-700 dark:text-slate-300">
+                  {tr(`Also show ${soonHidden} coming soon`, `Mostrar también ${soonHidden} próximamente`)}
+                </button>
+              )}
             </div>
           )}
         </section>
@@ -626,7 +648,7 @@ const VolunteerOpportunities: React.FC = () => {
                     <p className="text-[13px] text-slate-500 dark:text-slate-400">{t(f.length)} · {t(p.team)}</p>
                     <p className="mt-1 text-sm text-slate-600 line-clamp-2 dark:text-slate-300">{t(p.blurb)}</p>
                   </div>
-                  <a href={TEAM_MAIL(`Team session: ${p.title[0]}`)} className={btnSecondary + ' shrink-0'}>{tr('Plan this session', 'Planear esta sesión')}</a>
+                  <a href={TEAM_MAIL(tr(`Team session: ${p.title[0]}`, `Sesión en equipo: ${p.title[1]}`))} className={btnSecondary + ' shrink-0'}>{tr('Plan this session', 'Planear esta sesión')}</a>
                 </li>
               ); })}
             </ul>
@@ -638,7 +660,7 @@ const VolunteerOpportunities: React.FC = () => {
               <ul className="mt-2 space-y-1.5 text-sm text-sky-100">{ADOPT.examples.map((x, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{t(x)}</li>)}</ul>
               <p className="mt-5 text-sm font-semibold">{tr('What you get', 'Lo que recibes')}</p>
               <ul className="mt-2 space-y-1.5 text-sm text-sky-100">{ADOPT.gets.map((x, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{t(x)}</li>)}</ul>
-              <a href={TEAM_MAIL('Adopt a program')} className={btnPrimary + ' mt-7 w-full'}><Mail className="h-5 w-5" aria-hidden="true" /> {tr('Talk to us about your team', 'Hablemos de tu equipo')}</a>
+              <a href={TEAM_MAIL(tr('Adopt a program', 'Adoptar un programa'))} className={btnPrimary + ' mt-7 w-full'}><Mail className="h-5 w-5" aria-hidden="true" /> {tr('Talk to us about your team', 'Hablemos de tu equipo')}</a>
               <p className="mt-4 text-xs leading-5 text-sky-200">{ADOPT.limits.map(t).join(' ')}</p>
             </div>
           </div>
@@ -652,6 +674,26 @@ const VolunteerOpportunities: React.FC = () => {
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{t(STUDENTS.body)}</p>
             <ul className="mt-3 grid gap-2 text-sm text-slate-600 sm:grid-cols-2 dark:text-slate-300">{STUDENTS.points.map((p, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{t(p)}</li>)}</ul>
           </details>
+        </section>
+
+        {/* ── for HR / employee giving ─────────────────────── */}
+        <section id="vo-hr" aria-labelledby="vo-hr-h" className="scroll-mt-28">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300"><Building2 className="h-4 w-4" aria-hidden="true" /> {tr('For companies', 'Para empresas')}</p>
+            <h2 id="vo-hr-h" className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{t(FOR_HR.title)}</h2>
+            <p className="mt-1 text-slate-600 dark:text-slate-300">{t(FOR_HR.sub)}</p>
+            <dl className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {FOR_HR.facts.map((f, i) => (
+                <div key={i}>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t(f.label)}</dt>
+                  <dd className="mt-1 text-sm font-medium text-slate-900 dark:text-white">
+                    {f.href ? <a href={f.href} {...(f.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-700 dark:text-sky-300">{t(f.value)}</a> : t(f.value)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 flex gap-3 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-600 dark:border-slate-800 dark:text-slate-300"><BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />{t(FOR_HR.verify)}</p>
+          </div>
         </section>
 
         {/* ── how it works ───────────────────────────────── */}
@@ -689,6 +731,24 @@ const VolunteerOpportunities: React.FC = () => {
           <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">
             {RULES.map((r, i) => <li key={i} className="flex gap-3 text-[15px] leading-6 text-slate-700 dark:text-slate-300"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />{t(r)}</li>)}
           </ul>
+          <div id="vo-privacy" className="mt-10 scroll-mt-28 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6 dark:border-emerald-500/30 dark:bg-emerald-500/10 sm:p-8">
+            <h3 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white"><ShieldCheck className="h-5 w-5 text-emerald-600" aria-hidden="true" /> {t(PRIVACY.title)}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">{t(PRIVACY.intro)}</p>
+            <ul className="mt-4 space-y-2">
+              {PRIVACY.never.map((x, i) => <li key={i} className="flex gap-2 text-sm font-medium text-slate-900 dark:text-white"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{t(x)}</li>)}
+            </ul>
+            <dl className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2">
+              {PRIVACY.collect.map((c, i) => (
+                <div key={i}>
+                  <dt className="text-sm font-semibold text-slate-900 dark:text-white">{t(c.what)}</dt>
+                  <dd className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{t(c.why)}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 border-t border-emerald-200 pt-4 text-xs leading-5 text-slate-600 dark:border-emerald-500/30 dark:text-slate-400">
+              {t(PRIVACY.note)} <Link to="/privacy-policy" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">{tr('Privacy policy', 'Política de privacidad')}</Link>
+            </p>
+          </div>
         </section>
 
         {/* ── voices + final call ────────────────────────── */}

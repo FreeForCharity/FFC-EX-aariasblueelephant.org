@@ -140,8 +140,8 @@ const Volunteer: React.FC = () => {
         <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">{tr('Sign in to reserve your spot', 'Inicia sesión para reservar tu lugar')}</h2>
         <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
           {tr(
-            'One click with Google. We ask so we know who is coming, can confirm your hours to your employer, and can thank you. We never share your email.',
-            'Un clic con Google. Lo pedimos para saber quién viene, poder confirmar tus horas a tu empleador y agradecerte. Nunca compartimos tu correo.'
+            'One click with Google. We keep only your name and email from Google, so we know who is coming and can thank you. If you log hours with your employer, we only approve the entry you made. We never share your email or collect data about children.',
+            'Un clic con Google. Solo guardamos tu nombre y correo de Google, para saber quién viene y agradecerte. Si registras horas con tu empleador, solo aprobamos el registro que hiciste. Nunca compartimos tu correo ni recopilamos datos de niños.'
           )}
         </p>
         {selfServe && (
