@@ -2,6 +2,7 @@ import React from 'react';
 import { Heart, Building2 } from 'lucide-react';
 import DonationQR from '../components/DonationQR';
 import { tr } from '../lib/lang';
+import { BENEVITY_CAUSE_URL } from '../data/volunteer/program';
 
 const Donate: React.FC = () => {
   return (
@@ -53,7 +54,7 @@ const Donate: React.FC = () => {
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">{tr('Want your company to match it?', '¿Quieres que tu empresa iguale tu donación?')}</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700 dark:text-slate-300">
-              <li>{tr('Give through your company\u2019s giving portal, such as Benevity: search "Aaria\u2019s Blue Elephant" or EIN 39-4799956. The portal handles the match.', 'Dona desde el portal de donaciones de tu empresa, como Benevity: busca "Aaria\u2019s Blue Elephant" o el EIN 39-4799956. El portal se encarga de la igualación.')}</li>
+              <li>{tr('Give through your company\u2019s giving portal, such as Benevity: search "Aaria\u2019s Blue Elephant" or EIN 39-4799956. The portal handles the match. ', 'Dona desde el portal de donaciones de tu empresa, como Benevity: busca "Aaria\u2019s Blue Elephant" o el EIN 39-4799956. El portal se encarga de la igualación. ')}<a href={BENEVITY_CAUSE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">{tr('See us on Benevity', 'Míranos en Benevity')}</a></li>
               <li>{tr('Or give here. Zeffy emails you an official tax receipt right away; then request the match in your company\u2019s portal.', 'O dona aquí. Zeffy te envía por correo un recibo fiscal oficial al instante; luego pide la igualación en el portal de tu empresa.')}</li>
             </ul>
             <p className="mt-3 text-xs leading-5 text-slate-600 dark:text-slate-400">{tr('Rules differ by company. HR question? Email info@aariasblueelephant.org.', 'Las reglas cambian según la empresa. ¿Una pregunta de RR. HH.? Escribe a info@aariasblueelephant.org.')}</p>

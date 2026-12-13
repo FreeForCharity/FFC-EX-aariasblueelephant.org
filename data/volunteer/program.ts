@@ -432,14 +432,18 @@ export const PRIVACY: { title: L; intro: L; never: L[]; collect: { what: L; why:
 };
 
 /** For HR, employee-giving and CSR teams: the facts they check before approving a charity. */
+/** ABE's public cause page on Benevity (no sign-in needed). */
+export const BENEVITY_CAUSE_URL = 'https://causes.benevity.org/causes/840-394799956';
+
 export const FOR_HR: { title: L; sub: L; facts: { label: L; value: L; href?: string }[]; verify: L } = {
   title: ['For HR and employee-giving teams', 'Para equipos de RR. HH. y donaciones de empleados'],
   sub: ['Everything you need to approve us for your volunteer or giving program.', 'Todo lo que necesitas para aprobarnos en tu programa de voluntariado o donaciones.'],
   facts: [
     { label: ['Legal status', 'Estatus legal'], value: ['501(c)(3) public charity · EIN 39-4799956', 'Organización benéfica 501(c)(3) · EIN 39-4799956'] },
     { label: ['Transparency', 'Transparencia'], value: ['Candid Platinum Seal of Transparency 2026', 'Sello Platino de Transparencia de Candid 2026'], href: 'https://app.candid.org/profile/16447686/aarias-blue-elephant-39-4799956/' },
-    { label: ['Find us on your platform', 'Encuéntranos en tu plataforma'], value: ['Search "Aaria\u2019s Blue Elephant" or EIN 39-4799956 on Benevity or your company\u2019s giving portal', 'Busca "Aaria\u2019s Blue Elephant" o el EIN 39-4799956 en Benevity o el portal de donaciones de tu empresa'] },
-    { label: ['Contact', 'Contacto'], value: ['info@aariasblueelephant.org', 'info@aariasblueelephant.org'], href: 'mailto:info@aariasblueelephant.org?subject=Employee%20giving%20question' },
+    { label: ['Benevity', 'Benevity'], value: ['Our Benevity cause page (Cause ID 840-394799956)', 'Nuestra página de causa en Benevity (Cause ID 840-394799956)'], href: BENEVITY_CAUSE_URL },
+    { label: ['Other giving portals', 'Otros portales de donaciones'], value: ['Search "Aaria\u2019s Blue Elephant" or EIN 39-4799956', 'Busca "Aaria\u2019s Blue Elephant" o el EIN 39-4799956'] },
+    { label: ['Volunteer and giving contact', 'Contacto de voluntariado y donaciones'], value: ['info@aariasblueelephant.org', 'info@aariasblueelephant.org'], href: 'mailto:info@aariasblueelephant.org?subject=Employee%20giving%20question' },
   ],
   verify: ['How we verify hours: we approve an hours entry only for work we received or a session we ran, usually within a week. In-person roles with children require a background check, and remote volunteers never contact children.',
            'Cómo verificamos las horas: aprobamos un registro de horas solo por trabajo que recibimos o una sesión que organizamos, por lo general en una semana. Los roles en persona con niños requieren verificación de antecedentes, y los voluntarios a distancia nunca contactan a niños.'],
