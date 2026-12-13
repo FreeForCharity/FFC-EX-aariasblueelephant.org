@@ -11,7 +11,7 @@ import VolunteerThanksStrip from '../components/VolunteerThanksStrip';
 import OpportunityDrawer from '../components/OpportunityDrawer';
 import {
   OPPORTUNITIES, START_HERE, LAB_IDS, AREA_PICKS, HERO_PICKS, byId, FORMATS, TRACKS, WELCOME, HOW, RULES, PACKAGES, ADOPT, STUDENTS,
-  MATCHING_NOTE, STATUS_LABEL, WHERE_LABEL, PRIVACY, FOR_HR, TEAM_MAIL_BODY, hoursLabel, AUDIENCE_LABEL, BENEVITY, FUNDS, FUNDS_NOTE, WHY, HOURS_FLOW, HOURS_FLOW_NOTE, GAME_PROMISES, PAYS_FOR, ALL_VOLUNTEER,
+  MATCHING_NOTE, STATUS_LABEL, WHERE_LABEL, PRIVACY, FOR_HR, BENEVITY_CAUSE_URL, TEAM_MAIL_BODY, hoursLabel, AUDIENCE_LABEL, BENEVITY, FUNDS, FUNDS_NOTE, WHY, HOURS_FLOW, HOURS_FLOW_NOTE, GAME_PROMISES, PAYS_FOR, ALL_VOLUNTEER,
   type L, type Format, type Track, type Opportunity, type Audience, type Where,
 } from '../data/volunteer';
 
@@ -319,7 +319,7 @@ const VolunteerOpportunities: React.FC = () => {
               </a>
               <div className="space-y-1 text-[13px] text-sky-100/90">
                 <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{tr('501(c)(3) nonprofit · EIN 39-4799956', 'Organización 501(c)(3) · EIN 39-4799956')}</p>
-                <p className="flex items-center gap-2"><Building2 className="h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{tr('Approved on Benevity · on another platform? Search our EIN', 'Aprobada en Benevity · ¿otra plataforma? Busca nuestro EIN')}</p>
+                <p className="flex items-center gap-2"><Building2 className="h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" /><span><a href={BENEVITY_CAUSE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline decoration-sky-300/60 underline-offset-2 hover:decoration-white">{tr('Approved on Benevity', 'Aprobada en Benevity')}</a>{tr(' · on another platform? Search our EIN', ' · ¿otra plataforma? Busca nuestro EIN')}</span></p>
                 <p className="flex items-center gap-2"><Users className="h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{tr('100% volunteer-run · $0 executive salaries', '100% voluntarios · $0 en salarios directivos')}</p>
               </div>
             </div>
