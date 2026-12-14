@@ -272,8 +272,8 @@ const VolunteerOpportunities: React.FC = () => {
         {/* photo mosaic from our events: adults lightly frosted, children's faces heavily frosted (baked into the files) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <picture>
-            <source media="(max-width: 1023px)" srcSet="/volunteer-kit/hero-photos-2-m.webp" />
-            <img src="/volunteer-kit/hero-photos-2.webp" alt="" className="h-full w-full object-cover" />
+            <source media="(max-width: 1023px)" srcSet="/volunteer-kit/hero-photos-3-m.webp" />
+            <img src="/volunteer-kit/hero-photos-3.webp" alt="" className="h-full w-full object-cover" />
           </picture>
           <div className="absolute inset-0 bg-[#06263a]/[0.7] lg:bg-transparent lg:[background:linear-gradient(90deg,rgba(6,38,58,0.84)_0%,rgba(6,38,58,0.66)_42%,rgba(6,38,58,0.3)_100%)]" />
         </div>
