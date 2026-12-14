@@ -12,6 +12,7 @@ const pages = OPPORTUNITIES.map(o => {
   const where = o.where === 'remote' ? 'remote' : 'in person';
   return {
     id: o.id,
+    heading: o.title[0],
     title: `${o.title[0]} | Volunteer with Aaria's Blue Elephant`,
     description: clip(`${o.summary[0]} ${hoursLabel(o, false)[0]}, ${where}. Free programs for neurodivergent kids and their families.`, 300),
   };

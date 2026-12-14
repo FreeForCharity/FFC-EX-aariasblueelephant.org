@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
+import { tr } from './lang';
 
-/** The site-wide title from index.html, restored when a page with its own title unmounts. */
-export const DEFAULT_TITLE = "Aaria's Blue Elephant | Creating an Inclusive World";
+/** The site-wide title (index.html), restored when a page with its own title unmounts. */
+export const defaultTitle = () => tr("Aaria's Blue Elephant | Creating an Inclusive World", "Aaria's Blue Elephant | Creando un mundo inclusivo");
 
 /**
  * Sets the browser tab title while a page is shown. The build writes the same
@@ -12,6 +13,6 @@ export function usePageTitle(title: string | undefined) {
   useEffect(() => {
     if (!title) return;
     document.title = title;
-    return () => { document.title = DEFAULT_TITLE; };
+    return () => { document.title = defaultTitle(); };
   }, [title]);
 }

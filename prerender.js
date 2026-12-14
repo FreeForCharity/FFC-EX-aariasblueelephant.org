@@ -164,7 +164,8 @@ async function prerender() {
                     let html;
                     try {
                         await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'networkidle2', timeout: 30000 });
-                        await page.waitForSelector('h1', { timeout: 10000 });
+                        // the project's own heading, not the homepage the server fallback starts with
+                        await page.waitForFunction(t => document.querySelector('#main-content h1')?.textContent.trim() === t, { timeout: 10000 }, pj.heading);
                         await new Promise(r => setTimeout(r, 300));
                         html = await page.content();
                     } catch (e) {
