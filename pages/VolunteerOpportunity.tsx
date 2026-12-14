@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Wrench, CheckCircle2, BookOpen, Gift, Package, Target, Mail, Eye, Sparkles, RotateCcw, Hourglass, ShieldCheck, Award } from 'lucide-react';
 import { SkillsBody, HoursCountBody, UnfinishedBody } from '../components/VolunteerExtras';
 import { tr } from '../lib/lang';
+import { countVolunteer } from '../lib/volunteerCount';
 import { byId, FORMATS, TRACKS, RULES, STATUS_LABEL, WHERE_LABEL, AUDIENCE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, hoursLabel, type L } from '../data/volunteer';
 import { Badge, StatusBadge, Spots, Progress, TRACK_ICON, TRACK_TINT } from './VolunteerOpportunities';
 import { useVolunteerLive, liveStatus, canStartNow } from '../lib/volunteerLive';
@@ -27,6 +28,8 @@ const VolunteerOpportunity: React.FC = () => {
   const o = byId(id);
   const live = useVolunteerLive();
   const [copied, setCopied] = useState(false);
+  // anonymous count for Dashboard → Volunteer projects (once per visit per project)
+  useEffect(() => { if (o) countVolunteer(`vol-p-${o.id}`); }, [o?.id]);
   // #start links (e.g. from the sign-in screen) land on the "Before you start" checklist
   useEffect(() => {
     if (window.location.hash !== '#start') return;
@@ -192,7 +195,7 @@ const VolunteerOpportunity: React.FC = () => {
               {slot?.note && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{slot.note}</p>}
               {startNow ? (
                 <>
-                  <a href="#start" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#0C4A6E] px-5 py-3 font-bold text-white shadow hover:bg-sky-900">{tr('How to start', 'Cómo empezar')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+                  <a href="#start" onClick={() => countVolunteer('vol-start')} className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#0C4A6E] px-5 py-3 font-bold text-white shadow hover:bg-sky-900">{tr('How to start', 'Cómo empezar')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
                   <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{tr('No sign-up, no account and no approval needed. Just start.', 'Sin inscripción, sin cuenta y sin aprobación. Solo empieza.')}</p>
                   <Link to={signup} className="mt-3 block text-center text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300">{tr('Want to reserve a spot? Sign in', '¿Quieres reservar un lugar? Inicia sesión')}</Link>
                 </>
@@ -201,7 +204,7 @@ const VolunteerOpportunity: React.FC = () => {
                 : <Link to={signup} className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#0C4A6E] px-5 py-3 font-bold text-white shadow hover:bg-sky-900">
                     {status === 'open' ? tr('Volunteer for this', 'Quiero hacer esto') : status === 'full' ? tr('Join the waitlist', 'Unirme a la lista de espera') : tr('Tell me when it opens', 'Avísame cuando abra')} <ArrowRight className="h-4 w-4" />
                   </Link>}
-              <a href={mail} className="mt-2 flex items-center justify-center gap-2 rounded-full border border-slate-300 dark:border-slate-600 px-5 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-sky-400">
+              <a href={mail} onClick={() => countVolunteer('vol-team-mail')} className="mt-2 flex items-center justify-center gap-2 rounded-full border border-slate-300 dark:border-slate-600 px-5 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-sky-400">
                 <Mail className="h-4 w-4" /> {tr('Bring a team / ask a question', 'Trae un equipo / haz una pregunta')}
               </a>
               <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t(STATUS_LABEL[status])}</p>

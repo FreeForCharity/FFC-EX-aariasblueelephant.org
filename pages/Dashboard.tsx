@@ -2469,7 +2469,8 @@ const Dashboard: React.FC = () => {
     };
 
     const renderGamePlaysSection = () => {
-        const rows = gamePlayRows || [];
+        // volunteer-page counts (vol-*) have their own card in Volunteer projects
+        const rows = (gamePlayRows || []).filter(r => !r.game.startsWith('vol-'));
 
         const gameLabel = (slug: string) => GAME_PLAY_LABELS[slug] || slug;
 

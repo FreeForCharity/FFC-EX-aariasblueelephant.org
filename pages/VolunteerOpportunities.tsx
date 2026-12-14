@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Search, Clock, MapPin, Users, ShieldCheck, HeartHandshake, GraduationCap, ArrowRight, Mail, Gift, Check, ChevronDown,
@@ -6,6 +6,7 @@ import {
   Laptop, Sparkles, BadgeCheck, X, ArrowLeft, Building2, Heart, Shirt, Apple, Palette, Bus, Settings, FileDown, Award, type LucideIcon,
 } from 'lucide-react';
 import { tr } from '../lib/lang';
+import { countVolunteer } from '../lib/volunteerCount';
 import { useVolunteerLive, liveStatus, type VolunteerLive, type Slot } from '../lib/volunteerLive';
 import VolunteerThanksStrip from '../components/VolunteerThanksStrip';
 import OpportunityDrawer from '../components/OpportunityDrawer';
@@ -205,6 +206,14 @@ const VolunteerOpportunities: React.FC = () => {
   const [heroMode, setHeroMode] = useState<Where | null>(null);
   const [started, setStarted] = useState(false);   // the hero's "Start here" reveal
   const findRef = useRef<HTMLElement>(null);
+  // anonymous counts for Dashboard → Volunteer projects: a visit, reaching the project list, opening a project
+  useEffect(() => { countVolunteer('vol-page'); }, []);
+  useEffect(() => {
+    const el = findRef.current; if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { countVolunteer('vol-list'); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  useEffect(() => { if (openId && /^[A-Z][0-9]{2}$/.test(openId)) countVolunteer(`vol-p-${openId}`); }, [openId]);
 
   const isOpen = (o: Opportunity) => liveStatus(o.status, live.slots[o.id]) === 'open';
   const filtering = fmt !== 'all' || where !== 'all' || aud !== 'all' || q.trim() !== '';
@@ -656,7 +665,7 @@ const VolunteerOpportunities: React.FC = () => {
                     <p className="text-[13px] text-slate-500 dark:text-slate-400">{t(f.length)} · {t(p.team)}</p>
                     <p className="mt-1 text-sm text-slate-600 line-clamp-2 dark:text-slate-300">{t(p.blurb)}</p>
                   </div>
-                  <a href={TEAM_MAIL(tr(`Team session: ${p.title[0]}`, `Sesión en equipo: ${p.title[1]}`))} className={btnSecondary + ' shrink-0'}>{tr('Plan this session', 'Planear esta sesión')}</a>
+                  <a onClick={() => countVolunteer('vol-team-mail')} href={TEAM_MAIL(tr(`Team session: ${p.title[0]}`, `Sesión en equipo: ${p.title[1]}`))} className={btnSecondary + ' shrink-0'}>{tr('Plan this session', 'Planear esta sesión')}</a>
                 </li>
               ); })}
               <li className="p-5 text-sm text-slate-600 dark:text-slate-300">
@@ -673,7 +682,7 @@ const VolunteerOpportunities: React.FC = () => {
               <ul className="mt-2 space-y-1.5 text-sm text-sky-100">{ADOPT.examples.map((x, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{t(x)}</li>)}</ul>
               <p className="mt-5 text-sm font-semibold">{tr('What you get', 'Lo que recibes')}</p>
               <ul className="mt-2 space-y-1.5 text-sm text-sky-100">{ADOPT.gets.map((x, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{t(x)}</li>)}</ul>
-              <a href={TEAM_MAIL(tr('Adopt a program', 'Adoptar un programa'))} className={btnPrimary + ' mt-7 w-full'}><Mail className="h-5 w-5" aria-hidden="true" /> {tr('Talk to us about your team', 'Hablemos de tu equipo')}</a>
+              <a onClick={() => countVolunteer('vol-team-mail')} href={TEAM_MAIL(tr('Adopt a program', 'Adoptar un programa'))} className={btnPrimary + ' mt-7 w-full'}><Mail className="h-5 w-5" aria-hidden="true" /> {tr('Talk to us about your team', 'Hablemos de tu equipo')}</a>
               <p className="mt-3 text-center text-xs text-sky-100">{tr('Or write to ', 'O escribe a ')}<span className="select-all font-semibold text-white">info@aariasblueelephant.org</span>{tr(' · we reply within 24 hours', ' · respondemos en 24 horas')}</p>
               <p className="mt-4 text-xs leading-5 text-sky-200">{ADOPT.limits.map(t).join(' ')}</p>
             </div>
