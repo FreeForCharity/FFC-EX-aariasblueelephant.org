@@ -213,7 +213,7 @@ const VolunteerOpportunities: React.FC = () => {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { countVolunteer('vol-list'); io.disconnect(); } }, { threshold: 0.15 });
     io.observe(el); return () => io.disconnect();
   }, []);
-  useEffect(() => { if (openId && /^[A-Z][0-9]{2}$/.test(openId)) countVolunteer(`vol-p-${openId}`); }, [openId]);
+  useEffect(() => { const o = openId ? byId(openId) : undefined; if (o) countVolunteer(`vol-p-${o.id}`); }, [openId]);
 
   const isOpen = (o: Opportunity) => liveStatus(o.status, live.slots[o.id]) === 'open';
   const filtering = fmt !== 'all' || where !== 'all' || aud !== 'all' || q.trim() !== '';
