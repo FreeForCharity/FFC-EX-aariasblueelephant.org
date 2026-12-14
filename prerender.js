@@ -150,21 +150,39 @@ async function prerender() {
                 console.log(`Saved ${fullPath}`);
             }
 
-            // Volunteer project pages: the app shell with each project's own title and
-            // description, so search engines, AI assistants and link previews get a real
-            // page (200) instead of the 404 fallback. The app renders the project on load.
+            // Volunteer project pages: rendered like the routes above (a few at a time),
+            // so search engines, AI assistants that don't run JavaScript, and link
+            // previews get the project's real content and its own title/description.
+            // If one fails to render, it still gets the app shell with its own head.
             const projects = JSON.parse(execFileSync('npx', ['tsx', 'scripts/volunteer-routes.ts'], { cwd: __dirname, encoding: 'utf-8' }));
-            for (const pj of projects) {
-                const route = `/volunteer/opportunities/${pj.id}`;
-                const file = path.resolve(distPath, route.replace(/^\//, ''), 'index.html');
-                await fs.mkdir(path.dirname(file), { recursive: true });
-                await fs.writeFile(file, withPreview(shellHtml, route, pj));
-            }
+            const queue = [...projects];
+            let fallbacks = 0;
+            const worker = async () => {
+                const page = await browser.newPage();
+                for (let pj; (pj = queue.shift());) {
+                    const route = `/volunteer/opportunities/${pj.id}`;
+                    let html;
+                    try {
+                        await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'networkidle2', timeout: 30000 });
+                        await page.waitForSelector('h1', { timeout: 10000 });
+                        await new Promise(r => setTimeout(r, 300));
+                        html = await page.content();
+                    } catch (e) {
+                        console.warn(`  ${route} did not render (${e.message}); writing the app shell`);
+                        html = shellHtml; fallbacks++;
+                    }
+                    const file = path.resolve(distPath, route.replace(/^\//, ''), 'index.html');
+                    await fs.mkdir(path.dirname(file), { recursive: true });
+                    await fs.writeFile(file, withPreview(html, route, pj));
+                }
+                await page.close();
+            };
+            await Promise.all(Array.from({ length: 6 }, worker));
             const sitemapPath = path.resolve(distPath, 'sitemap.xml');
             const sitemap = await fs.readFile(sitemapPath, 'utf-8');
             const urls = projects.map(pj => `  <url><loc>${SITE}/volunteer/opportunities/${pj.id}/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`).join('\n');
             await fs.writeFile(sitemapPath, sitemap.replace('</urlset>', `${urls}\n</urlset>`));
-            console.log(`Wrote ${projects.length} volunteer project pages and added them to sitemap.xml`);
+            console.log(`Wrote ${projects.length} volunteer project pages (${fallbacks} as shell) and added them to sitemap.xml`);
 
             // Create 404.html from index.html for GH Pages fallback
             const indexHtml = await fs.readFile(path.resolve(distPath, 'index.html'), 'utf-8');
