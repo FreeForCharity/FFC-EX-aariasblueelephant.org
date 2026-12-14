@@ -60,6 +60,13 @@ const imagesToPreload = [
     'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=64&h=64'
 ];
 
+// Track Record images that need a local edit. The list itself lives in app_settings
+// (Dashboard), so we swap matching URLs here instead of editing the database.
+// MH Matters Nov 17, 2026, p.18: a third-party financial ad on the page is frosted out (AJ, Dec 14).
+const MEDIA_OVERRIDES: [string, string][] = [
+    ['AP1GczNIF_qXwSgfkNzeYXBianFJ0Q', '/track-record/mhmatters-2026-11-17-p18.jpg'],
+];
+
 // Track initial app load to allow animations on refresh but skip on internal navigation
 // Track initial app load to allow random initialization on refresh but skip on internal navigation
 let isAppInitialLoad = true;
@@ -80,7 +87,7 @@ const Home: React.FC = () => {
     // an effect here meant one frame of event cards before the photos swapped in.
     const albumImages = useMemo(() => (
         carouselMode === 'media' && mediaAlbumUrl
-            ? mediaAlbumUrl.split('\n').map(u => u.trim()).filter(u => u.startsWith('http'))
+            ? mediaAlbumUrl.split('\n').map(u => u.trim()).filter(u => u.startsWith('http')).map(u => MEDIA_OVERRIDES.find(([k]) => u.includes(k))?.[1] ?? u)
             : []
     ), [mediaAlbumUrl, carouselMode]);
 
