@@ -248,17 +248,27 @@ export function jpegToPdf(jpegDataUrl: string, pxW: number, pxH: number, text?: 
   push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
   push(img); push('\nendstream\nendobj\n');
   // the picture, then the same words as invisible text (render mode 3) so the PDF can be read aloud, searched and copied
-  // wrap to the page width (~120 Helvetica 9 pt chars in 672 pt) and stay inside the page;
-  // each row carries /ActualText in UTF-16 so names outside WinAnsi (王伟, Łukasz) read and copy correctly
-  const rows: string[] = [];
-  for (const ln of text?.lines || []) {
-    let cur = '';
-    for (const w of ln.split(' ')) { if ((cur + ' ' + w).trim().length > 120 && cur) { rows.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w; }
-    if (cur) rows.push(cur);
-  }
-  const fit = rows.slice(0, 44); // 44 rows × 12 pt from y=560 stays above the bottom margin
-  const cs: Uint8Array[] = [enc.encode(`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q\nBT 3 Tr /F1 9 Tf 12 TL 60 560 Td\n`)];
-  for (const r of fit) {
+  // Wrap to the page width and keep every row on the page: assume a wide 0.75 em per character
+  // (conservative for Helvetica), split any word that is still too long, and shrink the size and
+  // leading until all rows fit between y=560 and the bottom margin. Nothing is dropped.
+  // Each row carries /ActualText in UTF-16 so names outside WinAnsi (王伟, Łukasz) read and copy correctly.
+  const wrapAll = (maxc: number) => {
+    const out: string[] = [];
+    for (const ln of text?.lines || []) {
+      let cur = '';
+      for (let w of ln.split(' ')) {
+        while (w.length > maxc) { if (cur) { out.push(cur); cur = ''; } out.push(w.slice(0, maxc)); w = w.slice(maxc); }
+        if ((cur ? cur.length + 1 : 0) + w.length > maxc && cur) { out.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w;
+      }
+      if (cur) out.push(cur);
+    }
+    return out;
+  };
+  let fs = 9, rows = wrapAll(Math.floor(672 / (fs * 0.75)));
+  while (rows.length * fs * 1.25 > 520 && fs > 2) { fs -= 0.5; rows = wrapAll(Math.floor(672 / (fs * 0.75))); }
+  const lead = +(fs * 1.25).toFixed(2);
+  const cs: Uint8Array[] = [enc.encode(`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q\nBT 3 Tr /F1 ${fs} Tf ${lead} TL 60 560 Td\n`)];
+  for (const r of rows) {
     cs.push(enc.encode(`/Span << /ActualText ${pdfHex16(r)} >> BDC (`)); cs.push(winAnsi(r)); cs.push(enc.encode(') Tj EMC T*\n'));
   }
   cs.push(enc.encode('ET'));

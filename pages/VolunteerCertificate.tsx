@@ -62,7 +62,7 @@ const VolunteerCertificate: React.FC = () => {
     hours: Number(hours) || 0,
     people: Math.max(1, Math.min(5000, Number(people) || 1), mode === 'team' ? namesText.split('\n').filter(n => n.trim()).length : 0),
     date: dateText,
-    names: mode === 'team' ? namesText.split('\n') : [],
+    names: mode === 'team' ? namesText.split('\n').map(n => n.slice(0, 60)) : [],
   };
 
   useEffect(() => { if (canvasRef.current) drawCertificate(canvasRef.current, data, logo); });
@@ -146,7 +146,7 @@ const VolunteerCertificate: React.FC = () => {
 
               {mode === 'team' && (
                 <label className={label}>{tr('Volunteer names (optional, one per line, up to 24)', 'Nombres de voluntarios (opcional, uno por línea, hasta 24)')}
-                  <textarea value={namesText} onChange={e => setNamesText(e.target.value)} rows={5} className={field + ' font-[inherit]'} />
+                  <textarea value={namesText} onChange={e => setNamesText(e.target.value)} maxLength={2000} rows={5} className={field + ' font-[inherit]'} />
                 </label>
               )}
 
