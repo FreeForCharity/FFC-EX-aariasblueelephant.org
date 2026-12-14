@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { tr } from '../lib/lang';
 import { OPPORTUNITIES, byId, BENEVITY_ADMIN, type L } from '../data/volunteer';
 import { useVolunteerLive, liveStatus, type Slot } from '../lib/volunteerLive';
+import VolunteerAnalytics from './VolunteerAnalytics';
 
 /**
  * Dashboard → Volunteer projects (board only).
@@ -159,6 +160,8 @@ const VolunteerProjects: React.FC = () => {
           {tr('Open the public catalog', 'Abrir el catálogo público')} <ExternalLink className="h-3.5 w-3.5" />
         </Link>
       </div>
+
+      <VolunteerAnalytics />
 
       {live.ready && Object.keys(live.slots).length === 0 && live.completions.length === 0 && (
         <p className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200">

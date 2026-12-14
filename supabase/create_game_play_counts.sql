@@ -28,6 +28,8 @@ begin
   -- allowlist keeps junk out of the table
   -- NEW GAMES: add the slug here AND re-run this function block in the
   -- Supabase SQL editor (the allowlist lives in the DB, not just this file).
+  -- volunteer project pages opened: vol-p-<ID>, e.g. vol-p-G16 (any catalog id)
+  if g !~ '^vol-p-[A-Z][0-9]{2}$' then
   if g not in ('elly-tubbies','blockcraft','nilus-world','roadsafety',
                'doughlab','magnetblocks','helpinghands','grocery','dayplanner','feelings','rhythm','flying',
                'softball',
@@ -36,8 +38,11 @@ begin
                -- GivingTuesday page: visits, PayPal clicks, Zeffy clicks
                'gt-page','gt-paypal','gt-zeffy',
                -- volunteer certificates downloaded (no names, just a daily count)
-               'cert-volunteer','cert-team') then
+               'cert-volunteer','cert-team',
+               -- volunteer pages: visits, reached the project list, How to start, team mail links
+               'vol-page','vol-list','vol-start','vol-team-mail') then
     return;
+  end if;
   end if;
   insert into public.game_play_counts (game, day, plays)
   values (g, (now() at time zone 'utc')::date, 1)
@@ -63,6 +68,8 @@ begin
   if s is null or s < 5 then return; end if;
   if s > 600 then s := 600; end if;
   -- same allowlist as record_game_play — keep both in sync (and in the live DB)
+  -- volunteer project pages opened: vol-p-<ID>, e.g. vol-p-G16 (any catalog id)
+  if g !~ '^vol-p-[A-Z][0-9]{2}$' then
   if g not in ('elly-tubbies','blockcraft','nilus-world','roadsafety',
                'doughlab','magnetblocks','helpinghands','grocery','dayplanner','feelings','rhythm','flying',
                'softball',
@@ -70,8 +77,11 @@ begin
                -- GivingTuesday page: visits, PayPal clicks, Zeffy clicks
                'gt-page','gt-paypal','gt-zeffy',
                -- volunteer certificates downloaded
-               'cert-volunteer','cert-team') then
+               'cert-volunteer','cert-team',
+               -- volunteer pages
+               'vol-page','vol-list','vol-start','vol-team-mail') then
     return;
+  end if;
   end if;
   insert into public.game_play_counts (game, day, plays, seconds)
   values (g, (now() at time zone 'utc')::date, 0, s)

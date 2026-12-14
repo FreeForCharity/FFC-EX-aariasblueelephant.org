@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Users, Clock, Sparkles } from 'lucide-react';
 import { tr } from '../lib/lang';
+import { countVolunteer } from '../lib/volunteerCount';
 import { TEAM_MAIL_BODY } from '../data/volunteer/program';
 
 /**
@@ -75,7 +76,7 @@ const BugBingoCard: React.FC = () => {
                 </Link>
               </div>
               <p className="mt-3 text-xs text-sky-200">
-                <a href={mail} className="font-semibold underline decoration-sky-300/50 underline-offset-2 hover:text-white">{tr('Book a team session', 'Reserva una sesión en equipo')}</a>
+                <a href={mail} onClick={() => countVolunteer('vol-team-mail')} className="font-semibold underline decoration-sky-300/50 underline-offset-2 hover:text-white">{tr('Book a team session', 'Reserva una sesión en equipo')}</a>
                 {tr(' or write to ', ' o escribe a ')}<span className="select-all font-semibold text-white">info@aariasblueelephant.org</span>{tr(' · we reply within 24 hours', ' · respondemos en 24 horas')}
               </p>
             </div>
