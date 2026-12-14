@@ -30,9 +30,10 @@ const VolunteerCertificate: React.FC = () => {
   const [name, setName] = useState(st.name || '');
   const [company, setCompany] = useState(st.team || '');
   const [group, setGroup] = useState('');
-  const [opp, setOpp] = useState(pre?.id || SEVERAL);
-  const [hours, setHours] = useState<number>(st.hours || pre?.hours || (params.get('for') === 'team' ? 5 : 1));
-  const [people, setPeople] = useState<number>(5);
+  const [opp, setOpp] = useState(pre?.id || '');
+  // start blank unless we came from a project, so the sentence never reads "1 hour on several projects" by default
+  const [hours, setHours] = useState<string>(st.hours ? String(st.hours) : pre && params.get('for') !== 'team' ? String(pre.hours) : '');
+  const [people, setPeople] = useState<string>('');
   // local calendar date (toISOString is UTC, which is already tomorrow on a California evening)
   const now = new Date();
   const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -45,14 +46,18 @@ const VolunteerCertificate: React.FC = () => {
 
   useEffect(() => { loadImage('/abe-logo-badge.png').then(setLogo); }, []);
 
-  const opps = useMemo(() => OPPORTUNITIES.slice().sort((a, b) => a.title[lang === 'es' ? 1 : 0].localeCompare(b.title[lang === 'es' ? 1 : 0])), [lang]);
-  const projectTitle = opp === SEVERAL ? (lang === 'es' ? 'varios proyectos de voluntariado' : 'several volunteer projects') : (byId(opp)?.title[lang === 'es' ? 1 : 0] || '');
+  const opps = useMemo(() => OPPORTUNITIES.filter(o => o.status === 'open' || o.id === pre?.id).sort((a, b) => a.title[lang === 'es' ? 1 : 0].localeCompare(b.title[lang === 'es' ? 1 : 0])), [lang]);
+  const projectTitle = !opp ? '' : opp === SEVERAL ? (lang === 'es' ? 'varios proyectos de voluntariado' : 'several volunteer projects') : (byId(opp)?.title[lang === 'es' ? 1 : 0] || '');
 
   const fmtDate = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   const dateText = mode === 'team' && from !== to
     ? `${fmtDate(from < to ? from : to)} – ${fmtDate(from < to ? to : from)}`
     : fmtDate(from);
 
+  const nameCount = namesText.split('\n').filter(n => n.trim()).length;
+  // short reference HR can match to logged hours (nothing is stored): project, date, initials
+  const initials = (mode === 'me' ? name : company).trim().split(/\s+/).filter(Boolean).slice(0, 3).map(w => w[0]).join('').toUpperCase().replace(/[^A-Z0-9]/g, '') || 'X';
+  const certRef = `ABE-${opp && opp !== SEVERAL ? opp : 'MULTI'}-${from.replace(/-/g, '')}-${initials}`;
   const data: CertData = {
     mode, lang,
     name: mode === 'me' ? name : company,
@@ -60,7 +65,8 @@ const VolunteerCertificate: React.FC = () => {
     project: projectTitle,
     several: opp === SEVERAL,
     hours: Number(hours) || 0,
-    people: Math.max(1, Math.min(5000, Number(people) || 1), mode === 'team' ? namesText.split('\n').filter(n => n.trim()).length : 0),
+    people: Math.max(Math.min(5000, Number(people) || 0), mode === 'team' ? nameCount : 0),
+    ref: certRef,
     date: dateText,
     names: mode === 'team' ? namesText.split('\n') : [],
   };
@@ -71,7 +77,8 @@ const VolunteerCertificate: React.FC = () => {
   const hoursOk = Number.isFinite(Number(hours)) && Number(hours) >= 0.25 && Number(hours) <= maxH && Math.abs(Number(hours) * 4 - Math.round(Number(hours) * 4)) < 1e-9; // quarter hours only
   const peopleOk = mode === 'me' || (Number.isInteger(Number(people)) && Number(people) >= 1 && Number(people) <= 5000);
   const namesOk = mode === 'me' || namesText.split('\n').every(n => n.trim().length <= 60);
-  const ready = (mode === 'me' ? name : company).trim().length > 0 && hoursOk && peopleOk && namesOk;
+  const ready = (mode === 'me' ? name : company).trim().length > 0 && !!opp && hoursOk && peopleOk && namesOk;
+  const namesMismatch = mode === 'team' && nameCount > 0 && Number(people) > nameCount;
   const fileBase = `ABE-${mode === 'me' ? 'volunteer' : 'team'}-certificate`;
 
   const count = () => { supabase.rpc('record_game_play', { g: mode === 'me' ? 'cert-volunteer' : 'cert-team' }).then(() => {}, () => {}); }; // .then() is what sends it
@@ -130,14 +137,15 @@ const VolunteerCertificate: React.FC = () => {
 
               <label className={label}>{tr('Project', 'Proyecto')}
                 <select value={opp} onChange={e => setOpp(e.target.value)} className={field}>
+                  <option value="" disabled>{tr('Choose a project', 'Elige un proyecto')}</option>
                   <option value={SEVERAL}>{tr('Several projects', 'Varios proyectos')}</option>
                   {opps.map(o => <option key={o.id} value={o.id}>{o.id} · {o.title[lang === 'es' ? 1 : 0]}</option>)}
                 </select>
               </label>
 
               <div className={`grid gap-3 ${mode === 'team' ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                {mode === 'team' && <label className={label}>{tr('Employees', 'Empleados')}<input type="number" min={1} max={5000} value={people} onChange={e => setPeople(Number(e.target.value))} className={field} /></label>}
-                <label className={label}>{mode === 'team' ? tr('Total hours', 'Horas totales') : tr('Hours', 'Horas')}<input type="number" min={0.25} step={0.25} max={maxH} value={hours} aria-invalid={!hoursOk} onChange={e => setHours(Number(e.target.value))} className={field} /></label>
+                {mode === 'team' && <label className={label}>{tr('Employees', 'Empleados')}<input type="number" min={1} max={5000} value={people} placeholder="10" onChange={e => setPeople(e.target.value)} className={field} /></label>}
+                <label className={label}>{mode === 'team' ? tr('Total hours', 'Horas totales') : tr('Hours', 'Horas')}<input type="number" min={0.25} step={0.25} max={maxH} value={hours} placeholder={mode === 'team' ? '20' : '1'} aria-invalid={!!hours && !hoursOk} onChange={e => setHours(e.target.value)} className={field} /></label>
               </div>
 
               <div className={`grid gap-3 ${mode === 'team' ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -172,10 +180,11 @@ const VolunteerCertificate: React.FC = () => {
                 <Download className="h-4 w-4" aria-hidden="true" /> {tr('Image (PNG)', 'Imagen (PNG)')}
               </button>
             </div>
-            {!hoursOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr(`Use quarter hours (like 0.25, 1.5 or 2.75), between 0.25 and ${maxH.toLocaleString('en-US')}.`, `Usa cuartos de hora (como 0,25, 1,5 o 2,75), entre 0,25 y ${maxH.toLocaleString('es-US')}.`)}</p>}
+            {hours !== '' && !hoursOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr(`Use quarter hours (like 0.25, 1.5 or 2.75), between 0.25 and ${maxH.toLocaleString('en-US')}.`, `Usa cuartos de hora (como 0,25, 1,5 o 2,75), entre 0,25 y ${maxH.toLocaleString('es-US')}.`)}</p>}
             {!namesOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr('Each name can be up to 60 characters. Please shorten the longer ones.', 'Cada nombre puede tener hasta 60 caracteres. Acorta los más largos.')}</p>}
-            {!peopleOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr('Employees must be a whole number from 1 to 5,000.', 'Los empleados deben ser un número entero de 1 a 5.000.')}</p>}
-            {hoursOk && peopleOk && namesOk && !ready && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{mode === 'me' ? tr('Add your name to download.', 'Agrega tu nombre para descargar.') : tr('Add the company name to download.', 'Agrega el nombre de la empresa para descargar.')}</p>}
+            {people !== '' && !peopleOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr('Employees must be a whole number from 1 to 5,000.', 'Los empleados deben ser un número entero de 1 a 5.000.')}</p>}
+            {!ready && (hours === '' || hoursOk) && (people === '' || peopleOk) && namesOk && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{mode === 'me' ? tr('Add your name, the project and your hours to download.', 'Agrega tu nombre, el proyecto y tus horas para descargar.') : tr('Add the company name, the project, the number of employees and the total hours to download.', 'Agrega el nombre de la empresa, el proyecto, el número de empleados y las horas totales para descargar.')}</p>}
+            {namesMismatch && <p className="mt-2 text-xs font-semibold text-amber-700 dark:text-amber-400" role="status">{tr(`You listed ${nameCount} ${nameCount === 1 ? 'name' : 'names'} for ${people} employees. That’s fine if some prefer not to be named.`, `Pusiste ${nameCount} ${nameCount === 1 ? 'nombre' : 'nombres'} para ${people} empleados. Está bien si algunos prefieren no aparecer.`)}</p>}
             {done && <p className="mt-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400" role="status">{tr('Downloaded. Thank you for volunteering! 💙', '¡Descargado! Gracias por ser voluntario/a. 💙')}</p>}
 
             <p className="mt-5 flex gap-2 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-600 dark:border-slate-800 dark:text-slate-400">

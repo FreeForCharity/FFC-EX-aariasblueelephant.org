@@ -435,13 +435,15 @@ export const PRIVACY: { title: L; intro: L; never: L[]; collect: { what: L; why:
 /** ABE's public cause page on Benevity (no sign-in needed). */
 export const BENEVITY_CAUSE_URL = 'https://causes.benevity.org/causes/840-394799956';
 
-export const FOR_HR: { title: L; sub: L; facts: { label: L; value: L; href?: string }[]; verify: L } = {
+export const FOR_HR: { title: L; sub: L; facts: { label: L; value: L; href?: string; note?: L }[]; verify: L } = {
   title: ['For HR and employee-giving teams', 'Para equipos de RR. HH. y donaciones de empleados'],
   sub: ['Everything you need to approve us for your volunteer or giving program.', 'Todo lo que necesitas para aprobarnos en tu programa de voluntariado o donaciones.'],
   facts: [
     { label: ['Legal status', 'Estatus legal'], value: ['501(c)(3) public charity · EIN 39-4799956', 'Organización benéfica 501(c)(3) · EIN 39-4799956'] },
     { label: ['Transparency', 'Transparencia'], value: ['Candid Platinum Seal of Transparency 2026', 'Sello Platino de Transparencia de Candid 2026'], href: 'https://app.candid.org/profile/16447686/aarias-blue-elephant-39-4799956/' },
-    { label: ['Benevity', 'Benevity'], value: ['Our Benevity cause page (Cause ID 840-394799956)', 'Nuestra página de causa en Benevity (ID de causa 840-394799956)'], href: BENEVITY_CAUSE_URL },
+    { label: ['Benevity', 'Benevity'], value: ['Our Benevity cause page (Cause ID 840-394799956)', 'Nuestra página de causa en Benevity (ID de causa 840-394799956)'], href: BENEVITY_CAUSE_URL,
+      note: ['Employees give and log hours from their own company\u2019s Benevity site; this page is proof that we\u2019re listed.', 'Los empleados donan y registran horas desde el sitio de Benevity de su propia empresa; esta página es la prueba de que estamos registrados.'] },
+    { label: ['Paperwork', 'Documentos'], value: ['W-9 and IRS determination letter on request', 'Formulario W-9 y carta de determinación del IRS a pedido'] },
     { label: ['Other giving portals', 'Otros portales de donaciones'], value: ['Search "Aaria\u2019s Blue Elephant" or EIN 39-4799956', 'Busca "Aaria\u2019s Blue Elephant" o el EIN 39-4799956'] },
     { label: ['Volunteer and giving contact', 'Contacto de voluntariado y donaciones'], value: ['info@aariasblueelephant.org', 'info@aariasblueelephant.org'], href: 'mailto:info@aariasblueelephant.org?subject=Employee%20giving%20question' },
   ],

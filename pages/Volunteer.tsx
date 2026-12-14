@@ -148,7 +148,7 @@ const Volunteer: React.FC = () => {
           <div className="mb-6 w-full rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-900/20">
             <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-200">{tr('Good news: you don\u2019t need an account to start this one.', 'Buenas noticias: no necesitas cuenta para empezar este.')}</p>
             <Link to={`/volunteer/opportunities/${opp!.id}#start`} className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#0C4A6E] px-6 py-3 font-bold text-white hover:bg-sky-900">{tr('Start now', 'Empieza ahora')} <ArrowRight className="h-4 w-4" /></Link>
-            <p className="mt-2 text-xs text-emerald-800 dark:text-emerald-300">{tr('Sign in below only if you want to reserve a spot or get reminders.', 'Inicia sesión abajo solo si quieres reservar un lugar o recibir recordatorios.')}</p>
+            <p className="mt-2 text-xs text-emerald-800 dark:text-emerald-300">{tr('Sign in below only if you want to reserve a spot.', 'Inicia sesión abajo solo si quieres reservar un lugar.')}</p>
           </div>
         )}
         {opp && (
@@ -156,7 +156,7 @@ const Volunteer: React.FC = () => {
             {tr('You picked:', 'Elegiste:')} <b>{opp.emoji} {tr(opp.title[0], opp.title[1])}</b>
           </p>
         )}
-        <Link to="/login" state={{ returnTo: opp ? `/volunteer?opp=${opp.id}` : '/volunteer' }}>
+        <Link to={`/login?returnTo=${encodeURIComponent(opp ? `/volunteer?opp=${opp.id}` : '/volunteer')}`} state={{ returnTo: opp ? `/volunteer?opp=${opp.id}` : '/volunteer' }}>
           <Button size="lg" className="flex items-center gap-2 shadow-lg shadow-sky-500/25">
             {tr('Sign In to Volunteer', 'Iniciar Sesión para Ser Voluntario')} <ArrowRight className="h-4 w-4" />
           </Button>

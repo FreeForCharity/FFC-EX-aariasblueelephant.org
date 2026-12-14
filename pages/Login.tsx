@@ -5,6 +5,7 @@ import Button from '../components/Button';
 import Logo from '../components/Logo';
 import { tr } from '../lib/lang';
 import { SUMMER_BUDDY_UP_ENABLED } from '../lib/features';
+import { byId, isSelfServe } from '../data/volunteer';
 
 // Where a sign-in lands when nothing else was requested. Summer Buddy Up was the
 // draw while the cohort was running; off-season it goes to Circle of Friends itself.
@@ -17,6 +18,8 @@ const Login: React.FC = () => {
   
   // Capture returnTo from URL query params or router state
   const returnTo = location.state?.returnTo || new URLSearchParams(location.search).get('returnTo');
+  // Coming from a volunteer project? Name it, and offer the no-account path when it has one.
+  const volOpp = (() => { const m = (returnTo || '').match(/^\/volunteer\?opp=([A-Za-z0-9]+)/); return m ? byId(m[1]) : undefined; })();
   
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -104,11 +107,18 @@ const Login: React.FC = () => {
             <Logo className="h-full w-full" alt="Organization Logo" />
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            {tr('Welcome', 'Bienvenido')}
+            {tr('Welcome', 'Te damos la bienvenida')}
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            {tr('Sign in or create an account to manage events, donations, and more.', 'Inicia sesión o crea una cuenta para gestionar eventos, donaciones y más.')}
-          </p>
+          {volOpp ? (
+            <div className="mt-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-900/20 dark:text-sky-200">
+              <p className="font-semibold">{tr('Saving your spot for:', 'Guardando tu lugar en:')} {volOpp.emoji} {tr(volOpp.title[0], volOpp.title[1])}</p>
+              <p className="mt-1 text-xs">{tr('After you sign in, a short form (about 2 minutes) saves your spot. Our volunteer team reviews it, and you can see its status in your dashboard.', 'Después de iniciar sesión, un formulario corto (unos 2 minutos) guarda tu lugar. Nuestro equipo de voluntariado lo revisa y puedes ver su estado en tu panel.')}</p>
+            </div>
+          ) : (
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              {tr('Sign in or create an account to manage events, donations, and more.', 'Inicia sesión o crea una cuenta para gestionar eventos, donaciones y más.')}
+            </p>
+          )}
         </div>
 
         <div className="mt-8 space-y-6">
@@ -129,6 +139,11 @@ const Login: React.FC = () => {
               </svg>
               {isLoading ? tr('Connecting...', 'Conectando...') : tr('Continue with Google', 'Continuar con Google')}
             </Button>
+            {volOpp && isSelfServe(volOpp) && (
+              <Link to={`/volunteer/opportunities/${volOpp.id}#start`} className="text-center text-sm font-semibold text-sky-700 hover:underline dark:text-sky-300">
+                {tr('Or just start without an account →', 'O empieza sin cuenta →')}
+              </Link>
+            )}
 
             {isLocalhost && (
               <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
