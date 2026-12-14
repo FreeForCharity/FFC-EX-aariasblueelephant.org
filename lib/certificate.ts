@@ -64,7 +64,7 @@ const T = {
   },
 };
 
-function fmt(h: number) { return Number.isInteger(h) ? String(h) : h.toFixed(1); }
+function fmt(h: number) { return String(Math.round(h * 100) / 100); } // keep quarter hours exactly (0.75 stays 0.75)
 
 function wrap(g: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const out: string[] = []; let line = '';
@@ -192,8 +192,46 @@ export function drawCertificate(c: HTMLCanvasElement, d: CertData, logo: HTMLIma
   g.restore();
 }
 
+/** The certificate's words as plain lines, for the PDF text layer (screen readers, search, copy). */
+export function certText(d: CertData): { title: string; lines: string[] } {
+  const L = T[d.lang]; const team = d.mode === 'team';
+  const proj = d.several ? d.project : `“${d.project}”`;
+  const hrs = L.hoursWord(d.hours);
+  const names = team ? (d.names || []).map(n => n.trim()).filter(Boolean).slice(0, 24) : [];
+  const title = team ? L.titleTeam : L.titleMe;
+  return {
+    title: `${title}: ${d.name.trim()}`,
+    lines: [
+      "Aaria's Blue Elephant", title, L.presented, d.name.trim(), ...(d.team?.trim() ? [d.team.trim()] : []),
+      team ? L.bodyTeam(Math.max(1, d.people || 1), hrs, proj) : L.bodyMe(hrs, proj),
+      ...(names.length ? [`${L.volunteers}: ${names.join(', ')}`] : []),
+      `${L.dateLabel}: ${d.date}`, `Aaria's Blue Elephant · ${L.signLabel}`, L.fine(team), `${L.foot} · ${L.tagline}`,
+    ],
+  };
+}
+
+/** Encode text for a PDF literal string in WinAnsiEncoding (Latin-1 plus curly quotes and dashes). */
+function winAnsi(str: string): Uint8Array {
+  const special: Record<string, number> = { '“': 0x93, '”': 0x94, '‘': 0x91, '’': 0x92, '–': 0x96, '—': 0x97, '…': 0x85, '•': 0x95 };
+  const out: number[] = [];
+  for (const ch of str) {
+    let c = special[ch] ?? ch.codePointAt(0) ?? 63;
+    if (c > 255) c = 63;
+    if (c === 0x28 || c === 0x29 || c === 0x5c) out.push(0x5c);
+    out.push(c);
+  }
+  return new Uint8Array(out);
+}
+
+/** UTF-16BE hex string for PDF metadata. */
+function pdfHex16(str: string) {
+  let h = 'FEFF';
+  for (let i = 0; i < str.length; i++) h += str.charCodeAt(i).toString(16).padStart(4, '0').toUpperCase();
+  return `<${h}>`;
+}
+
 /** Wrap a JPEG data URL into a one-page Letter-landscape PDF. */
-export function jpegToPdf(jpegDataUrl: string, pxW: number, pxH: number): Blob {
+export function jpegToPdf(jpegDataUrl: string, pxW: number, pxH: number, text?: { title: string; lines: string[]; lang: CertLang }): Blob {
   const b64 = jpegDataUrl.split(',')[1];
   const bin = atob(b64); const img = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
@@ -203,17 +241,24 @@ export function jpegToPdf(jpegDataUrl: string, pxW: number, pxH: number): Blob {
   const obj = (n: number, body: string) => { offsets[n] = len; push(`${n} 0 obj\n${body}\nendobj\n`); };
   const PW = 792, PH = 612;
   push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
-  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(1, `<< /Type /Catalog /Pages 2 0 R /Lang (${text?.lang === 'es' ? 'es-US' : 'en-US'}) >>`);
   obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> /Font << /F1 6 0 R >> >> /Contents 5 0 R >>`);
   offsets[4] = len;
   push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
   push(img); push('\nendstream\nendobj\n');
-  const content = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
-  obj(5, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+  // the picture, then the same words as invisible text (render mode 3) so the PDF can be read aloud, searched and copied
+  const cs: Uint8Array[] = [enc.encode(`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q\nBT 3 Tr /F1 9 Tf 12 TL 60 560 Td\n`)];
+  for (const ln of text?.lines || []) { cs.push(enc.encode('(')); cs.push(winAnsi(ln)); cs.push(enc.encode(') Tj T*\n')); }
+  cs.push(enc.encode('ET'));
+  const csLen = cs.reduce((n, u) => n + u.length, 0);
+  offsets[5] = len;
+  push(`5 0 obj\n<< /Length ${csLen} >>\nstream\n`); cs.forEach(u => push(u)); push('\nendstream\nendobj\n');
+  obj(6, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  obj(7, `<< /Title ${pdfHex16(text?.title || "Aaria's Blue Elephant certificate")} /Author ${pdfHex16("Aaria's Blue Elephant")} /Subject ${pdfHex16((text?.lines || []).join(' '))} >>`);
   const xref = len;
-  let x = 'xref\n0 6\n0000000000 65535 f \n';
-  for (let n = 1; n <= 5; n++) x += `${String(offsets[n]).padStart(10, '0')} 00000 n \n`;
-  push(x + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  let x = 'xref\n0 8\n0000000000 65535 f \n';
+  for (let n = 1; n <= 7; n++) x += `${String(offsets[n]).padStart(10, '0')} 00000 n \n`;
+  push(x + `trailer\n<< /Size 8 /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
   return new Blob(parts as BlobPart[], { type: 'application/pdf' });
 }
