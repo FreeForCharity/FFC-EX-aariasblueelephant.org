@@ -662,7 +662,7 @@ const VolunteerOpportunities: React.FC = () => {
               <li className="p-5 text-sm text-slate-600 dark:text-slate-300">
                 {tr('Mail link not opening on your work laptop? Write to ', '¿El enlace de correo no se abre en tu computadora del trabajo? Escribe a ')}
                 <span className="select-all font-semibold text-slate-900 dark:text-white">info@aariasblueelephant.org</span>
-                {tr(' with your company, team size, remote or in person, 2 or 3 dates, and the package.', ' con tu empresa, el tamaño del equipo, si es a distancia o en persona, 2 o 3 fechas y el paquete.')}
+                {tr(' with your company, team size, remote or in person, 2 or 3 dates, and the package. Liji Chalatil, our Founder and Director, replies within 24 hours.', ' con tu empresa, el tamaño del equipo, si es a distancia o en persona, 2 o 3 fechas y el paquete. Liji Chalatil, nuestra Fundadora y Directora, responde en 24 horas.')}
               </li>
             </ul>
             <div className="h-fit rounded-2xl bg-[#0C4A6E] p-8 text-white">
@@ -674,7 +674,7 @@ const VolunteerOpportunities: React.FC = () => {
               <p className="mt-5 text-sm font-semibold">{tr('What you get', 'Lo que recibes')}</p>
               <ul className="mt-2 space-y-1.5 text-sm text-sky-100">{ADOPT.gets.map((x, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C542]" aria-hidden="true" />{t(x)}</li>)}</ul>
               <a href={TEAM_MAIL(tr('Adopt a program', 'Adoptar un programa'))} className={btnPrimary + ' mt-7 w-full'}><Mail className="h-5 w-5" aria-hidden="true" /> {tr('Talk to us about your team', 'Hablemos de tu equipo')}</a>
-              <p className="mt-3 text-center text-xs text-sky-100">{tr('Or write to ', 'O escribe a ')}<span className="select-all font-semibold text-white">info@aariasblueelephant.org</span></p>
+              <p className="mt-3 text-center text-xs text-sky-100">{tr('Or write to ', 'O escribe a ')}<span className="select-all font-semibold text-white">info@aariasblueelephant.org</span>{tr(' · we reply within 24 hours', ' · respondemos en 24 horas')}</p>
               <p className="mt-4 text-xs leading-5 text-sky-200">{ADOPT.limits.map(t).join(' ')}</p>
             </div>
           </div>

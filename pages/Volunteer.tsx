@@ -164,6 +164,7 @@ const Volunteer: React.FC = () => {
         <Link to="/volunteer/opportunities" className="mt-5 text-sm font-bold text-sky-700 dark:text-sky-400 hover:underline">
           {tr('Browse remote and team volunteer projects first →', 'Mira primero los proyectos a distancia y en equipo →')}
         </Link>
+        <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{tr('Questions? Liji Chalatil, our Founder and Director, at info@aariasblueelephant.org. We reply within 24 hours.', '¿Preguntas? Escribe a Liji Chalatil, nuestra Fundadora y Directora, a info@aariasblueelephant.org. Respondemos en 24 horas.')}</p>
       </div>
     );
   }

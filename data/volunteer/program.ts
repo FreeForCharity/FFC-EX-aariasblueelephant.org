@@ -432,6 +432,9 @@ export const PRIVACY: { title: L; intro: L; never: L[]; collect: { what: L; why:
 };
 
 /** For HR, employee-giving and CSR teams: the facts they check before approving a charity. */
+/** Named contact for HR and teams (AJ, Dec 14 2026): Liji via info@, reply within 24 hours. */
+export const CONTACT_LINE: L = ['Liji Chalatil, Founder and Director · info@aariasblueelephant.org · We reply within 24 hours.', 'Liji Chalatil, Fundadora y Directora · info@aariasblueelephant.org · Respondemos en 24 horas.'];
+
 /** ABE's public cause page on Benevity (no sign-in needed). */
 export const BENEVITY_CAUSE_URL = 'https://causes.benevity.org/causes/840-394799956';
 
@@ -445,7 +448,8 @@ export const FOR_HR: { title: L; sub: L; facts: { label: L; value: L; href?: str
       note: ['Employees give and log hours from their own company\u2019s Benevity site; this page is proof that we\u2019re listed.', 'Los empleados donan y registran horas desde el sitio de Benevity de su propia empresa; esta página es la prueba de que estamos registrados.'] },
     { label: ['Paperwork', 'Documentos'], value: ['W-9 and IRS determination letter on request', 'Formulario W-9 y carta de determinación del IRS a pedido'] },
     { label: ['Other giving portals', 'Otros portales de donaciones'], value: ['Search "Aaria\u2019s Blue Elephant" or EIN 39-4799956', 'Busca "Aaria\u2019s Blue Elephant" o el EIN 39-4799956'] },
-    { label: ['Volunteer and giving contact', 'Contacto de voluntariado y donaciones'], value: ['info@aariasblueelephant.org', 'info@aariasblueelephant.org'], href: 'mailto:info@aariasblueelephant.org?subject=Employee%20giving%20question' },
+    { label: ['Volunteer and giving contact', 'Contacto de voluntariado y donaciones'], value: ['Liji Chalatil, Founder and Director · info@aariasblueelephant.org', 'Liji Chalatil, Fundadora y Directora · info@aariasblueelephant.org'], href: 'mailto:info@aariasblueelephant.org?subject=Employee%20giving%20question',
+      note: ['We reply within 24 hours.', 'Respondemos en 24 horas.'] },
   ],
   verify: ['How we verify hours: we approve an hours entry only for work we received or a session we ran, usually within a week. In-person roles with children require a background check, and remote volunteers never contact children.',
            'Cómo verificamos las horas: aprobamos un registro de horas solo por trabajo que recibimos o una sesión que organizamos, por lo general en una semana. Los roles en persona con niños requieren verificación de antecedentes, y los voluntarios a distancia nunca contactan a niños.'],
