@@ -25,10 +25,11 @@ const Login: React.FC = () => {
   // same live check as the project page: staff may have marked it full/closed or set a spot limit
   const [startNow, setStartNow] = useState(false);
   useEffect(() => {
+    setStartNow(false); // never show a previous project's result while checking this one
     if (!volOpp) return;
     let alive = true;
     supabase.from('volunteer_slots').select('*').eq('opp_id', volOpp.id).maybeSingle()
-      .then(({ data, error }) => { if (alive) setStartNow(!error && canStartNow(volOpp, (data || undefined) as Slot | undefined)); }, () => {});
+      .then(({ data, error }) => { if (alive) setStartNow(!error && canStartNow(volOpp, (data || undefined) as Slot | undefined)); }, () => { if (alive) setStartNow(false); });
     return () => { alive = false; };
   }, [volOpp?.id]);
   
