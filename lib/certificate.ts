@@ -248,8 +248,19 @@ export function jpegToPdf(jpegDataUrl: string, pxW: number, pxH: number, text?: 
   push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
   push(img); push('\nendstream\nendobj\n');
   // the picture, then the same words as invisible text (render mode 3) so the PDF can be read aloud, searched and copied
+  // wrap to the page width (~120 Helvetica 9 pt chars in 672 pt) and stay inside the page;
+  // each row carries /ActualText in UTF-16 so names outside WinAnsi (王伟, Łukasz) read and copy correctly
+  const rows: string[] = [];
+  for (const ln of text?.lines || []) {
+    let cur = '';
+    for (const w of ln.split(' ')) { if ((cur + ' ' + w).trim().length > 120 && cur) { rows.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w; }
+    if (cur) rows.push(cur);
+  }
+  const fit = rows.slice(0, 44); // 44 rows × 12 pt from y=560 stays above the bottom margin
   const cs: Uint8Array[] = [enc.encode(`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q\nBT 3 Tr /F1 9 Tf 12 TL 60 560 Td\n`)];
-  for (const ln of text?.lines || []) { cs.push(enc.encode('(')); cs.push(winAnsi(ln)); cs.push(enc.encode(') Tj T*\n')); }
+  for (const r of fit) {
+    cs.push(enc.encode(`/Span << /ActualText ${pdfHex16(r)} >> BDC (`)); cs.push(winAnsi(r)); cs.push(enc.encode(') Tj EMC T*\n'));
+  }
   cs.push(enc.encode('ET'));
   const csLen = cs.reduce((n, u) => n + u.length, 0);
   offsets[5] = len;
