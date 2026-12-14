@@ -280,11 +280,11 @@ const Navbar: React.FC = () => {
               </div>
 
               <div className="flex flex-col items-center gap-1 shrink-0">
-                <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="shrink-0 group">
+                <Link to="/donate" className="shrink-0 group">
                   <span className="px-5 lg:px-6 py-2.5 lg:py-3 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs lg:text-sm tracking-wide transition-all group-hover:scale-105 shadow-md flex items-center gap-2 whitespace-nowrap">
                     {tr('Donate', 'Dona')} <span className="hidden min-[1900px]:inline">{tr('for the Cause', 'por la causa')}</span> <HeartPulse className="h-4 w-4 shrink-0" />
                   </span>
-                </a>
+                </Link>
                 <div className="hidden min-[1900px]:flex flex-col items-center leading-tight">
                   <span className="font-bold text-slate-500 dark:text-slate-400 text-[9px] xl:text-[11px] tracking-tight whitespace-nowrap uppercase">
                     {tr('100% Free. Fully Inclusive.', '100% gratis. Totalmente inclusivo.')}
@@ -464,16 +464,14 @@ const Navbar: React.FC = () => {
                 </Link>
               ))}
               
-              <a
-                href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/donate"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-4 rounded-2xl px-4 py-3 text-base font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800"
               >
                 <HeartPulse className="h-6 w-6 text-red-500" />
                 <span className="uppercase tracking-widest text-sm">{tr('Donate', 'Donar')} <span className="normal-case tracking-normal font-semibold text-slate-400">· Signify Impact</span></span>
-              </a>
+              </Link>
 
               {/* Mobile Auth Links */}
               {user && (
