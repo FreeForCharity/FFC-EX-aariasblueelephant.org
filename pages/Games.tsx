@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { GAME_CARDS, GameCard } from '../data/games';
 import { useAuth } from '../context/AuthContext';
 import { tr, isEs } from '../lib/lang';
+import InstallGamesTip from '../components/InstallGamesTip';
 
 // In the NATIVE APP, the launcher refreshes itself from the live site's
 // /games-catalog.json — a game shipped to the website appears here the same
@@ -246,6 +247,7 @@ const Games: React.FC = () => {
         )}
       </p>
     </div>
+    <InstallGamesTip />
     <SignInNudge />
     <NiluPostcard />
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
