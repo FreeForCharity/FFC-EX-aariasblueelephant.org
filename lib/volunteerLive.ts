@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
+import { isSelfServe, type Opportunity } from '../data/volunteer';
 
 /**
  * Live volunteer data for the public catalog (see supabase/create_volunteer_projects.sql):
@@ -109,3 +110,7 @@ export function useVolunteerLive(): VolunteerLive {
 /** Effective status after a staff override. */
 export const liveStatus = (base: 'open' | 'soon' | 'core', slot?: Slot): 'open' | 'soon' | 'core' | 'full' | 'closed' =>
   slot?.status_override ?? base;
+
+/** Can someone start this right now, with no sign-in? Open (after staff overrides), self-serve, and no spot limit. */
+export const canStartNow = (o: Opportunity, slot?: Slot) =>
+  liveStatus(o.status, slot) === 'open' && isSelfServe(o) && !slot?.people_needed && !slot?.min_people;

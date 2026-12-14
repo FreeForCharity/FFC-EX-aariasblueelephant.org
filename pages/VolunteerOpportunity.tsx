@@ -5,7 +5,7 @@ import { SkillsBody, HoursCountBody, UnfinishedBody } from '../components/Volunt
 import { tr } from '../lib/lang';
 import { byId, FORMATS, TRACKS, RULES, STATUS_LABEL, WHERE_LABEL, AUDIENCE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, hoursLabel, type L } from '../data/volunteer';
 import { Badge, StatusBadge, Spots, Progress, TRACK_ICON, TRACK_TINT } from './VolunteerOpportunities';
-import { useVolunteerLive, liveStatus } from '../lib/volunteerLive';
+import { useVolunteerLive, liveStatus, canStartNow } from '../lib/volunteerLive';
 
 /**
  * /volunteer/opportunities/:id — one self-contained mini project plan.
@@ -48,7 +48,7 @@ const VolunteerOpportunity: React.FC = () => {
   const status = liveStatus(o.status, slot);
   const doneBy = live.feed.filter(c => c.opp_id === o.id);
   // open remote projects with no spot limit: start right away, no sign-in
-  const startNow = status === 'open' && isSelfServe(o) && !slot?.people_needed && !slot?.min_people;
+  const startNow = canStartNow(o, slot);
   const before = BEFORE_YOU_START.filter((_, i) => i !== 1 || !!TEMPLATES[o.id]);
   const f = FORMATS.find(x => x.key === o.format)!;
   const track = TRACKS.find(x => x.key === o.track)!;
