@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Download, X, ArrowRight, Clock, MapPin, Users, Target, Wrench, Package, CheckCircle2, BookOpen, Gift, ExternalLink, Copy, Check, Mail, Eye, ShieldCheck, ChevronDown, Sparkles, RotateCcw, Hourglass } from 'lucide-react';
 import { SkillsBody, HoursCountBody, UnfinishedBody } from './VolunteerExtras';
 import { tr } from '../lib/lang';
+import { countVolunteer } from '../lib/volunteerCount';
 import { byId, FORMATS, TRACKS, RULES, WHERE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, hoursLabel, type L } from '../data/volunteer';
 import { liveStatus, type VolunteerLive } from '../lib/volunteerLive';
 import { StatusBadge, Spots, Progress, TRACK_ICON, TRACK_TINT } from '../pages/VolunteerOpportunities';
@@ -187,7 +188,7 @@ const OpportunityDrawer: React.FC<{ id: string | null; live: VolunteerLive; onCl
           )}
           <div className="flex flex-wrap items-center gap-2">
             {startNow ? (
-              <button type="button" onClick={() => { const el = bodyRef.current?.querySelector('#dr-start') as HTMLElement | null; if (el && bodyRef.current) bodyRef.current.scrollTo({ top: el.offsetTop - 16, behavior: 'smooth' }); }}
+              <button type="button" onClick={() => { countVolunteer('vol-start'); const el = bodyRef.current?.querySelector('#dr-start') as HTMLElement | null; if (el && bodyRef.current) bodyRef.current.scrollTo({ top: el.offsetTop - 16, behavior: 'smooth' }); }}
                 className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#0C4A6E] px-5 text-sm font-semibold text-white hover:bg-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 {tr('How to start', 'Cómo empezar')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -197,7 +198,7 @@ const OpportunityDrawer: React.FC<{ id: string | null; live: VolunteerLive; onCl
                   {st === 'open' ? tr('Volunteer for this', 'Quiero hacer esto') : st === 'full' ? tr('Join the waitlist', 'Lista de espera') : tr('Tell me when it opens', 'Avísame cuando abra')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>}
             {startNow && <Link to={`/volunteer?opp=${c.id}`} className="inline-flex h-11 items-center px-2 text-sm font-semibold text-slate-600 hover:underline dark:text-slate-300">{tr('Reserve a spot', 'Reservar lugar')}</Link>}
-            <a href={'mailto:info@aariasblueelephant.org?subject=' + encodeURIComponent(`Team session: ${c.id} ${c.title[0]}`)} className="inline-flex h-11 items-center gap-2 rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-800 hover:border-sky-400 dark:border-slate-700 dark:text-slate-100"><Mail className="h-4 w-4" aria-hidden="true" />{tr('Bring a team', 'Trae un equipo')}</a>
+            <a onClick={() => countVolunteer('vol-team-mail')} href={'mailto:info@aariasblueelephant.org?subject=' + encodeURIComponent(`Team session: ${c.id} ${c.title[0]}`)} className="inline-flex h-11 items-center gap-2 rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-800 hover:border-sky-400 dark:border-slate-700 dark:text-slate-100"><Mail className="h-4 w-4" aria-hidden="true" />{tr('Bring a team', 'Trae un equipo')}</a>
             <Link to={`/volunteer/opportunities/${c.id}`} className="inline-flex h-11 items-center gap-1 px-2 text-sm font-semibold text-sky-700 hover:underline dark:text-sky-300">{tr('Full page', 'Página completa')} <ExternalLink className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </div>

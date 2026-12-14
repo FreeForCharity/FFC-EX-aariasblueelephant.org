@@ -20,9 +20,16 @@ const VolunteerAnalytics: React.FC = () => {
 
   const load = async () => {
     setErr(null);
-    const { data, error } = await supabase.from('game_play_counts').select('game, day, plays').or('game.like.vol-%,game.like.cert-%');
-    if (error) { setErr(error.message); setRows([]); return; }
-    setRows((data || []).map((r: any) => ({ game: String(r.game), day: String(r.day).slice(0, 10), plays: Number(r.plays) || 0 })));
+    // the API returns at most 1,000 rows per request, so page through in a stable order
+    const all: Row[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await supabase.from('game_play_counts').select('game, day, plays')
+        .or('game.like.vol-%,game.like.cert-%').order('day', { ascending: true }).order('game', { ascending: true }).range(from, from + 999);
+      if (error) { setErr(error.message); setRows(all); return; }
+      for (const r of (data || []) as any[]) all.push({ game: String(r.game), day: String(r.day).slice(0, 10), plays: Number(r.plays) || 0 });
+      if (!data || data.length < 1000) break;
+    }
+    setRows(all);
   };
   useEffect(() => { load(); }, []);
 

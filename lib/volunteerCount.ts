@@ -8,13 +8,14 @@ import { supabase } from './supabase';
  * reload doesn't inflate it.
  */
 export function countVolunteer(slug: string, oncePerSession = true) {
+  const k = `abe.vc.${slug}`;
+  const unmark = () => { try { if (oncePerSession) sessionStorage.removeItem(k); } catch { /* ignore */ } };
   try {
     if (oncePerSession) {
-      const k = `abe.vc.${slug}`;
-      if (sessionStorage.getItem(k)) return;
-      sessionStorage.setItem(k, '1');
+      if (sessionStorage.getItem(k)) return; // already counted (or being sent) this visit
+      sessionStorage.setItem(k, '1');        // mark first so a double render can't send twice
     }
   } catch { /* private mode: still count */ }
-  // .then() is what actually sends the request
-  supabase.rpc('record_game_play', { g: slug }).then(() => {}, () => {});
+  // .then() is what actually sends the request; on failure, allow a later retry
+  supabase.rpc('record_game_play', { g: slug }).then(({ error }) => { if (error) unmark(); }, unmark);
 }
