@@ -266,17 +266,20 @@ const VolunteerOpportunities: React.FC = () => {
       {/* frosted-glass photo wall behind the whole page: the blur is baked into the file, so faces can't be recovered */}
       <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
         <picture>
-          <source media="(max-width: 640px)" srcSet="/volunteer-kit/frost-bg-m.webp" />
-          <img src="/volunteer-kit/frost-bg.webp" alt="" className="h-full w-full object-cover" />
+          <source media="(max-width: 640px)" srcSet="/volunteer-kit/frost-bg-2-m.webp" />
+          <img src="/volunteer-kit/frost-bg-2.webp" alt="" className="h-full w-full object-cover" />
         </picture>
-        <div className="absolute inset-0 bg-slate-50/[0.72] dark:bg-slate-950/[0.8]" />
+        {/* light wash: even on phones; on wide screens strong only behind the text column so the photos show at the sides */}
+        <div className="absolute inset-0 bg-slate-50/[0.55] dark:bg-slate-950/[0.66] lg:hidden" />
+        <div className="absolute inset-0 hidden lg:block dark:lg:hidden" style={{ background: 'linear-gradient(90deg, rgba(248,250,252,0.1) 0%, rgba(248,250,252,0.62) 26%, rgba(248,250,252,0.62) 74%, rgba(248,250,252,0.1) 100%)' }} />
+        <div className="absolute inset-0 hidden dark:lg:block" style={{ background: 'linear-gradient(90deg, rgba(2,6,23,0.3) 0%, rgba(2,6,23,0.74) 26%, rgba(2,6,23,0.74) 74%, rgba(2,6,23,0.3) 100%)' }} />
       </div>
       <style>{'@keyframes voIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes voCard{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}@keyframes voSticker{from{opacity:0;transform:rotate(-30deg) scale(.3)}to{opacity:1;transform:rotate(12deg) scale(1)}}@keyframes voDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}@keyframes voDash{to{stroke-dashoffset:-20}}@keyframes voNudge{0%,100%{transform:rotate(90deg) translateX(0)}50%{transform:rotate(90deg) translateX(4px)}}@keyframes voTap{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(2px,2px) scale(.85)}60%{transform:translate(2px,2px) scale(.85)}}'}</style>
       {/* ── thank-you strip (top) ───────────────────────────── */}
       {import.meta.env.DEV && live.demo && <p className="fixed right-3 top-3 z-50 rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold text-white shadow">DEMO DATA · local preview</p>}
 
       {/* ── hero ────────────────────────────────────────────── */}
-      <section className="relative overflow-clip bg-[#06263a]/[0.74] text-white">
+      <section className="relative overflow-clip bg-[#06263a]/[0.6] text-white">
         {/* slow-drifting colour mesh + fine grid */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#00AEEF]/30 blur-3xl motion-safe:animate-[voDrift_18s_ease-in-out_infinite]" />
