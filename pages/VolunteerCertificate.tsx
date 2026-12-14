@@ -68,7 +68,7 @@ const VolunteerCertificate: React.FC = () => {
   useEffect(() => { if (canvasRef.current) drawCertificate(canvasRef.current, data, logo); });
 
   const maxH = mode === 'me' ? 500 : 20000;
-  const hoursOk = Number.isFinite(Number(hours)) && Number(hours) >= 0.25 && Number(hours) <= maxH;
+  const hoursOk = Number.isFinite(Number(hours)) && Number(hours) >= 0.25 && Number(hours) <= maxH && Math.abs(Number(hours) * 4 - Math.round(Number(hours) * 4)) < 1e-9; // quarter hours only
   const peopleOk = mode === 'me' || (Number.isInteger(Number(people)) && Number(people) >= 1 && Number(people) <= 5000);
   const ready = (mode === 'me' ? name : company).trim().length > 0 && hoursOk && peopleOk;
   const fileBase = `ABE-${mode === 'me' ? 'volunteer' : 'team'}-certificate`;
@@ -171,7 +171,7 @@ const VolunteerCertificate: React.FC = () => {
                 <Download className="h-4 w-4" aria-hidden="true" /> {tr('Image (PNG)', 'Imagen (PNG)')}
               </button>
             </div>
-            {!hoursOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr(`Hours must be between 0.25 and ${maxH.toLocaleString('en-US')}.`, `Las horas deben estar entre 0,25 y ${maxH.toLocaleString('es-US')}.`)}</p>}
+            {!hoursOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr(`Use quarter hours (like 0.25, 1.5 or 2.75), between 0.25 and ${maxH.toLocaleString('en-US')}.`, `Usa cuartos de hora (como 0,25, 1,5 o 2,75), entre 0,25 y ${maxH.toLocaleString('es-US')}.`)}</p>}
             {!peopleOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr('Employees must be a whole number from 1 to 5,000.', 'Los empleados deben ser un número entero de 1 a 5.000.')}</p>}
             {hoursOk && peopleOk && !ready && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{mode === 'me' ? tr('Add your name to download.', 'Agrega tu nombre para descargar.') : tr('Add the company name to download.', 'Agrega el nombre de la empresa para descargar.')}</p>}
             {done && <p className="mt-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400" role="status">{tr('Downloaded. Thank you for volunteering! 💙', '¡Descargado! Gracias por ser voluntario/a. 💙')}</p>}
