@@ -193,9 +193,7 @@ const VolunteerOpportunity: React.FC = () => {
               {startNow ? (
                 <>
                   <a href="#start" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#0C4A6E] px-5 py-3 font-bold text-white shadow hover:bg-sky-900">{tr('How to start', 'Cómo empezar')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-                  <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{tr('No account needed to start.', 'No necesitas cuenta para empezar.')}</p>
-                  <p className="mt-3 text-center text-xs text-slate-600 dark:text-slate-300">{tr(`Done? Email your work to info@aariasblueelephant.org with "${o.id}" in the subject. That\u2019s what we check your logged hours against.`, `¿Terminaste? Envía tu trabajo a info@aariasblueelephant.org con "${o.id}" en el asunto. Con eso verificamos las horas que registres.`)}</p>
-                  <Link to={`/volunteer/certificate?opp=${o.id}`} className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs font-bold text-sky-700 hover:underline dark:text-sky-300"><Award className="h-3.5 w-3.5" aria-hidden="true" /> {tr('Finished? Download your certificate', '¿Terminaste? Descarga tu certificado')}</Link>
+                  <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{tr('No sign-up, no account and no approval needed. Just start.', 'Sin inscripción, sin cuenta y sin aprobación. Solo empieza.')}</p>
                   <Link to={signup} className="mt-3 block text-center text-xs font-semibold text-slate-600 hover:underline dark:text-slate-300">{tr('Want to reserve a spot? Sign in', '¿Quieres reservar un lugar? Inicia sesión')}</Link>
                 </>
               ) : status === 'core' || status === 'closed'
@@ -213,7 +211,15 @@ const VolunteerOpportunity: React.FC = () => {
               </p>
             </div>
             <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 border border-emerald-200 dark:border-emerald-800 p-5">
-              <p className="font-bold text-slate-900 dark:text-white">✅ {tr('Done this one?', '¿Ya lo hiciste?')}</p>
+              <p className="font-bold text-slate-900 dark:text-white">✅ {startNow ? tr('When you\u2019re done', 'Cuando termines') : tr('Done this one?', '¿Ya lo hiciste?')}</p>
+              {startNow && (
+                <ol className="mt-3 space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+                  <li className="flex gap-2"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">1</span><span>{tr(`Email your work to info@aariasblueelephant.org with "${o.id}" in the subject. That\u2019s how we confirm your hours.`, `Envía tu trabajo a info@aariasblueelephant.org con "${o.id}" en el asunto. Así confirmamos tus horas.`)}</span></li>
+                  <li className="flex gap-2"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">2</span><span>{tr('Log your hours on Benevity or your company\u2019s giving platform (use the copy line on this page). We approve them there, usually within a week.', 'Registra tus horas en Benevity o en la plataforma de tu empresa (usa la línea para copiar de esta página). Las aprobamos ahí, por lo general en una semana.')}</span></li>
+                  <li className="flex gap-2"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">3</span><span><Link to={`/volunteer/certificate?opp=${o.id}`} className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">{tr('Download your certificate', 'Descarga tu certificado')}</Link>{tr(', ready right away.', ', listo al instante.')}</span></li>
+                </ol>
+              )}
+              {startNow && <div className="mt-4 border-t border-emerald-200 dark:border-emerald-800" />}
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tr('Optional: tell us how it went (Google sign-in). We\u2019ll thank you on our site only with your OK, and give you a ready-made LinkedIn post.', 'Opcional: cuéntanos cómo te fue (con Google). Te agradeceremos en nuestro sitio solo con tu permiso y te daremos un mensaje listo para LinkedIn.')}</p>
               <Link to={`/volunteer/feedback?opp=${o.id}`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500">{tr('Tell us how it went', 'Cuéntanos cómo te fue')} <ArrowRight className="h-4 w-4" /></Link>
             </div>

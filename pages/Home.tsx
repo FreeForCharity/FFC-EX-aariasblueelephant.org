@@ -18,6 +18,7 @@ import FeaturedMessage from '../components/FeaturedMessage';
 import Recognition from '../components/Recognition';
 import GivingTuesdayBanner from '../components/GivingTuesdayBanner';
 import BugBingoCard from '../components/BugBingoCard';
+import GiveTimeStrip from '../components/GiveTimeStrip';
 
 // Move static data outside to allow random initialization
 const pastEvents = [
@@ -147,6 +148,8 @@ const Home: React.FC = () => {
 
             {/* GivingTuesday 2026: strip to the campaign page with a countdown to Dec 31; hides itself in 2027 */}
             <GivingTuesdayBanner />
+            {/* the other way to give: volunteer time, which employers may turn into a donation */}
+            <GiveTimeStrip />
 
             {/* Combined Hero & Track Record Section */}
             <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50/50 via-white to-sky-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-8 lg:py-12 transition-colors">
@@ -320,7 +323,7 @@ const Home: React.FC = () => {
                 </div>
             </section>
 
-            {/* Volunteer team challenge: Bug Hunt Bingo (project G16) */}
+            {/* Volunteer program card (Bug Hunt Bingo as the team-favorite button) */}
             <BugBingoCard />
 
             {/* Featured message — just above the testimonials */}

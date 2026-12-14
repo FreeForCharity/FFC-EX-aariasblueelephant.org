@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Users, Clock, Sparkles } from 'lucide-react';
 import { tr } from '../lib/lang';
 import { TEAM_MAIL_BODY } from '../data/volunteer/program';
+import { OPPORTUNITIES } from '../data/volunteer';
+
+const OPEN = OPPORTUNITIES.filter(o => o.status === 'open').length;
 
 /**
- * Home page: announces Bug Hunt Bingo (volunteer project G16) as a team-building
- * activity. Framed as "make our kids' games even better" (families read this
- * page too), never "our site is buggy". Links to the project page (solo, no
- * sign-in) and to a team booking email.
+ * Home page: the volunteer program card. Leads to /volunteer/opportunities, with
+ * Bug Hunt Bingo (G16) as the team-favorite button, plus a team booking email.
+ * Never promise that hours will be matched: "may" / "many employers".
  */
 
 // 5×5 card: true = ticked. Middle row is the winning "bingo" line; centre is the free square.
@@ -52,35 +54,33 @@ const BugBingoCard: React.FC = () => {
             <MiniBingo />
             <div className="flex-1 text-center md:text-left">
               <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#F5C542]">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> {tr('New · Team challenge', 'Nuevo · Reto en equipo')}
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> {tr('Volunteer · Lunch hour or team day', 'Voluntariado · Hora del almuerzo o día en equipo')}
               </p>
               <h3 id="bb-title" className="mt-3 text-2xl font-black sm:text-3xl">
-                {tr('Bug Hunt Bingo: make our kids’ games even better', 'Bingo de cazar errores: haz nuestros juegos aún mejores')}
+                {tr('Give an hour. Your company may turn it into a donation.', 'Regala una hora. Tu empresa puede convertirla en una donación.')}
               </h3>
               <p className="mt-2 max-w-2xl text-sky-100">
-                {tr('A lunch-hour team-building game for your company. Play our free learning games with a bingo card of things to try, like sound off, Spanish, tiny screens and tapping fast. Five in a row wins, and every square you check helps make the games better for every child.',
-                    'Un juego de integración para tu equipo a la hora del almuerzo. Juega nuestros juegos educativos gratuitos con una tarjeta de bingo de cosas por probar, como apagar el sonido, cambiar a español, pantallas pequeñas y tocar rápido. Cinco en línea gana, y cada casilla que revisas ayuda a mejorar los juegos para cada niño.')}
+                {tr(`${OPEN} ready-made projects you can start today, most of them remote. No sign-up for 1-hour projects. Log your time on Benevity or your company\u2019s giving platform, and many employers donate for the hours their people volunteer.`,
+                    `${OPEN} proyectos listos para empezar hoy, la mayoría a distancia. Sin inscripción para los proyectos de 1 hora. Registra tu tiempo en Benevity o en la plataforma de donaciones de tu empresa; muchas empresas donan por las horas de voluntariado de su gente.`)}
               </p>
               <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-sky-100 md:justify-start">
-                <li className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-[#F5C542]" aria-hidden="true" />{tr('1 hour', '1 hora')}</li>
-                <li className="flex items-center gap-1.5"><Users className="h-4 w-4 text-[#F5C542]" aria-hidden="true" />{tr('Solo or teams of up to 12', 'Solo o equipos de hasta 12')}</li>
-                <li>✓ {tr('No experience needed', 'Sin experiencia')}</li>
-                <li>✓ {tr('Can count as volunteer hours', 'Puede contar como horas de voluntariado')}</li>
+                <li className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-[#F5C542]" aria-hidden="true" />{tr('From 1 hour', 'Desde 1 hora')}</li>
+                <li className="flex items-center gap-1.5"><Users className="h-4 w-4 text-[#F5C542]" aria-hidden="true" />{tr('Solo or as a team', 'Solo o en equipo')}</li>
+                <li>✓ {tr('Approved on Benevity', 'Aprobada en Benevity')}</li>
+                <li>✓ {tr('Certificate for you and HR', 'Certificado para ti y RR. HH.')}</li>
               </ul>
               <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
-                <a href={mail} className="inline-flex items-center gap-2 rounded-full bg-[#F5C542] px-6 py-3 font-bold text-[#0C4A6E] shadow hover:bg-amber-300">
-                  <Users className="h-4 w-4" aria-hidden="true" /> {tr('Book a team session', 'Reserva una sesión en equipo')}
-                </a>
-                <Link to="/volunteer/opportunities/G16" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 font-bold text-white hover:bg-white/10">
-                  {tr('Try it now', 'Pruébalo ahora')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <Link to="/volunteer/opportunities" className="inline-flex items-center gap-2 rounded-full bg-[#F5C542] px-6 py-3 font-bold text-[#0C4A6E] shadow hover:bg-amber-300">
+                  {tr('See volunteer projects', 'Ver proyectos de voluntariado')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link to="/volunteer/opportunities/G16" className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/10 px-6 py-3 font-bold text-white hover:bg-white/20">
+                  🎯 {tr('Team favorite: Bug Hunt Bingo', 'El favorito de los equipos: Bingo de cazar errores')}
                 </Link>
               </div>
-              <p className="mt-3 text-sm text-sky-200">
-                <Link to="/volunteer/opportunities" className="font-semibold underline decoration-sky-300/50 underline-offset-2 hover:text-white">
-                  {tr('See all volunteer projects', 'Ver todos los proyectos de voluntariado')}
-                </Link>
+              <p className="mt-3 text-xs text-sky-200">
+                <a href={mail} className="font-semibold underline decoration-sky-300/50 underline-offset-2 hover:text-white">{tr('Book a team session', 'Reserva una sesión en equipo')}</a>
+                {tr(' or write to ', ' o escribe a ')}<span className="select-all font-semibold text-white">info@aariasblueelephant.org</span>{tr(' · we reply within 24 hours', ' · respondemos en 24 horas')}
               </p>
-              <p className="mt-1 text-xs text-sky-200">{tr('To book, you can also write to ', 'Para reservar, también puedes escribir a ')}<span className="select-all font-semibold text-white">info@aariasblueelephant.org</span></p>
             </div>
           </div>
         </div>
