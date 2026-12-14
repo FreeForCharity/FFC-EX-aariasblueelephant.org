@@ -1,5 +1,28 @@
 // Main application entry point - Triggering redeploy 3 (Cache bust)
 import React, { Suspense, lazy } from 'react';
+
+/**
+ * After a deploy, a tab that was already open still points at the old page files,
+ * which no longer exist, so opening another page fails ("Failed to fetch
+ * dynamically imported module"). Reload once to pick up the new version; the
+ * session flag stops a reload loop if the failure is real (e.g. offline).
+ */
+const RELOAD_FLAG = 'abe.chunkReload';
+function lazyReload<T extends React.ComponentType<any>>(load: () => Promise<{ default: T }>) {
+  return lazy(() => load().then(m => { sessionStorage.removeItem(RELOAD_FLAG); return m; }, err => {
+    if (!sessionStorage.getItem(RELOAD_FLAG)) {
+      sessionStorage.setItem(RELOAD_FLAG, '1');
+      window.location.reload();
+      return new Promise<{ default: T }>(() => {}); // wait for the reload
+    }
+    throw err;
+  }));
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('vite:preloadError', e => {
+    if (!sessionStorage.getItem(RELOAD_FLAG)) { sessionStorage.setItem(RELOAD_FLAG, '1'); e.preventDefault(); window.location.reload(); }
+  });
+}
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
@@ -100,38 +123,38 @@ const ExternalRedirect = ({ url, message = tr("Taking you to your destination...
 };
 
 // Lazy load pages for better performance
-const Home = lazy(() => import('./pages/Home'));
-const About = lazy(() => import('./pages/About'));
-const Events = lazy(() => import('./pages/Events'));
-const EventDetails = lazy(() => import('./pages/EventDetails'));
-const Plan2027 = lazy(() => import('./pages/Plan2027'));
-const Login = lazy(() => import('./pages/Login'));
-const Join = lazy(() => import('./pages/Join'));
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const Donate = lazy(() => import('./pages/Donate'));
-const Volunteer = lazy(() => import('./pages/Volunteer'));
-const VolunteerOpportunities = lazy(() => import('./pages/VolunteerOpportunities'));
-const VolunteerOpportunity = lazy(() => import('./pages/VolunteerOpportunity'));
-const VolunteerFeedback = lazy(() => import('./pages/VolunteerFeedback'));
-const VolunteerCertificate = lazy(() => import('./pages/VolunteerCertificate'));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
-const WheelPage = lazy(() => import('./pages/WheelPage'));
-const Resources = lazy(() => import('./pages/Resources'));
-const Videos = lazy(() => import('./pages/Videos'));
-const UnderstandingAutism = lazy(() => import('./pages/UnderstandingAutism'));
-const Interventions = lazy(() => import('./pages/Interventions'));
-const Screening = lazy(() => import('./pages/Screening'));
-const CircleOfFriends = lazy(() => import('./pages/CircleOfFriends'));
-const BelusWorld = lazy(() => import('./pages/BelusWorld'));
-const Games = lazy(() => import('./pages/Games'));
-const Playtest = lazy(() => import('./pages/Playtest'));
-const Festival = lazy(() => import('./pages/Festival'));
-const FestivalShopJoin = lazy(() => import('./pages/FestivalShopJoin'));
-const FestivalPass = lazy(() => import('./pages/FestivalPass'));
-const FestivalMyShop = lazy(() => import('./pages/FestivalMyShop'));
-const FestivalRedeem = lazy(() => import('./pages/FestivalRedeem'));
-const FestivalOnlineCode = lazy(() => import('./pages/FestivalOnlineCode'));
-const FestivalPrintStory = lazy(() => import('./pages/FestivalPrintStory'));
+const Home = lazyReload(() => import('./pages/Home'));
+const About = lazyReload(() => import('./pages/About'));
+const Events = lazyReload(() => import('./pages/Events'));
+const EventDetails = lazyReload(() => import('./pages/EventDetails'));
+const Plan2027 = lazyReload(() => import('./pages/Plan2027'));
+const Login = lazyReload(() => import('./pages/Login'));
+const Join = lazyReload(() => import('./pages/Join'));
+const Dashboard = lazyReload(() => import('./pages/Dashboard'));
+const Donate = lazyReload(() => import('./pages/Donate'));
+const Volunteer = lazyReload(() => import('./pages/Volunteer'));
+const VolunteerOpportunities = lazyReload(() => import('./pages/VolunteerOpportunities'));
+const VolunteerOpportunity = lazyReload(() => import('./pages/VolunteerOpportunity'));
+const VolunteerFeedback = lazyReload(() => import('./pages/VolunteerFeedback'));
+const VolunteerCertificate = lazyReload(() => import('./pages/VolunteerCertificate'));
+const PrivacyPolicy = lazyReload(() => import('./pages/PrivacyPolicy'));
+const WheelPage = lazyReload(() => import('./pages/WheelPage'));
+const Resources = lazyReload(() => import('./pages/Resources'));
+const Videos = lazyReload(() => import('./pages/Videos'));
+const UnderstandingAutism = lazyReload(() => import('./pages/UnderstandingAutism'));
+const Interventions = lazyReload(() => import('./pages/Interventions'));
+const Screening = lazyReload(() => import('./pages/Screening'));
+const CircleOfFriends = lazyReload(() => import('./pages/CircleOfFriends'));
+const BelusWorld = lazyReload(() => import('./pages/BelusWorld'));
+const Games = lazyReload(() => import('./pages/Games'));
+const Playtest = lazyReload(() => import('./pages/Playtest'));
+const Festival = lazyReload(() => import('./pages/Festival'));
+const FestivalShopJoin = lazyReload(() => import('./pages/FestivalShopJoin'));
+const FestivalPass = lazyReload(() => import('./pages/FestivalPass'));
+const FestivalMyShop = lazyReload(() => import('./pages/FestivalMyShop'));
+const FestivalRedeem = lazyReload(() => import('./pages/FestivalRedeem'));
+const FestivalOnlineCode = lazyReload(() => import('./pages/FestivalOnlineCode'));
+const FestivalPrintStory = lazyReload(() => import('./pages/FestivalPrintStory'));
 
 // Loading fallback
 const PageLoader = () => (
