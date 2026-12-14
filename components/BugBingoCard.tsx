@@ -3,9 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Users, Clock, Sparkles } from 'lucide-react';
 import { tr } from '../lib/lang';
 import { TEAM_MAIL_BODY } from '../data/volunteer/program';
-import { OPPORTUNITIES } from '../data/volunteer';
-
-const OPEN = OPPORTUNITIES.filter(o => o.status === 'open').length;
 
 /**
  * Home page: the volunteer program card. Leads to /volunteer/opportunities, with
@@ -60,8 +57,8 @@ const BugBingoCard: React.FC = () => {
                 {tr('Give an hour. Your company may turn it into a donation.', 'Regala una hora. Tu empresa puede convertirla en una donación.')}
               </h3>
               <p className="mt-2 max-w-2xl text-sky-100">
-                {tr(`${OPEN} ready-made projects you can start today, most of them remote. No sign-up for 1-hour projects. Log your time on Benevity or your company\u2019s giving platform, and many employers donate for the hours their people volunteer.`,
-                    `${OPEN} proyectos listos para empezar hoy, la mayoría a distancia. Sin inscripción para los proyectos de 1 hora. Registra tu tiempo en Benevity o en la plataforma de donaciones de tu empresa; muchas empresas donan por las horas de voluntariado de su gente.`)}
+                {tr(`Ready-made projects you can start today, most of them remote. No sign-up for 1-hour projects. Log your time on Benevity or your company\u2019s giving platform, and many employers donate for the hours their people volunteer.`,
+                    `Proyectos listos para empezar hoy, la mayoría a distancia. Sin inscripción para los proyectos de 1 hora. Registra tu tiempo en Benevity o en la plataforma de donaciones de tu empresa; muchas empresas donan por las horas de voluntariado de su gente.`)}
               </p>
               <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-sky-100 md:justify-start">
                 <li className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-[#F5C542]" aria-hidden="true" />{tr('From 1 hour', 'Desde 1 hora')}</li>
