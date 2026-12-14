@@ -8,6 +8,8 @@ import { supabase } from './supabase';
  * reload doesn't inflate it.
  */
 export function countVolunteer(slug: string, oncePerSession = true) {
+  // skip automated browsers (the build's prerender step, crawlers, our own tests)
+  try { if (navigator.webdriver) return; } catch { /* ignore */ }
   const k = `abe.vc.${slug}`;
   const unmark = () => { try { if (oncePerSession) sessionStorage.removeItem(k); } catch { /* ignore */ } };
   try {
