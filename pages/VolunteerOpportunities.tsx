@@ -140,7 +140,7 @@ const Card: React.FC<{ o: Opportunity; live?: VolunteerLive; hideNoSkills?: bool
     : null;
   const hasLive = !!(slot?.goal_units || slot?.people_needed || slot?.min_people || live?.signups[o.id]);
   return (
-    <article className="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-white/80 backdrop-blur-md p-5 transition hover:border-sky-300 hover:shadow-md motion-safe:hover:-translate-y-0.5 dark:border-slate-800 dark:bg-slate-900/75 dark:hover:border-sky-700">
+    <article className="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition hover:border-sky-300 hover:shadow-md motion-safe:hover:-translate-y-0.5 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-700">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${TRACK_TINT[o.track]}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
@@ -262,26 +262,23 @@ const VolunteerOpportunities: React.FC = () => {
   const areaView = tab !== 'start' && !filtering;
 
   return (
-    <div className="relative isolate -mt-24 pb-24 lg:pb-0">
-      {/* frosted-glass photo wall behind the whole page: the blur is baked into the file, so faces can't be recovered */}
-      <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 640px)" srcSet="/volunteer-kit/frost-bg-2-m.webp" />
-          <img src="/volunteer-kit/frost-bg-2.webp" alt="" className="h-full w-full object-cover" />
-        </picture>
-        {/* light wash: even on phones; on wide screens strong only behind the text column so the photos show at the sides */}
-        <div className="absolute inset-0 bg-slate-50/[0.55] dark:bg-slate-950/[0.66] lg:hidden" />
-        <div className="absolute inset-0 hidden lg:block dark:lg:hidden" style={{ background: 'linear-gradient(90deg, rgba(248,250,252,0.1) 0%, rgba(248,250,252,0.62) 26%, rgba(248,250,252,0.62) 74%, rgba(248,250,252,0.1) 100%)' }} />
-        <div className="absolute inset-0 hidden dark:lg:block" style={{ background: 'linear-gradient(90deg, rgba(2,6,23,0.3) 0%, rgba(2,6,23,0.74) 26%, rgba(2,6,23,0.74) 74%, rgba(2,6,23,0.3) 100%)' }} />
-      </div>
+    <div className="-mt-24 bg-slate-50 pb-24 dark:bg-slate-950 lg:pb-0">
       <style>{'@keyframes voIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes voCard{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}@keyframes voSticker{from{opacity:0;transform:rotate(-30deg) scale(.3)}to{opacity:1;transform:rotate(12deg) scale(1)}}@keyframes voDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}@keyframes voDash{to{stroke-dashoffset:-20}}@keyframes voNudge{0%,100%{transform:rotate(90deg) translateX(0)}50%{transform:rotate(90deg) translateX(4px)}}@keyframes voTap{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(2px,2px) scale(.85)}60%{transform:translate(2px,2px) scale(.85)}}'}</style>
       {/* ── thank-you strip (top) ───────────────────────────── */}
       {import.meta.env.DEV && live.demo && <p className="fixed right-3 top-3 z-50 rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold text-white shadow">DEMO DATA · local preview</p>}
 
       {/* ── hero ────────────────────────────────────────────── */}
-      <section className="relative overflow-clip bg-[#06263a]/[0.6] text-white">
-        {/* slow-drifting colour mesh + fine grid */}
+      <section className="relative overflow-clip bg-[#06263a] text-white">
+        {/* photo mosaic from our events: adults lightly frosted, children's faces heavily frosted (baked into the files) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 1023px)" srcSet="/volunteer-kit/hero-photos-m.webp" />
+            <img src="/volunteer-kit/hero-photos.webp" alt="" className="h-full w-full object-cover" />
+          </picture>
+          <div className="absolute inset-0 bg-[#06263a]/[0.55] lg:bg-transparent lg:[background:linear-gradient(90deg,rgba(6,38,58,0.78)_0%,rgba(6,38,58,0.58)_42%,rgba(6,38,58,0.22)_100%)]" />
+        </div>
+        {/* slow-drifting colour mesh + fine grid */}
+        <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
           <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#00AEEF]/30 blur-3xl motion-safe:animate-[voDrift_18s_ease-in-out_infinite]" />
           <div className="absolute -right-32 top-10 h-[30rem] w-[30rem] rounded-full bg-violet-600/30 blur-3xl motion-safe:animate-[voDrift_22s_ease-in-out_infinite_reverse]" />
           <div className="absolute bottom-[-12rem] left-1/3 h-[28rem] w-[28rem] rounded-full bg-[#F5C542]/15 blur-3xl motion-safe:animate-[voDrift_26s_ease-in-out_infinite]" />
@@ -457,7 +454,7 @@ const VolunteerOpportunities: React.FC = () => {
             ['14', tr('free learning games for every child, no ads, no accounts', 'juegos gratuitos para todos los niños, sin anuncios ni cuentas')],
             [tr('4th', '4.º'), tr('at Special Olympics Regionals in our first season', 'lugar en los Regionales de Olimpiadas Especiales en nuestra primera temporada')],
           ] as [string, string][]).map(([n, l], i) => (
-            <div key={i} className="flex flex-col-reverse justify-end bg-white/80 p-5 backdrop-blur-md dark:bg-slate-900/80">
+            <div key={i} className="flex flex-col-reverse justify-end bg-white p-5 dark:bg-slate-900">
               <dt className="mt-1.5 text-sm leading-5 text-slate-600 dark:text-slate-300">{l}</dt>
               <dd className="bg-gradient-to-br from-[#0C4A6E] to-sky-600 bg-clip-text text-[34px] font-extrabold tracking-tight text-transparent dark:from-sky-300 dark:to-[#F5C542]">{n}</dd>
             </div>
@@ -478,7 +475,7 @@ const VolunteerOpportunities: React.FC = () => {
           <H2 id="vo-why" kicker={tr('What you get', 'Lo que recibes')} title={tr('One hour from you. Real impact for a child.', 'Una hora tuya. Un impacto real para un niño.')} />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => { const Icon = [HeartHandshake, HandCoins, Users, BadgeCheck][i]; return (
-              <div key={w.key} className="flex flex-col rounded-2xl border border-slate-200 bg-white/75 backdrop-blur-md p-6 dark:border-slate-800 dark:bg-slate-900/75">
+              <div key={w.key} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#0C4A6E] text-[#F5C542]"><Icon className="h-5 w-5" aria-hidden="true" /></span>
                 <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">{t(w.title)}</h3>
                 <p className="mt-2 text-[15px] leading-7 text-slate-600 dark:text-slate-300">{t(w.body)}</p>
@@ -493,7 +490,7 @@ const VolunteerOpportunities: React.FC = () => {
           </div>
 
           {/* how a logged hour can turn into funding */}
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white/75 backdrop-blur-md p-6 dark:border-slate-800 dark:bg-slate-900/75 sm:p-8">
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
             <p className="text-sm font-semibold text-slate-900 dark:text-white">{tr('How your logged hours can fund our programs', 'Cómo tus horas registradas pueden financiar nuestros programas')}</p>
             <ol className="mt-5 grid gap-6 md:grid-cols-4">
               {HOURS_FLOW.map((st, i) => (
@@ -650,7 +647,7 @@ const VolunteerOpportunities: React.FC = () => {
         <section id="vo-teams" aria-labelledby="vo-teams-h" className="scroll-mt-28">
           <H2 id="vo-teams-h" kicker={tr('For companies and groups', 'Para empresas y grupos')} title={tr('Volunteer as a team', 'Voluntariado en equipo')} sub={tr('Ready-made sessions for a lunch break, a half day or a full day. We run the welcome, bring the materials and send everyone a plan.', 'Sesiones listas para la hora del almuerzo, medio día o un día completo. Damos la bienvenida, llevamos los materiales y enviamos un plan a todos.')} />
           <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_400px]">
-            <ul className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white/75 backdrop-blur-md dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/75">
+            <ul className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
               {PACKAGES.map(p => { const f = fmtOf(p.format); const Icon = FORMAT_ICON[p.format]; return (
                 <li key={p.key} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"><Icon className="h-5 w-5" aria-hidden="true" /></span>
@@ -681,7 +678,7 @@ const VolunteerOpportunities: React.FC = () => {
               <p className="mt-4 text-xs leading-5 text-sky-200">{ADOPT.limits.map(t).join(' ')}</p>
             </div>
           </div>
-          <details className="group mt-6 rounded-2xl border border-slate-200 bg-white/75 backdrop-blur-md p-5 dark:border-slate-800 dark:bg-slate-900/75">
+          <details className="group mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <summary className="flex cursor-pointer list-none items-center gap-3">
               <GraduationCap className="h-5 w-5 text-violet-600" aria-hidden="true" />
               <span className="font-semibold text-slate-900 dark:text-white">{t(STUDENTS.title)}</span>
@@ -695,7 +692,7 @@ const VolunteerOpportunities: React.FC = () => {
 
         {/* ── for HR / employee giving ─────────────────────── */}
         <section id="vo-hr" aria-labelledby="vo-hr-h" className="scroll-mt-28">
-          <div className="rounded-2xl border border-slate-200 bg-white/75 backdrop-blur-md p-6 dark:border-slate-800 dark:bg-slate-900/75 sm:p-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300"><Building2 className="h-4 w-4" aria-hidden="true" /> {tr('For companies', 'Para empresas')}</p>
             <h2 id="vo-hr-h" className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{t(FOR_HR.title)}</h2>
             <p className="mt-1 text-slate-600 dark:text-slate-300">{t(FOR_HR.sub)}</p>
@@ -733,7 +730,7 @@ const VolunteerOpportunities: React.FC = () => {
             ))}
           </ol>
           <p className="mt-8 text-sm leading-6 text-slate-600 dark:text-slate-400"><b className="text-slate-900 dark:text-white">{t(WELCOME.title)}.</b> {t(WELCOME.body)}</p>
-          <details id="vo-hours" className="group mt-6 rounded-2xl border border-slate-200 bg-white/75 backdrop-blur-md p-5 dark:border-slate-800 dark:bg-slate-900/75">
+          <details id="vo-hours" className="group mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <summary className="flex cursor-pointer list-none items-center gap-3">
               <Clock className="h-5 w-5 text-sky-700 dark:text-sky-300" aria-hidden="true" />
               <span className="font-semibold text-slate-900 dark:text-white">{tr('How to log your hours on Benevity or your company’s platform', 'Cómo registrar tus horas en Benevity o en la plataforma de tu empresa')}</span>
