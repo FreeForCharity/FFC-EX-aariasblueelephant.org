@@ -1,11 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/Button';
 import Logo from '../components/Logo';
 import { tr } from '../lib/lang';
 import { SUMMER_BUDDY_UP_ENABLED } from '../lib/features';
-import { byId, isSelfServe } from '../data/volunteer';
+import { byId } from '../data/volunteer';
+import { supabase } from '../lib/supabase';
+import { canStartNow, type Slot } from '../lib/volunteerLive';
 
 // Where a sign-in lands when nothing else was requested. Summer Buddy Up was the
 // draw while the cohort was running; off-season it goes to Circle of Friends itself.
@@ -20,6 +22,15 @@ const Login: React.FC = () => {
   const returnTo = location.state?.returnTo || new URLSearchParams(location.search).get('returnTo');
   // Coming from a volunteer project? Name it, and offer the no-account path when it has one.
   const volOpp = (() => { const m = (returnTo || '').match(/^\/volunteer\?opp=([A-Za-z0-9]+)/); return m ? byId(m[1]) : undefined; })();
+  // same live check as the project page: staff may have marked it full/closed or set a spot limit
+  const [startNow, setStartNow] = useState(false);
+  useEffect(() => {
+    if (!volOpp) return;
+    let alive = true;
+    supabase.from('volunteer_slots').select('*').eq('opp_id', volOpp.id).maybeSingle()
+      .then(({ data, error }) => { if (alive) setStartNow(!error && canStartNow(volOpp, (data || undefined) as Slot | undefined)); }, () => {});
+    return () => { alive = false; };
+  }, [volOpp?.id]);
   
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -139,7 +150,7 @@ const Login: React.FC = () => {
               </svg>
               {isLoading ? tr('Connecting...', 'Conectando...') : tr('Continue with Google', 'Continuar con Google')}
             </Button>
-            {volOpp && isSelfServe(volOpp) && (
+            {volOpp && startNow && (
               <Link to={`/volunteer/opportunities/${volOpp.id}#start`} className="text-center text-sm font-semibold text-sky-700 hover:underline dark:text-sky-300">
                 {tr('Or just start without an account →', 'O empieza sin cuenta →')}
               </Link>

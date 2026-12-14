@@ -46,7 +46,7 @@ const VolunteerCertificate: React.FC = () => {
 
   useEffect(() => { loadImage('/abe-logo-badge.png').then(setLogo); }, []);
 
-  const opps = useMemo(() => OPPORTUNITIES.filter(o => o.status === 'open' || o.id === pre?.id).sort((a, b) => a.title[lang === 'es' ? 1 : 0].localeCompare(b.title[lang === 'es' ? 1 : 0])), [lang]);
+  const opps = useMemo(() => OPPORTUNITIES.filter(o => o.status !== 'soon' || o.id === pre?.id).sort((a, b) => a.title[lang === 'es' ? 1 : 0].localeCompare(b.title[lang === 'es' ? 1 : 0])), [lang]);
   const projectTitle = !opp ? '' : opp === SEVERAL ? (lang === 'es' ? 'varios proyectos de voluntariado' : 'several volunteer projects') : (byId(opp)?.title[lang === 'es' ? 1 : 0] || '');
 
   const fmtDate = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' });
