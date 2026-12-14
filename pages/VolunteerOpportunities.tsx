@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { tr } from '../lib/lang';
 import { countVolunteer } from '../lib/volunteerCount';
+import { usePageTitle } from '../lib/usePageTitle';
 import { useVolunteerLive, liveStatus, type VolunteerLive, type Slot } from '../lib/volunteerLive';
 import VolunteerThanksStrip from '../components/VolunteerThanksStrip';
 import OpportunityDrawer from '../components/OpportunityDrawer';
@@ -207,6 +208,7 @@ const VolunteerOpportunities: React.FC = () => {
   const [started, setStarted] = useState(false);   // the hero's "Start here" reveal
   const findRef = useRef<HTMLElement>(null);
   // anonymous counts for Dashboard → Volunteer projects: a visit, reaching the project list, opening a project
+  usePageTitle(tr("Volunteer from anywhere | Aaria's Blue Elephant", "Voluntariado desde cualquier lugar | Aaria's Blue Elephant"));
   useEffect(() => { countVolunteer('vol-page'); }, []);
   useEffect(() => {
     const el = findRef.current; if (!el || typeof IntersectionObserver === 'undefined') return;

@@ -3,6 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Award, Building2, Download, FileDown, ShieldCheck, User, ArrowLeft } from 'lucide-react';
 import { tr, isEs } from '../lib/lang';
 import { supabase } from '../lib/supabase';
+import { usePageTitle } from '../lib/usePageTitle';
 import { OPPORTUNITIES, byId } from '../data/volunteer';
 import { drawCertificate, jpegToPdf, certText, loadImage, CERT_W, CERT_H, type CertData, type CertLang } from '../lib/certificate';
 
@@ -22,6 +23,7 @@ const label = 'block text-xs font-bold text-slate-700 dark:text-slate-300';
 
 const VolunteerCertificate: React.FC = () => {
   const [params] = useSearchParams();
+  usePageTitle(tr("Volunteer certificate | Aaria's Blue Elephant", "Certificado de voluntariado | Aaria's Blue Elephant"));
   const loc = useLocation();
   const st = (loc.state || {}) as { name?: string; team?: string; hours?: number };
   const pre = byId(params.get('opp') || '');
