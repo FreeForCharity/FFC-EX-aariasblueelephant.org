@@ -4,7 +4,7 @@ import { Award, Building2, Download, FileDown, ShieldCheck, User, ArrowLeft } fr
 import { tr, isEs } from '../lib/lang';
 import { supabase } from '../lib/supabase';
 import { OPPORTUNITIES, byId } from '../data/volunteer';
-import { drawCertificate, jpegToPdf, loadImage, CERT_W, CERT_H, type CertData, type CertLang } from '../lib/certificate';
+import { drawCertificate, jpegToPdf, certText, loadImage, CERT_W, CERT_H, type CertData, type CertLang } from '../lib/certificate';
 
 /**
  * /volunteer/certificate — a volunteer certificate ("For me") or a team
@@ -33,7 +33,9 @@ const VolunteerCertificate: React.FC = () => {
   const [opp, setOpp] = useState(pre?.id || SEVERAL);
   const [hours, setHours] = useState<number>(st.hours || pre?.hours || (params.get('for') === 'team' ? 5 : 1));
   const [people, setPeople] = useState<number>(5);
-  const today = new Date().toISOString().slice(0, 10);
+  // local calendar date (toISOString is UTC, which is already tomorrow on a California evening)
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const [from, setFrom] = useState(today);
   const [to, setTo] = useState(today);
   const [namesText, setNamesText] = useState('');
@@ -57,7 +59,7 @@ const VolunteerCertificate: React.FC = () => {
     team: mode === 'me' ? company : group,
     project: projectTitle,
     several: opp === SEVERAL,
-    hours: Math.max(0.5, Math.min(mode === 'me' ? 500 : 20000, Number(hours) || 1)),
+    hours: Number(hours) || 0,
     people: Math.max(1, Math.min(5000, Number(people) || 1), mode === 'team' ? namesText.split('\n').filter(n => n.trim()).length : 0),
     date: dateText,
     names: mode === 'team' ? namesText.split('\n') : [],
@@ -65,7 +67,10 @@ const VolunteerCertificate: React.FC = () => {
 
   useEffect(() => { if (canvasRef.current) drawCertificate(canvasRef.current, data, logo); });
 
-  const ready = (mode === 'me' ? name : company).trim().length > 0;
+  const maxH = mode === 'me' ? 500 : 20000;
+  const hoursOk = Number.isFinite(Number(hours)) && Number(hours) >= 0.25 && Number(hours) <= maxH;
+  const peopleOk = mode === 'me' || (Number.isInteger(Number(people)) && Number(people) >= 1 && Number(people) <= 5000);
+  const ready = (mode === 'me' ? name : company).trim().length > 0 && hoursOk && peopleOk;
   const fileBase = `ABE-${mode === 'me' ? 'volunteer' : 'team'}-certificate`;
 
   const count = () => { supabase.rpc('record_game_play', { g: mode === 'me' ? 'cert-volunteer' : 'cert-team' }).then(() => {}, () => {}); }; // .then() is what sends it
@@ -78,7 +83,7 @@ const VolunteerCertificate: React.FC = () => {
 
   const downloadPdf = () => {
     const c = canvasRef.current; if (!c || !ready) return;
-    save(jpegToPdf(c.toDataURL('image/jpeg', 0.92), CERT_W, CERT_H), `${fileBase}.pdf`);
+    save(jpegToPdf(c.toDataURL('image/jpeg', 0.92), CERT_W, CERT_H, { ...certText(data), lang }), `${fileBase}.pdf`);
     count(); setDone('pdf');
   };
   const downloadPng = () => {
@@ -131,7 +136,7 @@ const VolunteerCertificate: React.FC = () => {
 
               <div className={`grid gap-3 ${mode === 'team' ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 {mode === 'team' && <label className={label}>{tr('Employees', 'Empleados')}<input type="number" min={1} max={5000} value={people} onChange={e => setPeople(Number(e.target.value))} className={field} /></label>}
-                <label className={label}>{mode === 'team' ? tr('Total hours', 'Horas totales') : tr('Hours', 'Horas')}<input type="number" min={0.5} step={0.5} max={20000} value={hours} onChange={e => setHours(Number(e.target.value))} className={field} /></label>
+                <label className={label}>{mode === 'team' ? tr('Total hours', 'Horas totales') : tr('Hours', 'Horas')}<input type="number" min={0.25} step={0.25} max={maxH} value={hours} aria-invalid={!hoursOk} onChange={e => setHours(Number(e.target.value))} className={field} /></label>
               </div>
 
               <div className={`grid gap-3 ${mode === 'team' ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -166,7 +171,9 @@ const VolunteerCertificate: React.FC = () => {
                 <Download className="h-4 w-4" aria-hidden="true" /> {tr('Image (PNG)', 'Imagen (PNG)')}
               </button>
             </div>
-            {!ready && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{mode === 'me' ? tr('Add your name to download.', 'Agrega tu nombre para descargar.') : tr('Add the company name to download.', 'Agrega el nombre de la empresa para descargar.')}</p>}
+            {!hoursOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr(`Hours must be between 0.25 and ${maxH.toLocaleString('en-US')}.`, `Las horas deben estar entre 0,25 y ${maxH.toLocaleString('es-US')}.`)}</p>}
+            {!peopleOk && <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert">{tr('Employees must be a whole number from 1 to 5,000.', 'Los empleados deben ser un número entero de 1 a 5.000.')}</p>}
+            {hoursOk && peopleOk && !ready && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{mode === 'me' ? tr('Add your name to download.', 'Agrega tu nombre para descargar.') : tr('Add the company name to download.', 'Agrega el nombre de la empresa para descargar.')}</p>}
             {done && <p className="mt-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400" role="status">{tr('Downloaded. Thank you for volunteering! 💙', '¡Descargado! Gracias por ser voluntario/a. 💙')}</p>}
 
             <p className="mt-5 flex gap-2 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-600 dark:border-slate-800 dark:text-slate-400">
