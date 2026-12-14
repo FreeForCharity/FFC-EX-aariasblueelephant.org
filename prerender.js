@@ -3,6 +3,7 @@ import express from 'express';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import fs from 'fs/promises';
+import { execFileSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,7 +35,10 @@ const routesToPrerender = [
     '/events',
     '/games',
     '/videos',
-    '/circle-of-friends'
+    '/circle-of-friends',
+    // volunteer catalog and certificate: shared on LinkedIn and with HR teams
+    '/volunteer/opportunities',
+    '/volunteer/certificate'
 ];
 
 const SITE = 'https://aariasblueelephant.org';
@@ -56,6 +60,14 @@ const previews = {
     },
     '/InclusionFestival/youngfounders': YOUNG,
     '/InclusionFestival/youngfounders/join': YOUNG,
+    '/volunteer/opportunities': {
+        title: "Volunteer from anywhere | Aaria's Blue Elephant",
+        description: 'Ready-made volunteer projects for neurodivergent kids and their families: many take 1 hour, from home, with no sign-up. Team projects and certificates for HR. 501(c)(3), EIN 39-4799956.',
+    },
+    '/volunteer/certificate': {
+        title: "Volunteer certificate | Aaria's Blue Elephant",
+        description: 'Download a volunteer certificate for yourself or your team (PDF or PNG, English or Spanish) after volunteering with Aaria\'s Blue Elephant.',
+    },
 };
 
 /** swap the site-wide preview tags for a page's own */
@@ -65,6 +77,7 @@ const withPreview = (html, route, p) => {
         html = html.replace(new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`), `$1${esc(value)}$2`);
     };
     const image = SITE + (p.image || '/og-image.jpg');
+    set('name', 'description', p.description);
     set('property', 'og:url', SITE + route);
     set('property', 'og:title', p.title);
     set('property', 'og:description', p.description);
@@ -81,6 +94,9 @@ const withPreview = (html, route, p) => {
 
 async function prerender() {
     console.log('Starting prerender process...');
+
+    // the plain app shell, read before '/' is prerendered over it
+    const shellHtml = await fs.readFile(path.resolve(distPath, 'index.html'), 'utf-8');
 
     // Start server
     const app = express();
@@ -133,6 +149,22 @@ async function prerender() {
                 await fs.writeFile(fullPath, html);
                 console.log(`Saved ${fullPath}`);
             }
+
+            // Volunteer project pages: the app shell with each project's own title and
+            // description, so search engines, AI assistants and link previews get a real
+            // page (200) instead of the 404 fallback. The app renders the project on load.
+            const projects = JSON.parse(execFileSync('npx', ['tsx', 'scripts/volunteer-routes.ts'], { cwd: __dirname, encoding: 'utf-8' }));
+            for (const pj of projects) {
+                const route = `/volunteer/opportunities/${pj.id}`;
+                const file = path.resolve(distPath, route.replace(/^\//, ''), 'index.html');
+                await fs.mkdir(path.dirname(file), { recursive: true });
+                await fs.writeFile(file, withPreview(shellHtml, route, pj));
+            }
+            const sitemapPath = path.resolve(distPath, 'sitemap.xml');
+            const sitemap = await fs.readFile(sitemapPath, 'utf-8');
+            const urls = projects.map(pj => `  <url><loc>${SITE}/volunteer/opportunities/${pj.id}/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`).join('\n');
+            await fs.writeFile(sitemapPath, sitemap.replace('</urlset>', `${urls}\n</urlset>`));
+            console.log(`Wrote ${projects.length} volunteer project pages and added them to sitemap.xml`);
 
             // Create 404.html from index.html for GH Pages fallback
             const indexHtml = await fs.readFile(path.resolve(distPath, 'index.html'), 'utf-8');
