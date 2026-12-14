@@ -28,6 +28,9 @@ const GOLD_SOFT = '#F5C542';
 const INK = '#1e293b';
 const MUTED = '#475569';
 
+/** Signs every certificate (AJ's OK, Dec 13, 2026). */
+const SIGNER = 'Liji Chalatil';
+
 const SERIF = 'Georgia, "Times New Roman", "Noto Serif", serif';
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
@@ -41,7 +44,7 @@ const T = {
     bodyMe: (h: string, p: string) => `in grateful recognition of ${h} of volunteer service on ${p}, helping build free, inclusive programs for neurodivergent kids and their families.`,
     bodyTeam: (n: number, h: string, p: string) => `in grateful recognition of ${n === 1 ? '1 employee' : `${n} employees`} who gave a total of ${h} of volunteer service on ${p}, helping build free, inclusive programs for neurodivergent kids and their families.`,
     volunteers: 'Volunteers',
-    signLabel: 'Volunteer Program',
+    signLabel: "Founder and Director, Aaria's Blue Elephant",
     dateLabel: 'Date',
     fine: (team: boolean) => `Hours as reported by the ${team ? 'team' : 'volunteer'}. Hours logged on Benevity or a company giving platform are confirmed there by ABE for work received or sessions run.`,
     foot: '501(c)(3) nonprofit · EIN 39-4799956 · aariasblueelephant.org',
@@ -56,7 +59,7 @@ const T = {
     bodyMe: (h: string, p: string) => `en agradecimiento por ${h} de servicio voluntario en ${p}, ayudando a construir programas gratuitos e inclusivos para niños neurodivergentes y sus familias.`,
     bodyTeam: (n: number, h: string, p: string) => `en agradecimiento a ${n === 1 ? '1 empleado/a' : `${n} empleados`} que dieron un total de ${h} de servicio voluntario en ${p}, ayudando a construir programas gratuitos e inclusivos para niños neurodivergentes y sus familias.`,
     volunteers: 'Voluntarios',
-    signLabel: 'Programa de Voluntariado',
+    signLabel: "Fundadora y Directora, Aaria's Blue Elephant",
     dateLabel: 'Fecha',
     fine: (team: boolean) => `Horas según lo informado por ${team ? 'el equipo' : 'la persona voluntaria'}. ABE confirma en Benevity o en la plataforma de la empresa las horas registradas por trabajo recibido o sesiones realizadas.`,
     foot: 'Organización sin fines de lucro 501(c)(3) · EIN 39-4799956 · aariasblueelephant.org',
@@ -171,7 +174,7 @@ export function drawCertificate(c: HTMLCanvasElement, d: CertData, logo: HTMLIma
   const by = 712;
   g.strokeStyle = '#94a3b8'; g.lineWidth = 1;
   g.beginPath(); g.moveTo(150, by); g.lineTo(400, by); g.moveTo(700, by); g.lineTo(950, by); g.stroke();
-  g.fillStyle = NAVY; g.font = `italic 700 24px ${SERIF}`; g.fillText("Aaria's Blue Elephant", 275, by - 12);
+  g.fillStyle = NAVY; g.font = `italic 700 26px ${SERIF}`; g.fillText(SIGNER, 275, by - 12);
   g.fillStyle = MUTED; g.font = `600 13px ${SANS}`; g.fillText(L.signLabel, 275, by + 22);
   g.fillStyle = INK; g.font = `600 20px ${SERIF}`; g.fillText(d.date, 825, by - 12);
   g.fillStyle = MUTED; g.font = `600 13px ${SANS}`; g.fillText(L.dateLabel, 825, by + 22);
@@ -205,7 +208,7 @@ export function certText(d: CertData): { title: string; lines: string[] } {
       "Aaria's Blue Elephant", title, L.presented, d.name.trim(), ...(d.team?.trim() ? [d.team.trim()] : []),
       team ? L.bodyTeam(Math.max(1, d.people || 1), hrs, proj) : L.bodyMe(hrs, proj),
       ...(names.length ? [`${L.volunteers}: ${names.join(', ')}`] : []),
-      `${L.dateLabel}: ${d.date}`, `Aaria's Blue Elephant · ${L.signLabel}`, L.fine(team), `${L.foot} · ${L.tagline}`,
+      `${L.dateLabel}: ${d.date}`, `${SIGNER}, ${L.signLabel}`, L.fine(team), `${L.foot} · ${L.tagline}`,
     ],
   };
 }
