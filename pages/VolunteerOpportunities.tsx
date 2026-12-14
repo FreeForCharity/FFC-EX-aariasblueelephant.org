@@ -272,10 +272,10 @@ const VolunteerOpportunities: React.FC = () => {
         {/* photo mosaic from our events: adults lightly frosted, children's faces heavily frosted (baked into the files) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <picture>
-            <source media="(max-width: 1023px)" srcSet="/volunteer-kit/hero-photos-m.webp" />
-            <img src="/volunteer-kit/hero-photos.webp" alt="" className="h-full w-full object-cover" />
+            <source media="(max-width: 1023px)" srcSet="/volunteer-kit/hero-photos-2-m.webp" />
+            <img src="/volunteer-kit/hero-photos-2.webp" alt="" className="h-full w-full object-cover" />
           </picture>
-          <div className="absolute inset-0 bg-[#06263a]/[0.55] lg:bg-transparent lg:[background:linear-gradient(90deg,rgba(6,38,58,0.78)_0%,rgba(6,38,58,0.58)_42%,rgba(6,38,58,0.22)_100%)]" />
+          <div className="absolute inset-0 bg-[#06263a]/[0.7] lg:bg-transparent lg:[background:linear-gradient(90deg,rgba(6,38,58,0.84)_0%,rgba(6,38,58,0.66)_42%,rgba(6,38,58,0.3)_100%)]" />
         </div>
         {/* slow-drifting colour mesh + fine grid */}
         <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
@@ -561,13 +561,13 @@ const VolunteerOpportunities: React.FC = () => {
           <H2 id="vo-find-h" kicker={tr('Find a project', 'Encuentra un proyecto')} title={tr('Pick your time and your area', 'Elige tu tiempo y tu área')} />
 
           <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4" role="group" aria-label={tr('How much time do you have?', '¿Cuánto tiempo tienes?')}>
-            {FORMATS.map(f => { const Icon = FORMAT_ICON[f.key]; const on = fmt === f.key; const none = fmtCount(f.key) === 0 && !on; return (
-              <button key={f.key} type="button" aria-pressed={on} disabled={none} onClick={() => { setFmt(on ? 'all' : f.key); setLimit(9); }}
+            {FORMATS.map(f => { const Icon = FORMAT_ICON[f.key]; const on = fmt === f.key; const none = fmtCount(f.key) === 0 && !on; const toTeams = none && f.key === 'full'; return (
+              <button key={f.key} type="button" aria-pressed={on} disabled={none && !toTeams} onClick={() => { if (toTeams) { scrollTo('vo-teams'); return; } setFmt(on ? 'all' : f.key); setLimit(9); }}
                 className={`flex items-center gap-3 rounded-xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50 ${on ? 'border-sky-500 bg-sky-50 dark:bg-sky-500/10' : 'border-slate-200 bg-white hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900'}`}>
                 <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${on ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
                 <span className="min-w-0">
                   <span className="block font-semibold text-slate-900 dark:text-white">{t(f.label)}</span>
-                  <span className="block text-xs text-slate-500 dark:text-slate-400">{t(f.length)} · {none ? tr('coming soon', 'próximamente') : tr(`${fmtCount(f.key)} open`, `${fmtCount(f.key)} abiertas`)}</span>
+                  <span className="block text-xs text-slate-500 dark:text-slate-400">{t(f.length)} · {toTeams ? tr('team days by request', 'días en equipo a pedido') : none ? tr('coming soon', 'próximamente') : tr(`${fmtCount(f.key)} open`, `${fmtCount(f.key)} abiertas`)}</span>
                 </span>
                 {on && <Check className="ml-auto h-5 w-5 shrink-0 text-sky-600" aria-hidden="true" />}
               </button>
@@ -601,7 +601,7 @@ const VolunteerOpportunities: React.FC = () => {
                     className={`-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${on ? 'border-sky-600 text-sky-700 dark:border-sky-400 dark:text-sky-300' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'}`}>
                     <Icon className="h-4 w-4" aria-hidden="true" />
                     {x ? t(x.label) : tr('Start here', 'Empieza aquí')}
-                    {x && <span className={`rounded-full px-1.5 text-xs font-medium ${(counts[x.key] || 0) === 0 ? 'bg-transparent text-slate-400 dark:text-slate-500' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}`}>{(counts[x.key] || 0) === 0 ? tr('soon', 'pronto') : counts[x.key]}</span>}
+                    {x && <span className={`rounded-full px-1.5 text-xs font-medium ${(counts[x.key] || 0) === 0 ? 'bg-transparent text-slate-400 dark:text-slate-500' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}`}>{(counts[x.key] || 0) === 0 ? (filtering ? '0' : tr('soon', 'pronto')) : counts[x.key]}</span>}
                   </button>
                 );
               })}
@@ -612,7 +612,7 @@ const VolunteerOpportunities: React.FC = () => {
             <p className="text-sm text-slate-600 dark:text-slate-400" aria-live="polite">
               {tab === 'start' && !filtering ? tr('One hour, no setup, no special skills:', 'Una hora, sin preparación, sin experiencia:')
                 : areaView ? t(trackOf(tab as Track).blurb)
-                : tr(`${visible.length} matches`, `${visible.length} resultados`)}
+                : tr(`${visible.length} ${visible.length === 1 ? "match" : "matches"}`, `${visible.length} ${visible.length === 1 ? "resultado" : "resultados"}`)}
               {openResults.length === 0 && results.length > 0 && (tab !== 'start' || filtering) && <span className="mt-1 block font-semibold text-amber-700 dark:text-amber-300">{tr('Nothing here is open yet. These are coming soon:', 'Aquí todavía no hay nada abierto. Estos vienen pronto:')}</span>}
             </p>
             {filtering && <button type="button" onClick={clear} className="text-sm font-semibold text-sky-700 hover:underline dark:text-sky-300">{tr('Clear filters', 'Quitar filtros')}</button>}
@@ -702,6 +702,7 @@ const VolunteerOpportunities: React.FC = () => {
                   <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t(f.label)}</dt>
                   <dd className="mt-1 text-sm font-medium text-slate-900 dark:text-white">
                     {f.href ? <a href={f.href} {...(f.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-700 dark:text-sky-300">{t(f.value)}</a> : t(f.value)}
+                  {f.note && <span className="mt-1 block text-xs font-normal text-slate-500 dark:text-slate-400">{t(f.note)}</span>}
                   </dd>
                 </div>
               ))}

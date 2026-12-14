@@ -17,6 +17,7 @@ export interface CertData {
   people?: number;     // team only
   date: string;        // already formatted for the certificate language
   names?: string[];    // team only, optional
+  ref?: string;        // short reference code printed on the certificate
 }
 
 export const CERT_W = 2200;
@@ -40,7 +41,7 @@ const T = {
     titleMe: 'Certificate of Volunteer Service',
     titleTeam: 'Certificate of Team Volunteer Service',
     presented: 'This certificate is proudly presented to',
-    hoursWord: (h: number) => (h === 1 ? '1 hour' : `${fmt(h)} hours`),
+    hoursWord: (h: number) => (h <= 0 ? '__ hours' : h === 1 ? '1 hour' : `${fmt(h)} hours`),
     bodyMe: (h: string, p: string) => `in grateful recognition of ${h} of volunteer service on ${p}, helping build free, inclusive programs for neurodivergent kids and their families.`,
     bodyTeam: (n: number, h: string, p: string) => `in grateful recognition of ${n === 1 ? '1 employee' : `${n} employees`} who gave a total of ${h} of volunteer service on ${p}, helping build free, inclusive programs for neurodivergent kids and their families.`,
     volunteers: 'Volunteers',
@@ -49,13 +50,14 @@ const T = {
     fine: (team: boolean) => `Hours as reported by the ${team ? 'team' : 'volunteer'}. Hours logged on Benevity or a company giving platform are confirmed there by ABE for work received or sessions run.`,
     foot: '501(c)(3) nonprofit · EIN 39-4799956 · aariasblueelephant.org',
     tagline: 'Building a New Inclusive World · Every Star Shines',
+    refLabel: 'Ref.',
   },
   es: {
     org: "AARIA'S BLUE ELEPHANT",
     titleMe: 'Certificado de Servicio Voluntario',
     titleTeam: 'Certificado de Servicio Voluntario en Equipo',
     presented: 'Este certificado se otorga con orgullo a',
-    hoursWord: (h: number) => (h === 1 ? '1 hora' : `${fmt(h)} horas`),
+    hoursWord: (h: number) => (h <= 0 ? '__ horas' : h === 1 ? '1 hora' : `${fmt(h)} horas`),
     bodyMe: (h: string, p: string) => `en agradecimiento por ${h} de servicio voluntario en ${p}, ayudando a construir programas gratuitos e inclusivos para niños neurodivergentes y sus familias.`,
     bodyTeam: (n: number, h: string, p: string) => `en agradecimiento a ${n === 1 ? '1 empleado/a' : `${n} empleados`} que dieron un total de ${h} de servicio voluntario en ${p}, ayudando a construir programas gratuitos e inclusivos para niños neurodivergentes y sus familias.`,
     volunteers: 'Voluntarios',
@@ -63,7 +65,8 @@ const T = {
     dateLabel: 'Fecha',
     fine: (team: boolean) => `Horas según lo informado por ${team ? 'el equipo' : 'la persona voluntaria'}. ABE confirma en Benevity o en la plataforma de la empresa las horas registradas por trabajo recibido o sesiones realizadas.`,
     foot: 'Organización sin fines de lucro 501(c)(3) · EIN 39-4799956 · aariasblueelephant.org',
-    tagline: 'Building a New Inclusive World · Every Star Shines',
+    tagline: 'Construyendo un Nuevo Mundo Inclusivo · Cada estrella brilla',
+    refLabel: 'Ref.',
   },
 };
 
@@ -150,7 +153,7 @@ export function drawCertificate(c: HTMLCanvasElement, d: CertData, logo: HTMLIma
 
   // body
   const hrs = L.hoursWord(d.hours);
-  const proj = d.several ? d.project : `“${d.project}”`;
+  const proj = !d.project ? '…' : d.several ? d.project : `“${d.project}”`;
   const body = team ? L.bodyTeam(Math.max(1, d.people || 1), hrs, proj) : L.bodyMe(hrs, proj);
   g.fillStyle = INK; g.font = `${compact ? 18 : 20}px ${SERIF}`;
   const lines = wrap(g, body, compact ? 820 : 760);
@@ -167,7 +170,7 @@ export function drawCertificate(c: HTMLCanvasElement, d: CertData, logo: HTMLIma
     const per = Math.ceil(names.length / cols); const colW = cols >= 4 ? 190 : 210;
     g.fillStyle = INK; g.font = `${fs}px ${SANS}`;
     const x0 = 550 - ((cols - 1) * colW) / 2;
-    names.forEach((n, i) => { const cx = x0 + Math.floor(i / per) * colW; const cy = y + (i % per) * lh; let t = n; while (g.measureText(t).width > colW - 14 && t.length > 3) t = t.slice(0, -2) + '…'; g.fillText(t, cx, cy); });
+    names.forEach((n, i) => { const cx = x0 + Math.floor(i / per) * colW; const cy = y + (i % per) * lh; let f = fs; g.font = `${f}px ${SANS}`; while (g.measureText(n).width > colW - 10 && f > 8.5) { f -= 0.5; g.font = `${f}px ${SANS}`; } let t = n; while (g.measureText(t).width > colW - 10 && t.length > 3) t = t.slice(0, -2) + '…'; g.fillText(t, cx, cy); });
   }
 
   // signature, seal, date
@@ -189,8 +192,10 @@ export function drawCertificate(c: HTMLCanvasElement, d: CertData, logo: HTMLIma
   else star(g, sx, sy, 28, '#fff');
 
   // fine print + footer
-  g.fillStyle = '#64748b'; g.font = `12px ${SANS}`;
-  wrap(g, L.fine(team), 940).forEach((ln, i) => g.fillText(ln, 550, 758 + i * 15));
+  g.fillStyle = '#475569'; g.font = `13.5px ${SANS}`;
+  const fineLines = wrap(g, L.fine(team), 960);
+  fineLines.forEach((ln, i) => g.fillText(ln, 550, 756 + i * 16));
+  if (d.ref) { g.fillStyle = MUTED; g.font = `600 12px ${SANS}`; g.textAlign = 'right'; g.fillText(`${L.refLabel} ${d.ref}`, 1040, 74); g.textAlign = 'center'; }
   g.fillStyle = NAVY; g.font = `600 13px ${SANS}`; g.fillText(`${L.foot}  ·  ${L.tagline}`, 550, 796);
   g.restore();
 }
@@ -208,7 +213,7 @@ export function certText(d: CertData): { title: string; lines: string[] } {
       "Aaria's Blue Elephant", title, L.presented, d.name.trim(), ...(d.team?.trim() ? [d.team.trim()] : []),
       team ? L.bodyTeam(Math.max(1, d.people || 1), hrs, proj) : L.bodyMe(hrs, proj),
       ...(names.length ? [`${L.volunteers}: ${names.join(', ')}`] : []),
-      `${L.dateLabel}: ${d.date}`, `${SIGNER}, ${L.signLabel}`, L.fine(team), `${L.foot} · ${L.tagline}`,
+      `${L.dateLabel}: ${d.date}`, `${SIGNER}, ${L.signLabel}`, ...(d.ref ? [`${L.refLabel} ${d.ref}`] : []), L.fine(team), `${L.foot} · ${L.tagline}`,
     ],
   };
 }
