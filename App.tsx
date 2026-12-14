@@ -9,7 +9,8 @@ import React, { Suspense, lazy } from 'react';
  */
 const RELOAD_FLAG = 'abe.chunkReload';
 function lazyReload<T extends React.ComponentType<any>>(load: () => Promise<{ default: T }>) {
-  return lazy(() => load().then(m => { sessionStorage.removeItem(RELOAD_FLAG); return m; }, err => {
+  // a failed preload rejects here too, so this is the only handler; clear the guard only after a real module arrives
+  return lazy(() => load().then(m => { if (m && m.default) sessionStorage.removeItem(RELOAD_FLAG); return m; }, err => {
     if (!sessionStorage.getItem(RELOAD_FLAG)) {
       sessionStorage.setItem(RELOAD_FLAG, '1');
       window.location.reload();
@@ -18,11 +19,7 @@ function lazyReload<T extends React.ComponentType<any>>(load: () => Promise<{ de
     throw err;
   }));
 }
-if (typeof window !== 'undefined') {
-  window.addEventListener('vite:preloadError', e => {
-    if (!sessionStorage.getItem(RELOAD_FLAG)) { sessionStorage.setItem(RELOAD_FLAG, '1'); e.preventDefault(); window.location.reload(); }
-  });
-}
+
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
