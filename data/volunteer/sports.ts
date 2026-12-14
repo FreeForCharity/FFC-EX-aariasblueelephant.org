@@ -39,8 +39,8 @@ export const SPORTS: Opportunity[] = [
     kidFacing: true,
     bundle: BASKETBALL,
     why: [
-      'Basketball is the first sport of ABE\'s 2027 Special Olympics Northern California practices (Jan–Mar). Clear, calm cues help children know exactly what to do next.',
-      'El básquetbol es el primer deporte de las prácticas de Special Olympics Northern California de ABE en 2027 (ene–mar). Frases claras y tranquilas ayudan a cada niño a saber qué hacer.',
+      'Basketball is the first sport of ABE\'s 2027 Special Olympics Northern California practices, starting in February. Clear, calm cues help children know exactly what to do next.',
+      'El básquetbol es el primer deporte de las prácticas de Special Olympics Northern California de ABE en 2027, que empiezan en febrero. Frases claras y tranquilas ayudan a cada niño a saber qué hacer.',
     ],
     build: [
       'A sheet of 12 cues for the dribble and pass stations. Columns: ID, station, EN cue (8 words or fewer), ES cue, picture idea, sensory note.',

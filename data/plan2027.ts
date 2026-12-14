@@ -76,12 +76,12 @@ export const PROGRAMS: PlanProgram[] = [
   {
     key: 'special-olympics', group: 'sports', emoji: '🏅',
     title: ['Junior Athlete Division', 'División de Atletas Juveniles'],
-    when: ['January – December', 'Enero – diciembre'],
-    months: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+    when: ['February – December', 'Febrero – diciembre'],
+    months: [2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
     blurb: ['Four sport seasons, one team. Every athlete plays, every practice is free.',
             'Cuatro temporadas, un solo equipo. Cada atleta juega y cada práctica es gratis.'],
     seasons: [
-      { emoji: '🏀', name: ['Basketball (indoor)', 'Básquetbol (bajo techo)'], when: ['Jan – Mar', 'Ene – mar'], months: [1, 2, 3] },
+      { emoji: '🏀', name: ['Basketball (indoor)', 'Básquetbol (bajo techo)'], when: ['Starts Feb', 'Desde feb'], months: [2, 3] }, // starts Feb 17 so it doesn't overlap MHHS basketball (AJ, Dec 14)
       { emoji: '🏃', name: ['Track & Field', 'Atletismo'], when: ['Mar – Jun', 'Mar – jun'], months: [3, 4, 5, 6] },
       { emoji: '🥎', name: ['Softball', 'Sóftbol'], when: ['Aug – Oct', 'Ago – oct'], months: [8, 9, 10] },
       { emoji: '⚽', name: ['Soccer', 'Fútbol'], when: ['Oct – Dec', 'Oct – dic'], months: [10, 11, 12] },
