@@ -162,7 +162,7 @@ export const ADOPT: { title: L; body: L; gets: L[]; gives: L[]; limits: L[]; exa
   body: ['A director or team lead adopts one ABE program for a season. The team volunteers on it regularly, and we keep them close to the results.',
          'Un director o líder de equipo adopta un programa de ABE durante una temporada. El equipo colabora con él de forma regular y nosotros los mantenemos cerca de los resultados.'],
   examples: [
-    ['Basketball Stars game squad (Jan–Mar season)', 'Equipo del juego Basketball Stars (temporada ene–mar)'],
+    ['Basketball Stars game squad (season starts in February)', 'Equipo del juego Basketball Stars (la temporada empieza en febrero)'],
     ['Track & field or soccer game squad', 'Equipo del juego de atletismo o de fútbol'],
     ['Grants team for the year', 'Equipo de subvenciones del año'],
     ['HERO sensory kit drive', 'Campaña de kits sensoriales HERO'],

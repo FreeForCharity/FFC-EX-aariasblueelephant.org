@@ -1,5 +1,5 @@
 /**
- * Special Olympics training support (2027 junior athletes: basketball Jan–Mar,
+ * Special Olympics training support (2027 junior athletes: basketball from Feb 17,
  * track & field Mar–Jun, softball Aug–Oct, soccer Oct–Dec; Wednesdays and
  * Saturdays; capped at 30 athletes by venue size). Planning and materials are
  * remote; practice-day help is in person with a background check.
