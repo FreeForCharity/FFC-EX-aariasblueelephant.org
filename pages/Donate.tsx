@@ -15,7 +15,7 @@ const Donate: React.FC = () => {
         <p className="text-xl text-slate-600 dark:text-slate-300">
           {tr(
             'Your contribution directly funds inclusive events and resources for neurodivergent kids and their families across California.',
-            'Tu contribución financia directamente eventos y recursos inclusivos para niños neurodivergentes y sus familias en todo California.'
+            'Tu contribución financia directamente eventos y recursos inclusivos para niños neurodivergentes y sus familias en toda California.'
           )}
         </p>
         <a href="#match" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 underline decoration-sky-300 underline-offset-4 hover:decoration-sky-700 dark:text-sky-300">

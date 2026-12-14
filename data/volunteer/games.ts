@@ -24,35 +24,35 @@ export const GAMES: Opportunity[] = [
       'Cada juego que usa un niño debe ser claro, tranquilo y amable. Ojos nuevos encuentran lo que nuestro equipo pequeño no ve, y cualquiera de nuestros 14 juegos se puede revisar una y otra vez.',
     ],
     build: [
-      'Play one of our 14 games for about 20 minutes, score it 1–3 on seven headings, log any bugs, and write your top 3 recommendations in the review sheet ABE shares with you. Repeat with another game any time.',
-      'Juega uno de nuestros 14 juegos unos 20 minutos, califícalo de 1 a 3 en siete apartados, anota los errores y escribe tus 3 mejores recomendaciones en la hoja de revisión que ABE comparte contigo. Repite con otro juego cuando quieras.',
+      'Play one of our 14 games for about 20 minutes, score it 1–3 on six headings, log any bugs, and write your top 3 recommendations in the review sheet you download from this page. Repeat with another game any time.',
+      'Juega uno de nuestros 14 juegos unos 20 minutos, califícalo de 1 a 3 en seis apartados, anota los errores y escribe tus 3 mejores recomendaciones en la hoja de revisión que descargas de esta página. Repite con otro juego cuando quieras.',
     ],
     reference: [
       { label: ['Our games (pick one to review)', 'Nuestros juegos (elige uno para revisar)'], url: '/games?from=volunteer' },
       { label: ['The writing rules every game follows (header of the file)', 'Las reglas de redacción que sigue cada juego (encabezado del archivo)'], url: 'public/softball/content.js' },
     ],
     provided: [
-      ['The game review sheet (Google Sheets) with the 7 headings, 1–3 scores, bug rows and a top-3 box', 'La hoja de revisión del juego (Google Sheets) con los 7 apartados, calificaciones de 1 a 3, filas para errores y un cuadro de las 3 mejores recomendaciones'],
+      ['The game review sheet (Excel; it also opens in Google Sheets) with 6 scored headings, bug rows and a top-3 box', 'La hoja de revisión del juego (Excel; también se abre en Google Sheets) con 6 apartados para calificar, filas para errores y un cuadro de las 3 mejores recomendaciones'],
       ['A list of the 14 games with what each one teaches', 'Una lista de los 14 juegos con lo que enseña cada uno'],
       ['A reviewer at ABE who reads your sheet and applies what fits', 'Una persona de ABE que lee tu hoja y aplica lo que corresponda'],
     ],
     steps: [
-      { min: 5, text: ['Pick one game from the games page (ABE will tell you if a game is already being reviewed). Open the review sheet and copy it for your game.', 'Elige un juego de la página de juegos (ABE te avisa si ya lo están revisando). Abre la hoja de revisión y haz una copia para tu juego.'] },
+      { min: 5, text: ['Pick one game from the games page (ABE will tell you if a game is already being reviewed). Download the review sheet from this page.', 'Elige un juego de la página de juegos (ABE te avisa si ya lo están revisando). Descarga la hoja de revisión de esta página.'] },
       { min: 20, text: ['Play for 20 minutes, first in English and then a few minutes in Spanish. Keep the sheet open beside you and jot notes under each heading as you go. Checklist: Clear (does a child know what to do in 10 seconds?), Calm (no flashing, sudden loud sounds or timers; can sound be turned down?), Kind (never says a child did wrong; no failure screens), Words (short, literal, matches in English and Spanish), Reach (works by touch and keyboard; big tap targets; works on a Chromebook/phone), Fun (would a 6–12-year-old want another go?), Bugs (steps, device, screenshot).', 'Juega 20 minutos, primero en inglés y luego unos minutos en español. Ten la hoja abierta al lado y anota algo bajo cada apartado mientras juegas. Lista: Claro (¿un niño sabe qué hacer en 10 segundos?), Tranquilo (sin destellos, sonidos fuertes repentinos ni cronómetros; ¿se puede bajar el sonido?), Amable (nunca dice que un niño se equivocó; sin pantallas de fracaso), Palabras (cortas, literales y que coinciden en inglés y español), Alcance (funciona con toque y teclado; botones grandes; funciona en Chromebook y teléfono), Diversión (¿un niño de 6 a 12 años querría jugar otra vez?), Errores (pasos, dispositivo, captura de pantalla).'] },
       { min: 10, text: ['Give each heading a score from 1 to 3 (1 = needs work, 2 = good, 3 = great) and a one-line reason: Clear, Calm, Kind, Words, Reach, Fun.', 'Dale a cada apartado una calificación de 1 a 3 (1 = hay que mejorar, 2 = bien, 3 = excelente) y una razón en una línea: Claro, Tranquilo, Amable, Palabras, Alcance, Diversión.'] },
       { min: 5, text: ['Under Bugs, add one row per problem: the steps to see it, your device and browser, and a screenshot (no children in it).', 'En Errores, agrega una fila por problema: los pasos para verlo, tu dispositivo y navegador, y una captura de pantalla (sin niños).'] },
-      { min: 5, text: ['Write your top 3 recommendations, most important first. Each one says what to change and why. Share the sheet with ABE using the link in the template.', 'Escribe tus 3 mejores recomendaciones, la más importante primero. Cada una dice qué cambiar y por qué. Comparte la hoja con ABE con el enlace de la plantilla.'] },
+      { min: 5, text: ['Write your top 3 recommendations, most important first. Each one says what to change and why. Email the sheet to info@aariasblueelephant.org with "G01" in the subject.', 'Escribe tus 3 mejores recomendaciones, la más importante primero. Cada una dice qué cambiar y por qué. Envía la hoja a info@aariasblueelephant.org con "G01" en el asunto.'] },
     ],
     deliverable: [
-      'The completed game review sheet: a 1–3 score for each of the 7 headings, your bug rows, and the top 3 recommendations, shared with ABE through the template link.',
-      'La hoja de revisión completa: una calificación de 1 a 3 para cada uno de los 7 apartados, tus filas de errores y las 3 mejores recomendaciones, compartida con ABE por el enlace de la plantilla.',
+      'The completed game review sheet: a 1–3 score for each of the 6 headings, your bug rows, and the top 3 recommendations, emailed to info@aariasblueelephant.org with "G01" in the subject.',
+      'La hoja de revisión completa: una calificación de 1 a 3 para cada uno de los 6 apartados, tus filas de errores y las 3 mejores recomendaciones, enviada a info@aariasblueelephant.org con "G01" en el asunto.',
     ],
     done: [
       ['You played one full game for about 20 minutes, with some time in Spanish.', 'Jugaste un juego completo unos 20 minutos, con un rato en español.'],
-      ['All 7 headings (Clear, Calm, Kind, Words, Reach, Fun, Bugs) have a 1–3 score or bug list and a one-line reason.', 'Los 7 apartados (Claro, Tranquilo, Amable, Palabras, Alcance, Diversión, Errores) tienen una calificación de 1 a 3 o una lista de errores, y una razón en una línea.'],
+      ['All 6 headings (Clear, Calm, Kind, Words, Reach, Fun) have a 1–3 score and a one-line reason, and any bugs are listed under Bugs.', 'Los 6 apartados (Claro, Tranquilo, Amable, Palabras, Alcance, Diversión) tienen una calificación de 1 a 3 y una razón en una línea, y los errores están en Errores.'],
       ['Every bug has steps, a device and a screenshot with no children in it.', 'Cada error tiene pasos, dispositivo y una captura de pantalla sin niños.'],
       ['The top 3 recommendations are ranked and each says what to change and why.', 'Las 3 mejores recomendaciones están ordenadas y cada una dice qué cambiar y por qué.'],
-      ['The sheet is shared with ABE. You did not contact anyone else or ask any family to play.', 'La hoja está compartida con ABE. No contactaste a nadie más ni pediste a ninguna familia que jugara.'],
+      ['The sheet is emailed to ABE. You did not contact anyone else or ask any family to play.', 'La hoja está enviada a ABE. No contactaste a nadie más ni pediste a ninguna familia que jugara.'],
     ],
     next: ['G06', 'G07'],
   },
@@ -98,7 +98,7 @@ export const GAMES: Opportunity[] = [
       { min: 45, text: ['Describe exactly 3 screens: what is on each, what a child taps, and what happens next. Add a quick sketch or box drawing for each.', 'Describe exactamente 3 pantallas: qué hay en cada una, qué toca el niño y qué pasa después. Agrega un boceto rápido o un dibujo con cajas de cada una.'] },
       { min: 40, text: ['Write the Words list: every word a child will see or hear, in English and Spanish, short and literal, saying what TO do.', 'Escribe la Lista de palabras: cada palabra que un niño verá u oirá, en inglés y español, cortas y literales, diciendo qué HACER.'] },
       { min: 25, text: ['Write What it must never do (for example no timers that pressure, no failure screens, never says a child did wrong). Run the review checklist (Clear, Calm, Kind, Words, Reach, Fun) on your own plan and fix what scores 1.', 'Escribe Lo que nunca debe hacer (por ejemplo: sin cronómetros que presionen, sin pantallas de fracaso, nunca dice que un niño se equivocó). Aplica la lista de revisión (Claro, Tranquilo, Amable, Palabras, Alcance, Diversión) a tu propio plan y corrige lo que quede en 1.'] },
-      { min: 10, text: ['Share the plan with ABE through the template link.', 'Comparte el plan con ABE por el enlace de la plantilla.'] },
+      { min: 10, text: ['Email the plan to info@aariasblueelephant.org with the project code in the subject.', 'Envía el plan a info@aariasblueelephant.org con el código del proyecto en el asunto.'] },
     ],
     deliverable: [
       'A one-page game plan in the Google Docs template ABE shares, with all six sections filled in.',
@@ -152,7 +152,7 @@ export const GAMES: Opportunity[] = [
       { min: 90, text: ['Draw the frames in the template using simple shapes and placeholder pictures (no photos of children). Put the English and Spanish words on each frame exactly as from the plan.', 'Dibuja los cuadros en la plantilla con formas sencillas e imágenes provisionales (sin fotos de niños). Pon en cada cuadro las palabras en inglés y español tal como están en el plan.'] },
       { min: 40, text: ['Add notes under each frame: what is on screen, what a child taps, what happens next, and any sound.', 'Agrega notas bajo cada cuadro: qué hay en pantalla, qué toca el niño, qué pasa después y si hay sonido.'] },
       { min: 25, text: ['Run the review checklist (Clear, Calm, Kind, Words, Reach, Fun) on your storyboard and fix any frame that scores 1.', 'Aplica la lista de revisión (Claro, Tranquilo, Amable, Palabras, Alcance, Diversión) a tu guion gráfico y corrige cualquier cuadro que quede en 1.'] },
-      { min: 15, text: ['Share the storyboard with ABE through the template link.', 'Comparte el guion gráfico con ABE por el enlace de la plantilla.'] },
+      { min: 15, text: ['Email the storyboard to info@aariasblueelephant.org with the project code in the subject.', 'Envía el guion gráfico a info@aariasblueelephant.org con el código del proyecto en el asunto.'] },
     ],
     deliverable: [
       'A storyboard of 8–12 frames with notes under each frame, in the Slides or Figma template ABE shares.',
@@ -209,8 +209,8 @@ export const GAMES: Opportunity[] = [
       { min: 5, text: ['Read every Spanish word aloud. Use warm, neutral Latin American Spanish that sounds natural, not word for word. Share the sheet with ABE.', 'Lee en voz alta cada palabra en español. Usa un español latinoamericano cálido y neutro que suene natural, no palabra por palabra. Comparte la hoja con ABE.'] },
     ],
     deliverable: [
-      'The completed word-list sheet with 40 rows, shared with ABE through the template link.',
-      'La hoja de lista de palabras completa con 40 filas, compartida con ABE por el enlace de la plantilla.',
+      'The completed word-list sheet with 40 rows, emailed to info@aariasblueelephant.org with the project code in the subject.',
+      'La hoja de lista de palabras completa con 40 filas, enviada a info@aariasblueelephant.org con el código del proyecto en el asunto.',
     ],
     done: [
       ['The sheet has exactly 40 rows, each with a group, English, Español and a picture idea.', 'La hoja tiene exactamente 40 filas, cada una con grupo, English, Español y una idea de imagen.'],
@@ -315,8 +315,8 @@ export const GAMES: Opportunity[] = [
       { min: 5, text: ['Mark the worst bug and add one line about which device felt best. Share the sheet with ABE.', 'Marca el error más grave y agrega una línea sobre qué dispositivo se sintió mejor. Comparte la hoja con ABE.'] },
     ],
     deliverable: [
-      'The completed device test sheet with one row per problem, shared with ABE through the template link.',
-      'La hoja de pruebas por dispositivo completa, con una fila por problema, compartida con ABE por el enlace de la plantilla.',
+      'The completed device test sheet with one row per problem, emailed to info@aariasblueelephant.org with the project code in the subject.',
+      'La hoja de pruebas por dispositivo completa, con una fila por problema, enviada a info@aariasblueelephant.org con el código del proyecto en el asunto.',
     ],
     done: [
       ['You played 2 games on 2 devices: a phone and a Chromebook or laptop.', 'Jugaste 2 juegos en 2 dispositivos: un teléfono y un Chromebook o laptop.'],
@@ -367,8 +367,8 @@ export const GAMES: Opportunity[] = [
       { min: 5, text: ['Check that your suggestions are short and literal and keep the same gender and number as the nouns. Share the sheet with ABE.', 'Revisa que tus sugerencias sean cortas y literales y que mantengan el género y el número de los sustantivos. Comparte la hoja con ABE.'] },
     ],
     deliverable: [
-      'The Spanish review sheet with a row for each fix (line, current, suggested, why), shared with ABE through the template link.',
-      'La hoja de revisión de español con una fila por corrección (línea, actual, sugerido, por qué), compartida con ABE por el enlace de la plantilla.',
+      'The Spanish review sheet with a row for each fix (line, current, suggested, why), emailed to info@aariasblueelephant.org with the project code in the subject.',
+      'La hoja de revisión de español con una fila por corrección (línea, actual, sugerido, por qué), enviada a info@aariasblueelephant.org con el código del proyecto en el asunto.',
     ],
     done: [
       ['You are a native Spanish speaker and said which country’s Spanish you speak.', 'Eres hablante nativo de español y dijiste de qué país es tu español.'],
@@ -638,11 +638,11 @@ export const GAMES: Opportunity[] = [
       { min: 70, text: ['Make each slide: one big icon or illustration (no photos of children) and one short sentence under it, written to say what TO do or what will happen. Example: "We walk to the table."', 'Haz cada diapositiva: un ícono o ilustración grande (sin fotos de niños) y una frase corta debajo, escrita para decir qué HACER o qué va a pasar. Ejemplo: "Caminamos a la mesa."'] },
       { min: 45, text: ['Write the Spanish line for each slide in warm, natural Spanish. Include a "quiet space" step and a "you can take a break" slide.', 'Escribe la línea en español de cada diapositiva en un español cálido y natural. Incluye un paso de "espacio tranquilo" y una diapositiva de "puedes tomar un descanso".'] },
       { min: 30, text: ['Run the review checklist (Clear, Calm, Kind, Words, Reach, Fun) on your preview. Fix anything unclear or pressuring, and do not promise anything the fact sheet does not say.', 'Aplica la lista de revisión (Claro, Tranquilo, Amable, Palabras, Alcance, Diversión) a tu vista previa. Corrige lo que no sea claro o presione, y no prometas nada que no diga la hoja de datos.'] },
-      { min: 20, text: ['Add a source and licence for every icon or image, then share the deck with ABE through the template link.', 'Agrega fuente y licencia de cada ícono o imagen y comparte la presentación con ABE por el enlace de la plantilla.'] },
+      { min: 20, text: ['Add a source and licence for every icon or image, then email the deck to info@aariasblueelephant.org with the project code in the subject.', 'Agrega fuente y licencia de cada ícono o imagen y envía la presentación a info@aariasblueelephant.org con el código del proyecto en el asunto.'] },
     ],
     deliverable: [
-      'A deck of 8–10 slides, each with one picture and one short line in English and Spanish, plus a licence log, shared with ABE through the template link.',
-      'Una presentación de 8 a 10 diapositivas, cada una con una imagen y una línea corta en inglés y español, más un registro de licencias, compartida con ABE por el enlace de la plantilla.',
+      'A deck of 8–10 slides, each with one picture and one short line in English and Spanish, plus a licence log, emailed to info@aariasblueelephant.org with the project code in the subject.',
+      'Una presentación de 8 a 10 diapositivas, cada una con una imagen y una línea corta en inglés y español, más un registro de licencias, enviada a info@aariasblueelephant.org con el código del proyecto en el asunto.',
     ],
     done: [
       ['The preview has 8–10 steps in the order they will really happen.', 'La vista previa tiene de 8 a 10 pasos en el orden en que realmente ocurrirán.'],

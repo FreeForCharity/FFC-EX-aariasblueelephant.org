@@ -3,6 +3,7 @@ import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-mo
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ResilientImage from '../ResilientImage';
+import { tr } from '../../lib/lang';
 
 
 export interface Card {
@@ -135,16 +136,20 @@ export default function CardStack({
       {cards.length > 1 && (
         <>
             <button 
+                type="button"
+                aria-label={tr('Previous slide', 'Diapositiva anterior')}
                 onClick={(e) => { e.preventDefault(); moveToStart(); }}
                 className="absolute left-4 z-40 p-2 rounded-full bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-lg border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-all text-sky-600 group-hover:scale-110"
             >
-                <ChevronLeft size={20} />
+                <ChevronLeft size={20} aria-hidden="true" />
             </button>
             <button 
+                type="button"
+                aria-label={tr('Next slide', 'Diapositiva siguiente')}
                 onClick={(e) => { e.preventDefault(); moveToEnd(); }}
                 className="absolute right-4 z-40 p-2 rounded-full bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-lg border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-all text-sky-600 group-hover:scale-110"
             >
-                <ChevronRight size={20} />
+                <ChevronRight size={20} aria-hidden="true" />
             </button>
         </>
       )}

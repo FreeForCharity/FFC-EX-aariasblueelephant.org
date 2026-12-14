@@ -66,6 +66,10 @@ const imagesToPreload = [
 const MEDIA_OVERRIDES: [string, string][] = [
     ['AP1GczNIF_qXwSgfkNzeYXBianFJ0Q', '/track-record/mhmatters-2026-11-17-p18.jpg'],
 ];
+// Alt text for known Track Record images (by the local file or URL fragment); others get a numbered fallback.
+const MEDIA_ALT: [string, [string, string]][] = [
+    ['/track-record/mhmatters-2026-11-17-p18.jpg', ['Mountain House Matters, Nov 17, 2026: "Aaria\u2019s Blue Elephant hosts first Inclusion Festival"', 'Mountain House Matters, 17 de nov. de 2026: "Aaria\u2019s Blue Elephant organiza su primer Festival de Inclusión"']],
+];
 
 // Track initial app load to allow animations on refresh but skip on internal navigation
 // Track initial app load to allow random initialization on refresh but skip on internal navigation
@@ -122,6 +126,7 @@ const Home: React.FC = () => {
     const allEvents = (carouselMode === 'media' && albumImages.length > 0)
         ? albumImages.map((img, i) => ({
             id: `media-${i}`,
+            altText: (() => { const k = MEDIA_ALT.find(([f]) => img.includes(f)); return k ? tr(k[1][0], k[1][1]) : tr(`Our track record: press and community photo ${i + 1} of ${albumImages.length}`, `Nuestra trayectoria: foto de prensa y comunidad ${i + 1} de ${albumImages.length}`); })(),
             title: tr('Media Outreach', 'Alcance en medios'),
             date: tr('Community Highlight', 'Destacado comunitario'),
             image: img,
@@ -202,11 +207,11 @@ const Home: React.FC = () => {
                                         {tr('Join Now', 'Únete Ahora')} <Users className="h-5 w-5" />
                                     </button>
                                 </Link>
-                                <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="w-full sm:flex-1">
+                                <Link to="/donate" className="w-full sm:flex-1">
                                     <button className="w-full bg-white dark:bg-slate-800 border-2 border-sky-600 dark:border-slate-700 text-sky-600 dark:text-white font-bold py-3.5 sm:py-4 px-4 sm:px-6 rounded-full transition-all flex items-center justify-center gap-2 shadow-sm hover:bg-sky-50 dark:hover:bg-slate-700 hover:-translate-y-1 active:scale-95 text-base sm:text-lg whitespace-nowrap uppercase tracking-widest">
                                         {tr('Donate', 'Donar')} <HeartPulse className="h-5 w-5 text-sky-600" />
                                     </button>
-                                </a>
+                                </Link>
                             </div>
 
                             {/* Social Proof */}
@@ -268,7 +273,7 @@ const Home: React.FC = () => {
                                         allEvents.map((evt) => ({
                                             id: evt.id,
                                             src: evt.image || DEFAULT_EVENT_IMAGE,
-                                            alt: evt.title || tr('Event', 'Evento'),
+                                            alt: (evt as { altText?: string }).altText || evt.title || tr('Event', 'Evento'),
                                             title: evt.title,
                                             description: `${(evt as any).isRealEvent ? ((evt as any).ongoing ? tr('Ongoing: ', 'En curso: ') : tr('Upcoming: ', 'Próximo: ')) : ''}${(evt as any).isRealEvent ? evt.date : formatShortDateLocal(evt.date)}`,
                                             isRealEvent: (evt as any).isRealEvent,
@@ -466,11 +471,11 @@ const Home: React.FC = () => {
                     </p>
 
                         <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-6">
-                            <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                            <Link to="/donate" className="w-full sm:w-auto">
                                 <button id="donate-button" className="bg-sky-500 hover:bg-sky-400 text-white font-bold py-4 px-10 rounded uppercase tracking-widest text-sm shadow-xl transition-transform hover:-translate-y-1 w-full flex items-center justify-center gap-2">
                                     {tr('Donate', 'Donar')} <HeartPulse className="h-4 w-4" />
                                 </button>
-                            </a>
+                            </Link>
                             <Link to="/signup" className="w-full sm:w-auto">
                                 <button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-sky-900 font-bold py-4 px-10 rounded uppercase tracking-widest text-sm transition-colors w-full">
                                     {tr('Get Started', 'Comenzar')}
