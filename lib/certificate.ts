@@ -248,8 +248,8 @@ export function jpegToPdf(jpegDataUrl: string, pxW: number, pxH: number, text?: 
   push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
   push(img); push('\nendstream\nendobj\n');
   // the picture, then the same words as invisible text (render mode 3) so the PDF can be read aloud, searched and copied
-  // Wrap to the page width and keep every row on the page: assume a wide 0.75 em per character
-  // (conservative for Helvetica), split any word that is still too long, and shrink the size and
+  // Wrap to the page width and keep every row on the page: assume 1.02 em per character
+  // (a true upper bound for Helvetica: its widest glyph, @, is 1.015 em), split any word that is still too long, and shrink the size and
   // leading until all rows fit between y=560 and the bottom margin. Nothing is dropped.
   // Each row carries /ActualText in UTF-16 so names outside WinAnsi (王伟, Łukasz) read and copy correctly.
   const wrapAll = (maxc: number) => {
@@ -264,8 +264,8 @@ export function jpegToPdf(jpegDataUrl: string, pxW: number, pxH: number, text?: 
     }
     return out;
   };
-  let fs = 9, rows = wrapAll(Math.floor(672 / (fs * 0.75)));
-  while (rows.length * fs * 1.25 > 520 && fs > 2) { fs -= 0.5; rows = wrapAll(Math.floor(672 / (fs * 0.75))); }
+  let fs = 9, rows = wrapAll(Math.floor(672 / (fs * 1.02)));
+  while (rows.length * fs * 1.25 > 520 && fs > 2) { fs -= 0.5; rows = wrapAll(Math.floor(672 / (fs * 1.02))); }
   const lead = +(fs * 1.25).toFixed(2);
   const cs: Uint8Array[] = [enc.encode(`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q\nBT 3 Tr /F1 ${fs} Tf ${lead} TL 60 560 Td\n`)];
   for (const r of rows) {
