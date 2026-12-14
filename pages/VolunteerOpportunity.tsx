@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Wrench, CheckCircle2, Book
 import { SkillsBody, HoursCountBody, UnfinishedBody } from '../components/VolunteerExtras';
 import { tr } from '../lib/lang';
 import { countVolunteer } from '../lib/volunteerCount';
+import { usePageTitle } from '../lib/usePageTitle';
 import { byId, FORMATS, TRACKS, RULES, STATUS_LABEL, WHERE_LABEL, AUDIENCE_LABEL, BENEVITY, TEMPLATES, BEFORE_YOU_START, isSelfServe, workHours, hoursLabel, type L } from '../data/volunteer';
 import { Badge, StatusBadge, Spots, Progress, TRACK_ICON, TRACK_TINT } from './VolunteerOpportunities';
 import { useVolunteerLive, liveStatus, canStartNow } from '../lib/volunteerLive';
@@ -28,6 +29,7 @@ const VolunteerOpportunity: React.FC = () => {
   const o = byId(id);
   const live = useVolunteerLive();
   const [copied, setCopied] = useState(false);
+  usePageTitle(o ? `${tr(o.title[0], o.title[1])} | ${tr("Volunteer with Aaria's Blue Elephant", 'Voluntariado con Aaria\'s Blue Elephant')}` : undefined);
   // anonymous count for Dashboard → Volunteer projects (once per visit per project)
   useEffect(() => { if (o) countVolunteer(`vol-p-${o.id}`); }, [o?.id]);
   // #start links (e.g. from the sign-in screen) land on the "Before you start" checklist
