@@ -18,7 +18,8 @@ const InstallGamesTip: React.FC = () => {
 
   const ios = isIOS();
   // laptops and desktops (incl. Chromebooks) get an app icon in the dock/shelf, not a home screen
-  const computer = !ios && (() => { try { return window.matchMedia('(pointer: fine)').matches; } catch { return false; } })();
+  // (touchscreen laptops too: decided by platform, not by the pointer)
+  const computer = !ios && (/CrOS/.test(navigator.userAgent) || !/Android|Mobi/i.test(navigator.userAgent));
   if (hidden || (!canPrompt && !ios)) return null;
 
   const hide = () => { setHidden(true); try { localStorage.setItem(KEY, '1'); } catch { /* ignore */ } };
