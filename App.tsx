@@ -29,6 +29,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Delight from './components/Delight';
 import ParentalGate from './components/ParentalGate';
 import ScrollToTop from './components/ScrollToTop';
+import HomeScreenIdentity from './components/HomeScreenIdentity';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { tr } from './lib/lang';
@@ -175,6 +176,7 @@ const App: React.FC = () => {
         <Router>
           <VersionWatcher />
           <ScrollToTop />
+          <HomeScreenIdentity />
           <SlashNormaliser />
           <Layout>
             <Suspense fallback={<PageLoader />}>

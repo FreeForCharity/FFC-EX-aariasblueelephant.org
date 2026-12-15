@@ -1,0 +1,21 @@
+{
+  "id": "/games/",
+  "name": "Aaria's Games",
+  "short_name": "Aaria's Games",
+  "start_url": "/games/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#7ec8ff",
+  "theme_color": "#7ec8ff",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Aaria's Block Craft 3D", "short_name": "Block Craft", "url": "/2", "icons": [{ "src": "/icons/game-blockcraft-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Aaria's Magnet Blocks", "short_name": "Magnet Blocks", "url": "/6", "icons": [{ "src": "/icons/game-magnetblocks-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Aaria's Day Planner", "short_name": "Day Planner", "url": "/9", "icons": [{ "src": "/icons/game-dayplanner-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Aaria's Feelings Faces", "short_name": "Feelings Faces", "url": "/10", "icons": [{ "src": "/icons/game-feelings-96.png", "sizes": "96x96", "type": "image/png" }] }
+  ]
+}
