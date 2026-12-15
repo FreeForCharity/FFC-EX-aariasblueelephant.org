@@ -134,8 +134,8 @@ export const TEAM_SESSION: { time: L; title: L; body: L; live?: boolean }[] = [
            'Revisamos todo, le contamos a tu equipo dónde se está usando y confirmamos las horas registradas.'] },
 ];
 export const TEAM_SESSION_NOTE: L = [
-  'Half and full days follow the same shape, with the welcome and closing on top of the work time: a 15-minute welcome, two work blocks with a break, and a 15-minute closing.',
-  'El medio día y el día completo siguen la misma forma, con la bienvenida y el cierre además del tiempo de trabajo: una bienvenida de 15 minutos, dos bloques de trabajo con un descanso y un cierre de 15 minutos.',
+  'Half and full days follow the same shape within their 4 or 8 hours: a 15-minute welcome, two work blocks with a break, and a 15-minute closing.',
+  'El medio día y el día completo siguen la misma forma dentro de sus 4 u 8 horas: una bienvenida de 15 minutos, dos bloques de trabajo con un descanso y un cierre de 15 minutos.',
 ];
 
 /** Ready-made team packages built from catalog ids. */

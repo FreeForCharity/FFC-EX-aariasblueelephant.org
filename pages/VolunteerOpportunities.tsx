@@ -678,7 +678,7 @@ const VolunteerOpportunities: React.FC = () => {
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"><Icon className="h-5 w-5" aria-hidden="true" /></span>
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-slate-900 dark:text-white">{t(p.title)}</p>
-                    <p className="text-[13px] text-slate-500 dark:text-slate-400">{t(f.length)} · {t(p.team)}</p>
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400">{p.format === 'sprint' ? tr('About 70 minutes with the welcome and closing', 'Unos 70 minutos con la bienvenida y el cierre') : t(f.length)} · {t(p.team)}</p>
                     <p className="mt-1 text-sm text-slate-600 line-clamp-2 dark:text-slate-300">{t(p.blurb)}</p>
                   </div>
                   <a onClick={() => countVolunteer('vol-team-mail')} href={TEAM_MAIL(tr(`Team session: ${p.title[0]}`, `Sesión en equipo: ${p.title[1]}`))} className={btnSecondary + ' shrink-0'}>{tr('Plan this session', 'Planear esta sesión')}</a>
