@@ -43,4 +43,7 @@ export const isInstalled = () => {
   } catch { return false; }
 };
 
+/** Facebook, Instagram, LinkedIn and similar in-app browsers on iPhone: no Add to Home Screen there. */
+export const isInAppBrowser = () => /FBAN|FBAV|Instagram|LinkedInApp|Line\/|Twitter|Snapchat|Pinterest|musical_ly|TikTok/i.test(navigator.userAgent);
+
 export const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
