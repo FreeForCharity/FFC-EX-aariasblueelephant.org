@@ -210,6 +210,18 @@ const VolunteerOpportunities: React.FC = () => {
   // anonymous counts for Dashboard → Volunteer projects: a visit, reaching the project list, opening a project
   usePageTitle(tr("Volunteer from anywhere | Aaria's Blue Elephant", "Voluntariado desde cualquier lugar | Aaria's Blue Elephant"));
   useEffect(() => { countVolunteer('vol-page'); }, []);
+  // links like /volunteer/opportunities#hr or #teams (to share with HR or a team lead) land on that section
+  useEffect(() => {
+    let h = '';
+    try { h = decodeURIComponent(window.location.hash.slice(1)); } catch { return; } // malformed link: just don't scroll
+    if (!h) return;
+    const id = document.getElementById(h) ? h : `vo-${h}`;
+    const tm = window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: 'auto' });
+    }, 500);
+    return () => window.clearTimeout(tm);
+  }, []);
   useEffect(() => {
     const el = findRef.current; if (!el || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { countVolunteer('vol-list'); io.disconnect(); } }, { threshold: 0.15 });
