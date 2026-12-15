@@ -21,6 +21,13 @@ if (typeof window !== 'undefined') {
 
 export const canPromptInstall = () => !!deferred;
 
+/** The page switched to another manifest: drop the old event and wait for the browser's fresh one. */
+export function resetInstallPrompt() {
+  if (!deferred) return;
+  deferred = null;
+  notify();
+}
+
 /** Shows the browser's install dialog. Resolves true if the person installed. */
 export async function promptInstall(): Promise<boolean> {
   const e = deferred;
