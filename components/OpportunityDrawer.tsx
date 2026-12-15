@@ -140,7 +140,7 @@ const OpportunityDrawer: React.FC<{ id: string | null; live: VolunteerLive; onCl
                 <li key={i} className="relative"><span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-sky-500 ring-4 ring-white dark:ring-slate-950" /><span className="mr-2 text-xs font-semibold text-sky-700 dark:text-sky-300">{s.min} min</span>{t(s.text)}</li>
               ))}
             </ol>
-            <p className="mt-2 text-xs text-slate-500">{tr(`Work time about ${work} min, plus a 15-minute welcome for team sessions.`, `Tiempo de trabajo unos ${work} min, más una bienvenida de 15 minutos en sesiones de equipo.`)}</p>
+            <p className="mt-2 text-xs text-slate-500">{tr(`Work time about ${work} min. Team sessions add a 15-minute welcome and a short closing with ABE.`, `Tiempo de trabajo unos ${work} min. Las sesiones en equipo suman una bienvenida de 15 minutos y un breve cierre con ABE.`)}</p>
           </Block>
           <Block i={3} icon={<Package className="h-4 w-4" />} title={tr('What you hand back', 'Qué entregas')}><p>{t(c.deliverable)}</p></Block>
           <Block i={4} icon={<CheckCircle2 className="h-4 w-4" />} title={tr('Done means', 'Terminado significa')}>
