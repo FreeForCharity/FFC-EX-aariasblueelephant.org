@@ -212,7 +212,8 @@ const VolunteerOpportunities: React.FC = () => {
   useEffect(() => { countVolunteer('vol-page'); }, []);
   // links like /volunteer/opportunities#hr or #teams (to share with HR or a team lead) land on that section
   useEffect(() => {
-    const h = decodeURIComponent(window.location.hash.slice(1));
+    let h = '';
+    try { h = decodeURIComponent(window.location.hash.slice(1)); } catch { return; } // malformed link: just don't scroll
     if (!h) return;
     const id = document.getElementById(h) ? h : `vo-${h}`;
     const tm = window.setTimeout(() => {
