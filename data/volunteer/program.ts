@@ -14,8 +14,8 @@ import type { L, Format, Track, Where } from './types';
 export const FORMATS: { key: Format; emoji: string; label: L; length: L; blurb: L }[] = [
   {
     key: 'sprint', emoji: '🥪', label: ['Lunch sprint', 'Hora del almuerzo'], length: ['1 hour', '1 hora'],
-    blurb: ['About 45 minutes of work in your browser, plus a 15-minute welcome for teams. No installs, no code. Perfect for a lunch break, alone or as a team.',
-            'Unos 45 minutos de trabajo en tu navegador, más una bienvenida de 15 minutos para equipos. Sin instalar nada ni programar. Ideal para la hora del almuerzo, solo o en equipo.'],
+    blurb: ['About 45 minutes of work in your browser on your own. As a team, add a live welcome and closing with ABE (about 70 minutes in all). No installs, no code. Perfect for a lunch break.',
+            'Unos 45 minutos de trabajo en tu navegador por tu cuenta. En equipo, se suman la bienvenida y el cierre en vivo con ABE (unos 70 minutos en total). Sin instalar nada ni programar. Ideal para la hora del almuerzo.'],
   },
   {
     key: 'half', emoji: '🌤️', label: ['Half day', 'Medio día'], length: ['4 hours', '4 horas'],
@@ -70,9 +70,9 @@ export const TRACKS: { key: Track; emoji: string; label: L; blurb: L }[] = [
 /** Team sessions open with a live 15-minute welcome; people volunteering on
  *  their own skip it and read the one-minute BEFORE_YOU_START checklist. */
 export const WELCOME: { title: L; body: L; points: L[] } = {
-  title: ['Team sessions start with a 15-minute welcome', 'Las sesiones en equipo empiezan con una bienvenida de 15 minutos'],
-  body: ['When you volunteer as a team, someone from ABE joins live (online or in person) to share who we are, the families we serve, how your work will be used and the few safety rules. On your own? No intro needed: read the one-minute "Before you start" list on the project and begin.',
-         'Cuando haces voluntariado en equipo, alguien de ABE se conecta en vivo (en línea o en persona) para contarles quiénes somos, a qué familias servimos, cómo se usará su trabajo y las pocas reglas de seguridad. ¿Lo haces por tu cuenta? No necesitas introducción: lee la lista de un minuto "Antes de empezar" del proyecto y comienza.'],
+  title: ['Team sessions open and close live with ABE', 'Las sesiones en equipo abren y cierran en vivo con ABE'],
+  body: ['When you volunteer as a team, someone from ABE joins live (online or in person) for a 15-minute welcome: who we are, the families we serve, how your work will be used and the few safety rules. We come back for a short closing to see what you made and say thank you. On your own? No intro needed: read the one-minute "Before you start" list on the project and begin.',
+         'Cuando haces voluntariado en equipo, alguien de ABE se conecta en vivo (en línea o en persona) para una bienvenida de 15 minutos: quiénes somos, a qué familias servimos, cómo se usará su trabajo y las pocas reglas de seguridad. Volvemos para un breve cierre para ver lo que hicieron y darles las gracias. ¿Lo haces por tu cuenta? No necesitas introducción: lee la lista de un minuto "Antes de empezar" del proyecto y comienza.'],
   points: [
     ['Who we are and why we do this', 'Quiénes somos y por qué lo hacemos'],
     ['How your piece will be used', 'Cómo se usará tu trabajo'],
@@ -114,6 +114,28 @@ export const RULES: L[] = [
    'Sigue la política de voluntariado de tu empleador. Para código o trabajo creativo, usa cuentas personales salvo que tu empresa haya aprobado el proyecto, y solo recursos originales o con la licencia correcta.'],
   ['Remote volunteers never contact children directly. In-person work with kids requires a background check.',
    'Los voluntarios a distancia nunca contactan directamente a niños. Trabajar en persona con niños requiere verificación de antecedentes.'],
+];
+
+/** What a team session looks like (shown for the lunch session: 45 minutes of work plus
+ *  the live welcome and closing, about 70 minutes). ABE is live for the
+ *  welcome and the closing (AJ, Dec 14 2026). */
+export const TEAM_SESSION: { time: L; title: L; body: L; live?: boolean }[] = [
+  { time: ['0:00–0:15', '0:00–0:15'], title: ['Welcome, live with ABE', 'Bienvenida en vivo con ABE'], live: true,
+    body: ['Who we are, the families we serve, how your work will be used, and the few safety and privacy rules.',
+           'Quiénes somos, a qué familias servimos, cómo se usará su trabajo y las pocas reglas de seguridad y privacidad.'] },
+  { time: ['0:15–1:00', '0:15–1:00'], title: ['The work', 'El trabajo'],
+    body: ['Split into pairs or small groups. Each group takes a task from the package and follows its step-by-step plan.',
+           'Se dividen en parejas o grupos pequeños. Cada grupo toma una tarea del paquete y sigue su plan paso a paso.'] },
+  { time: ['1:00–1:10', '1:00–1:10'], title: ['Closing, live with ABE', 'Cierre en vivo con ABE'], live: true,
+    body: ['Each group shares one thing it made, the team sends its work to ABE, and we say thank you. Everyone gets the team certificate link and how to log their hours.',
+           'Cada grupo comparte algo que hizo, el equipo nos envía su trabajo y les damos las gracias. Todos reciben el enlace al certificado de equipo y cómo registrar sus horas.'] },
+  { time: ['Within about a week', 'En aproximadamente una semana'], title: ['Where your work went', 'Dónde quedó su trabajo'],
+    body: ['We review everything, tell your team where it is being used, and confirm logged hours.',
+           'Revisamos todo, le contamos a tu equipo dónde se está usando y confirmamos las horas registradas.'] },
+];
+export const TEAM_SESSION_NOTE: L = [
+  'Half and full days follow the same shape within their 4 or 8 hours: a 15-minute welcome, two work blocks with a break, and a 15-minute closing.',
+  'El medio día y el día completo siguen la misma forma dentro de sus 4 u 8 horas: una bienvenida de 15 minutos, dos bloques de trabajo con un descanso y un cierre de 15 minutos.',
 ];
 
 /** Ready-made team packages built from catalog ids. */

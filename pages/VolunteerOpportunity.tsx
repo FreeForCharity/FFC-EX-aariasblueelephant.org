@@ -109,7 +109,7 @@ const VolunteerOpportunity: React.FC = () => {
                   </li>
                 ))}
               </ol>
-              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{tr(`Work time: about ${fmtMin(work)}, plus a 15-minute welcome for team sessions.`, `Tiempo de trabajo: unos ${fmtMin(work)}, más una bienvenida de 15 minutos en sesiones de equipo.`)}</p>
+              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{tr(`Work time: about ${fmtMin(work)}. Team sessions add a 15-minute welcome and a short closing with ABE.`, `Tiempo de trabajo: unos ${fmtMin(work)}. Las sesiones en equipo suman una bienvenida de 15 minutos y un breve cierre con ABE.`)}</p>
             </Section>
 
             <span id="start" className="block scroll-mt-28" />

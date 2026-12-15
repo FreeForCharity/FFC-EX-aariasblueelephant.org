@@ -12,7 +12,7 @@ import { useVolunteerLive, liveStatus, type VolunteerLive, type Slot } from '../
 import VolunteerThanksStrip from '../components/VolunteerThanksStrip';
 import OpportunityDrawer from '../components/OpportunityDrawer';
 import {
-  OPPORTUNITIES, START_HERE, LAB_IDS, AREA_PICKS, HERO_PICKS, byId, FORMATS, TRACKS, WELCOME, HOW, RULES, PACKAGES, ADOPT, STUDENTS,
+  OPPORTUNITIES, START_HERE, LAB_IDS, AREA_PICKS, HERO_PICKS, byId, FORMATS, TRACKS, WELCOME, TEAM_SESSION, TEAM_SESSION_NOTE, HOW, RULES, PACKAGES, ADOPT, STUDENTS,
   MATCHING_NOTE, STATUS_LABEL, WHERE_LABEL, PRIVACY, FOR_HR, BENEVITY_CAUSE_URL, TEAM_MAIL_BODY, hoursLabel, AUDIENCE_LABEL, BENEVITY, FUNDS, FUNDS_NOTE, WHY, HOURS_FLOW, HOURS_FLOW_NOTE, GAME_PROMISES, PAYS_FOR, ALL_VOLUNTEER,
   type L, type Format, type Track, type Opportunity, type Audience, type Where,
 } from '../data/volunteer';
@@ -656,15 +656,29 @@ const VolunteerOpportunities: React.FC = () => {
 
         {/* ── teams + adopt ──────────────────────────────── */}
         <section id="vo-teams" aria-labelledby="vo-teams-h" className="scroll-mt-28">
-          <H2 id="vo-teams-h" kicker={tr('For companies and groups', 'Para empresas y grupos')} title={tr('Volunteer as a team', 'Voluntariado en equipo')} sub={tr('Ready-made sessions for a lunch break, a half day or a full day. We run the welcome, bring the materials and send everyone a plan.', 'Sesiones listas para la hora del almuerzo, medio día o un día completo. Damos la bienvenida, llevamos los materiales y enviamos un plan a todos.')} />
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_400px]">
+          <H2 id="vo-teams-h" kicker={tr('For companies and groups', 'Para empresas y grupos')} title={tr('Volunteer as a team', 'Voluntariado en equipo')} sub={tr('Ready-made sessions for a lunch break, a half day or a full day. We open and close the session live, bring the materials and send everyone a plan.', 'Sesiones listas para la hora del almuerzo, medio día o un día completo. Abrimos y cerramos la sesión en vivo, llevamos los materiales y enviamos un plan a todos.')} />
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-lg font-bold text-slate-900 dark:text-white"><Clock className="h-5 w-5 text-sky-700 dark:text-sky-300" aria-hidden="true" /> {tr('What a team session looks like', 'Cómo es una sesión en equipo')} <span className="basis-full pl-7 text-sm font-medium text-slate-500 sm:basis-auto sm:pl-0 dark:text-slate-400">{tr('(lunch session, about 70 minutes)', '(sesión en el almuerzo, unos 70 minutos)')}</span></h3>
+            <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {TEAM_SESSION.map((s, i) => (
+                <li key={i} className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
+                  <p className="text-xs font-semibold text-sky-800 dark:text-sky-300">{t(s.time)}</p>
+                  <p className="mt-1 font-semibold text-slate-900 dark:text-white">{t(s.title)}</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{t(s.body)}</p>
+                  {s.live && <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-semibold text-sky-800 dark:bg-sky-900/60 dark:text-sky-200"><Users className="h-3 w-3" aria-hidden="true" /> {tr('ABE joins live', 'ABE se conecta en vivo')}</p>}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">{t(TEAM_SESSION_NOTE)}</p>
+          </div>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
             <ul className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
               {PACKAGES.map(p => { const f = fmtOf(p.format); const Icon = FORMAT_ICON[p.format]; return (
                 <li key={p.key} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"><Icon className="h-5 w-5" aria-hidden="true" /></span>
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-slate-900 dark:text-white">{t(p.title)}</p>
-                    <p className="text-[13px] text-slate-500 dark:text-slate-400">{t(f.length)} · {t(p.team)}</p>
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400">{p.format === 'sprint' ? tr('About 70 minutes with the welcome and closing', 'Unos 70 minutos con la bienvenida y el cierre') : t(f.length)} · {t(p.team)}</p>
                     <p className="mt-1 text-sm text-slate-600 line-clamp-2 dark:text-slate-300">{t(p.blurb)}</p>
                   </div>
                   <a onClick={() => countVolunteer('vol-team-mail')} href={TEAM_MAIL(tr(`Team session: ${p.title[0]}`, `Sesión en equipo: ${p.title[1]}`))} className={btnSecondary + ' shrink-0'}>{tr('Plan this session', 'Planear esta sesión')}</a>
