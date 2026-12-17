@@ -70,6 +70,18 @@ const previews = {
     },
 };
 
+// Analytics must not run in the build's browser (no fake visits), and the
+// tags the analytics loader adds to the page must not be saved into the HTML,
+// or every visitor would load them twice.
+const ANALYTICS = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net/;
+const stripAnalytics = (html) => html.replace(/<script\b[^>]*\bsrc="https:\/\/www\.googletagmanager\.com\/[^"]*"[^>]*><\/script>/g, '');
+const openPage = async (browser) => {
+    const page = await browser.newPage();
+    await page.setRequestInterception(true);
+    page.on('request', (req) => (ANALYTICS.test(req.url()) ? req.abort() : req.continue()));
+    return page;
+};
+
 /** swap the site-wide preview tags for a page's own */
 const withPreview = (html, route, p) => {
     const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -120,7 +132,7 @@ async function prerender() {
             });
 
             for (const route of routesToPrerender) {
-                const page = await browser.newPage();
+                const page = await openPage(browser);
                 const url = `http://localhost:${PORT}${route}`;
                 console.log(`Prerendering ${url}...`);
 
@@ -135,7 +147,7 @@ async function prerender() {
                 // Ensure animations/hydration complete
                 await new Promise(r => setTimeout(r, 1500));
 
-                let html = await page.content();
+                let html = stripAnalytics(await page.content());
                 await page.close();
                 if (previews[route]) html = withPreview(html, route, previews[route]);
 
@@ -158,7 +170,7 @@ async function prerender() {
             const queue = [...projects];
             let fallbacks = 0;
             const worker = async () => {
-                const page = await browser.newPage();
+                const page = await openPage(browser);
                 for (let pj; (pj = queue.shift());) {
                     const route = `/volunteer/opportunities/${pj.id}`;
                     let html;
@@ -167,7 +179,7 @@ async function prerender() {
                         // the project's own heading, not the homepage the server fallback starts with
                         await page.waitForFunction(t => document.querySelector('#main-content h1')?.textContent.trim() === t, { timeout: 10000 }, pj.heading);
                         await new Promise(r => setTimeout(r, 300));
-                        html = await page.content();
+                        html = stripAnalytics(await page.content());
                     } catch (e) {
                         console.warn(`  ${route} did not render (${e.message}); writing the app shell`);
                         html = shellHtml; fallbacks++;

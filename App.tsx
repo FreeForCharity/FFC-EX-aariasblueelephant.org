@@ -30,6 +30,7 @@ import Delight from './components/Delight';
 import ParentalGate from './components/ParentalGate';
 import ScrollToTop from './components/ScrollToTop';
 import HomeScreenIdentity from './components/HomeScreenIdentity';
+import RouteTitle from './components/RouteTitle';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { tr } from './lib/lang';
@@ -45,6 +46,13 @@ const VersionWatcher = () => {
                 const data = await response.json();
                 const remoteVersion = data.version;
                 const localVersion = localStorage.getItem('app_version');
+
+                // a first visit already has the newest files: remember the version, don't reload
+                // (reloading here made every new visitor load the page, and analytics, twice)
+                if (remoteVersion && !localVersion) {
+                    localStorage.setItem('app_version', remoteVersion);
+                    return;
+                }
 
                 if (remoteVersion && remoteVersion !== localVersion) {
                     // [SENTRY] GUARD: Never refresh if we are currently landing with auth tokens
@@ -177,6 +185,7 @@ const App: React.FC = () => {
           <VersionWatcher />
           <ScrollToTop />
           <HomeScreenIdentity />
+          <RouteTitle />
           <SlashNormaliser />
           <Layout>
             <Suspense fallback={<PageLoader />}>

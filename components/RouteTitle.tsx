@@ -1,0 +1,47 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { tr } from '../lib/lang';
+import { defaultTitle } from '../lib/usePageTitle';
+
+/**
+ * Gives each main page its own browser-tab title ("About us | Aaria's Blue Elephant"),
+ * so search results, shared links and analytics can tell the pages apart.
+ * Pages with their own title (usePageTitle) override this: they render after it,
+ * so their effect runs later.
+ */
+const titles = (): Record<string, string> => ({
+  '/about': tr('About us', 'Sobre nosotros'),
+  '/events': tr('Events and classes', 'Eventos y clases'),
+  '/events/2027': tr('Our 2027 plan', 'Nuestro plan 2027'),
+  '/donate': tr('Donate', 'Donar'),
+  '/volunteer': tr('Volunteer with us', 'Sé voluntario con nosotros'),
+  '/volunteer/feedback': tr('Volunteer feedback', 'Comentarios de voluntarios'),
+  '/resources': tr('Resources and guides', 'Recursos y guías'),
+  '/resources/understanding': tr('Understanding autism and coping', 'Entendiendo el autismo y el afrontamiento'),
+  '/resources/interventions': tr('Interventions and therapies', 'Intervenciones y terapias'),
+  '/resources/screening': tr('Screening and diagnosis', 'Detección y diagnóstico'),
+  '/circle-of-friends': 'Circle of Friends',
+  '/videos': tr('Watch and learn', 'Mira y aprende'),
+  '/games': "Aaria's Games",
+  '/wheel': tr('Wheel of Fun', 'Rueda de la Diversión'),
+  '/privacy-policy': tr('Privacy policy and legal agreements', 'Política de privacidad y acuerdos legales'),
+  '/join': tr('Join the Herd', 'Únete a la Manada'),
+  '/login': tr('Sign in', 'Iniciar sesión'),
+  '/dashboard': tr('Dashboard', 'Panel'),
+  '/inclusionfestival': 'Inclusion Festival',
+  '/inclusionfestival/join': tr('Join the Inclusion Festival', 'Únete al Inclusion Festival'),
+  '/inclusionfestival/youngfounders': 'Young Founders | Inclusion Festival',
+  '/inclusionfestival/youngfounders/join': 'Young Founders | Inclusion Festival',
+});
+
+const RouteTitle: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const key = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+    const t = titles()[key];
+    document.title = t ? `${t} | Aaria's Blue Elephant` : defaultTitle();
+  }, [pathname]);
+  return null;
+};
+
+export default RouteTitle;
