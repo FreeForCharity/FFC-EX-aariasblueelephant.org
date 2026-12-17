@@ -74,7 +74,11 @@ const previews = {
 // tags the analytics loader adds to the page must not be saved into the HTML,
 // or every visitor would load them twice.
 const ANALYTICS = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net/;
-const stripAnalytics = (html) => html.replace(/<script\b[^>]*\bsrc="https:\/\/www\.googletagmanager\.com\/[^"]*"[^>]*><\/script>/g, '');
+/** the page's HTML without the script tags the analytics loader added at runtime */
+const pageHtml = async (page) => {
+    await page.evaluate(() => document.querySelectorAll('script[src^="https://www.googletagmanager.com/"]').forEach((s) => s.remove()));
+    return page.content();
+};
 const openPage = async (browser) => {
     const page = await browser.newPage();
     await page.setRequestInterception(true);
@@ -147,7 +151,7 @@ async function prerender() {
                 // Ensure animations/hydration complete
                 await new Promise(r => setTimeout(r, 1500));
 
-                let html = stripAnalytics(await page.content());
+                let html = await pageHtml(page);
                 await page.close();
                 if (previews[route]) html = withPreview(html, route, previews[route]);
 
@@ -179,7 +183,7 @@ async function prerender() {
                         // the project's own heading, not the homepage the server fallback starts with
                         await page.waitForFunction(t => document.querySelector('#main-content h1')?.textContent.trim() === t, { timeout: 10000 }, pj.heading);
                         await new Promise(r => setTimeout(r, 300));
-                        html = stripAnalytics(await page.content());
+                        html = await pageHtml(page);
                     } catch (e) {
                         console.warn(`  ${route} did not render (${e.message}); writing the app shell`);
                         html = shellHtml; fallbacks++;
