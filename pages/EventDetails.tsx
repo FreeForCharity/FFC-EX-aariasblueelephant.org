@@ -12,6 +12,7 @@ import { formatEventDate, isEventPast } from '../lib/utils';
 import { Event } from '../types';
 import ResilientImage from '../components/ResilientImage';
 import { tr } from '../lib/lang';
+import { usePageTitle } from '../lib/usePageTitle';
 import { FESTIVAL_EVENT_ID } from '../lib/festival/store';
 
 /** the festival's "show this to redeem" card — registered participants only */
@@ -42,6 +43,8 @@ export default function EventDetails() {
   const [showFullFlyer, setShowFullFlyer] = useState(false);
 
   const { fetchEventDetails } = useData();
+  const titleEvent = fullEvent || eventFromContext;
+  usePageTitle(titleEvent?.title ? `${titleEvent.title} | Aaria's Blue Elephant` : undefined);
 
   useEffect(() => {
     const getDetails = async () => {
