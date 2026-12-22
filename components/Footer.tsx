@@ -146,6 +146,12 @@ const Footer: React.FC = () => {
                     <p className="text-slate-500 dark:text-slate-400 text-sm text-center md:text-left">
                         Copyright &copy; <span id="year">{new Date().getFullYear()}</span> Aaria's Blue Elephant. {tr('All Rights Reserved.', 'Todos los derechos reservados.')}
                     </p>
+                    <p className="text-slate-500 dark:text-slate-400 text-sm text-center">
+                        {tr('Supported by', 'Con el apoyo de')}{' '}
+                        <a href="https://freeforcharity.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-sky-600">Free For Charity</a>
+                        {' | '}
+                        <a href="https://github.com/FreeForCharity/FFC-EX-aariasblueelephant.org#manage-this-site" rel="noopener" className="underline hover:text-sky-600">{tr('Manage this site', 'Administrar este sitio')}</a>
+                    </p>
                     <p className="text-slate-500 dark:text-slate-400 gap-2 text-sm mt-4 md:mt-0 flex items-center justify-center md:justify-end">
                         <span>{tr('Designed with', 'Diseñado con')}</span>
                         <Heart className="h-4 w-4 text-sky-600 dark:text-sky-500 animate-pulse" />
