@@ -19,6 +19,7 @@ import Recognition from '../components/Recognition';
 import GivingTuesdayBanner from '../components/GivingTuesdayBanner';
 import BugBingoCard from '../components/BugBingoCard';
 import GiveTimeStrip from '../components/GiveTimeStrip';
+import ImpactReportBanner from '../components/ImpactReportBanner';
 
 // Move static data outside to allow random initialization
 const pastEvents = [
@@ -158,6 +159,8 @@ const Home: React.FC = () => {
     return (
         <div className="flex flex-col min-h-screen pt-0 overflow-x-clip bg-slate-50 dark:bg-slate-950 font-sans transition-colors">
 
+            {/* our First-Year Impact Report, as a flip-through book */}
+            <ImpactReportBanner />
             {/* GivingTuesday 2026: strip to the campaign page with a countdown to Dec 31; hides itself in 2027 */}
             <GivingTuesdayBanner />
             {/* the other way to give: volunteer time, which employers may turn into a donation */}

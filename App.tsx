@@ -134,6 +134,7 @@ const About = lazyReload(() => import('./pages/About'));
 const Events = lazyReload(() => import('./pages/Events'));
 const EventDetails = lazyReload(() => import('./pages/EventDetails'));
 const Plan2027 = lazyReload(() => import('./pages/Plan2027'));
+const ImpactReport = lazyReload(() => import('./pages/ImpactReport'));
 const Login = lazyReload(() => import('./pages/Login'));
 const Join = lazyReload(() => import('./pages/Join'));
 const Dashboard = lazyReload(() => import('./pages/Dashboard'));
@@ -195,6 +196,9 @@ const App: React.FC = () => {
                 <Route path="/about" element={<About />} />
                 <Route path="/events" element={<Events />} />
                 <Route path="/events/2027" element={<Plan2027 />} />
+                <Route path="/impact-report" element={<ImpactReport />} />
+                <Route path="/impactreport" element={<Navigate to="/impact-report" replace />} />
+                <Route path="/report" element={<Navigate to="/impact-report" replace />} />
                 <Route path="/events/:id" element={<EventDetails />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/join" element={<Join />} />

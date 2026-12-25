@@ -17,6 +17,7 @@ const routesToPrerender = [
     '/about',
     '/volunteer',
     '/events/2027',
+    '/impact-report',
     '/privacy-policy',
     '/donate',
     '/wheel',
@@ -60,6 +61,11 @@ const previews = {
     },
     '/InclusionFestival/youngfounders': YOUNG,
     '/InclusionFestival/youngfounders/join': YOUNG,
+    '/impact-report': {
+        title: "Every Star Shines: our First-Year Impact Report 2025–2026 | Aaria's Blue Elephant",
+        description: 'Flip through our first year: 35+ free events, 150+ families, our first Special Olympics softball season, the Inclusion Festival and our plan for 2027. Download the PDF.',
+        image: '/og-impact-report.jpg', width: 1200, height: 630,
+    },
     '/volunteer/opportunities': {
         title: "Volunteer from anywhere | Aaria's Blue Elephant",
         description: 'Ready-made volunteer projects for neurodivergent kids and their families: many take 1 hour, from home, with no sign-up. Team projects and certificates for HR. 501(c)(3), EIN 39-4799956.',
@@ -74,7 +80,11 @@ const previews = {
 // tags the analytics loader adds to the page must not be saved into the HTML,
 // or every visitor would load them twice.
 const ANALYTICS = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net/;
-const stripAnalytics = (html) => html.replace(/<script\b[^>]*\bsrc="https:\/\/www\.googletagmanager\.com\/[^"]*"[^>]*><\/script>/g, '');
+/** the page's HTML without the script tags the analytics loader added at runtime */
+const pageHtml = async (page) => {
+    await page.evaluate(() => document.querySelectorAll('script[src^="https://www.googletagmanager.com/"]').forEach((s) => s.remove()));
+    return page.content();
+};
 const openPage = async (browser) => {
     const page = await browser.newPage();
     await page.setRequestInterception(true);
@@ -95,8 +105,8 @@ const withPreview = (html, route, p) => {
     set('property', 'og:description', p.description);
     set('property', 'og:image', image);
     set('property', 'og:image:secure_url', image);
-    set('property', 'og:image:width', p.size || 1024);
-    set('property', 'og:image:height', p.size || 1024);
+    set('property', 'og:image:width', p.width || p.size || 1024);
+    set('property', 'og:image:height', p.height || p.size || 1024);
     set('name', 'twitter:url', SITE + route);
     set('name', 'twitter:title', p.title);
     set('name', 'twitter:description', p.description);
@@ -147,7 +157,7 @@ async function prerender() {
                 // Ensure animations/hydration complete
                 await new Promise(r => setTimeout(r, 1500));
 
-                let html = stripAnalytics(await page.content());
+                let html = await pageHtml(page);
                 await page.close();
                 if (previews[route]) html = withPreview(html, route, previews[route]);
 
@@ -179,7 +189,7 @@ async function prerender() {
                         // the project's own heading, not the homepage the server fallback starts with
                         await page.waitForFunction(t => document.querySelector('#main-content h1')?.textContent.trim() === t, { timeout: 10000 }, pj.heading);
                         await new Promise(r => setTimeout(r, 300));
-                        html = stripAnalytics(await page.content());
+                        html = await pageHtml(page);
                     } catch (e) {
                         console.warn(`  ${route} did not render (${e.message}); writing the app shell`);
                         html = shellHtml; fallbacks++;
