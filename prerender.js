@@ -17,6 +17,7 @@ const routesToPrerender = [
     '/about',
     '/volunteer',
     '/events/2027',
+    '/impact-report',
     '/privacy-policy',
     '/donate',
     '/wheel',
@@ -60,6 +61,11 @@ const previews = {
     },
     '/InclusionFestival/youngfounders': YOUNG,
     '/InclusionFestival/youngfounders/join': YOUNG,
+    '/impact-report': {
+        title: "Every Star Shines: our First-Year Impact Report 2025–2026 | Aaria's Blue Elephant",
+        description: 'Flip through our first year: 35+ free events, 150+ families, our first Special Olympics softball season, the Inclusion Festival and our plan for 2027. Download the PDF.',
+        image: '/og-impact-report.jpg', width: 1200, height: 630,
+    },
     '/volunteer/opportunities': {
         title: "Volunteer from anywhere | Aaria's Blue Elephant",
         description: 'Ready-made volunteer projects for neurodivergent kids and their families: many take 1 hour, from home, with no sign-up. Team projects and certificates for HR. 501(c)(3), EIN 39-4799956.',
@@ -99,8 +105,8 @@ const withPreview = (html, route, p) => {
     set('property', 'og:description', p.description);
     set('property', 'og:image', image);
     set('property', 'og:image:secure_url', image);
-    set('property', 'og:image:width', p.size || 1024);
-    set('property', 'og:image:height', p.size || 1024);
+    set('property', 'og:image:width', p.width || p.size || 1024);
+    set('property', 'og:image:height', p.height || p.size || 1024);
     set('name', 'twitter:url', SITE + route);
     set('name', 'twitter:title', p.title);
     set('name', 'twitter:description', p.description);

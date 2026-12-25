@@ -13,6 +13,7 @@ const titles = (): Record<string, string> => ({
   '/about': tr('About us', 'Sobre nosotros'),
   '/events': tr('Events and classes', 'Eventos y clases'),
   '/events/2027': tr('Our 2027 plan', 'Nuestro plan 2027'),
+  '/impact-report': tr('First-Year Impact Report 2025–2026', 'Informe de impacto del primer año 2025–2026'),
   '/donate': tr('Donate', 'Donar'),
   '/volunteer': tr('Volunteer with us', 'Sé voluntario con nosotros'),
   '/volunteer/feedback': tr('Volunteer feedback', 'Comentarios de voluntarios'),
