@@ -65,6 +65,8 @@ export interface PlanProgram {
   needs: L[];
   /** fallback only — live figure comes from program_plan_summary() */
   est: number;
+  /** shown on the card instead of the single cost, for a program priced in parts */
+  estNote?: L[];
   fund: FundingSource[];
   /** sub-seasons, for the Special Olympics card */
   seasons?: { emoji: string; name: L; when: L; months: number[] }[];
@@ -196,17 +198,22 @@ export const PROGRAMS: PlanProgram[] = [
   },
   {
     key: 'hero-kits', group: 'schools', emoji: '🧸',
-    title: ['HERO Project Sensory Kits', 'Kits sensoriales del Proyecto HERO'],
+    title: ['Sensory Safety Kits', 'Kits sensoriales de seguridad'],
     when: ['Year-round', 'Todo el año'],
     months: [],
-    blurb: ['A bag of calm for 100 children: fidgets, headphones, a visual schedule.',
-            'Una bolsa de calma para 100 niños: juguetes sensoriales, audífonos y un horario visual.'],
+    blurb: ['A bag of calm for children with special needs, and a way for families to tell responders what a child needs: headphones, fidget and tactile tools, visual communication cards and an emergency information magnet for the fridge. Plus kits for first responders.',
+            'Una bolsa de calma para niños con necesidades especiales y una forma para que las familias les digan a los socorristas lo que un niño necesita: audífonos, herramientas sensoriales y táctiles, tarjetas de comunicación visual y un imán con información de emergencia para el refrigerador. Además, kits para socorristas.'],
     needs: [
-      ['Kit contents for 100 children', 'Contenido de kits para 100 niños'],
-      ['Packaging and printed visual schedules', 'Empaques y horarios visuales impresos'],
+      ['70 family packs and 25 first-responder kits', '70 paquetes familiares y 25 kits para socorristas'],
+      ['Packaging and printed visual communication cards', 'Empaques y tarjetas de comunicación visual impresas'],
       ['Volunteers for a packing day', 'Voluntarios para un día de armado'],
     ],
-    est: 3800, fund: ['grant', 'employee_giving'],
+    // ≈ $7,400 family packs (with set-up) + ≈ $5,600 first-responder kits
+    est: 13000, fund: ['grant', 'employee_giving', 'sponsor'],
+    estNote: [
+      ['≈ $7,400 for 70 family packs including set-up', '≈ $7,400 por 70 paquetes familiares, incluida la preparación'],
+      ['≈ $5,600 for 25 first-responder kits', '≈ $5,600 por 25 kits para socorristas'],
+    ],
   },
   {
     key: 'speaker-series', group: 'community', emoji: '🗣️',

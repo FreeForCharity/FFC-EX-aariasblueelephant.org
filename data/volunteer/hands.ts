@@ -6,10 +6,10 @@ export const HANDS: Opportunity[] = [
     id: 'H01',
     track: 'hands',
     emoji: '🎒',
-    title: ['Pack HERO sensory kits', 'Arma kits sensoriales HERO'],
+    title: ['Pack sensory safety kits', 'Arma kits sensoriales de seguridad'],
     summary: [
-      'Pack HERO sensory kits at home or as an office team from a packing list, check them and return them.',
-      'Arma kits sensoriales HERO en casa o en equipo en la oficina con una lista de empaque, revísalos y devuélvelos.',
+      'Pack sensory safety kits at home or as an office team from a packing list, check them and return them.',
+      'Arma kits sensoriales de seguridad en casa o en equipo en la oficina con una lista de empaque, revísalos y devuélvelos.',
     ],
     format: 'half',
     hours: 4,
@@ -20,15 +20,15 @@ export const HANDS: Opportunity[] = [
     audience: ['corporate', 'student', 'family', 'adopt'],
     status: 'open',
     why: [
-      'HERO sensory kits help families and first responders support autistic and sensory-sensitive children in loud or stressful moments. Volunteer packing gets more kits out the door.',
-      'Los kits sensoriales HERO ayudan a las familias y a los socorristas a apoyar a niños autistas y sensibles a los estímulos en momentos ruidosos o estresantes. El empaque voluntario permite entregar más kits.',
+      'Sensory safety kits help families and first responders support autistic and sensory-sensitive children in loud or stressful moments. Volunteer packing gets more kits out the door.',
+      'Los kits sensoriales de seguridad ayudan a las familias y a los socorristas a apoyar a niños autistas y sensibles a los estímulos en momentos ruidosos o estresantes. El empaque voluntario permite entregar más kits.',
     ],
     build: [
-      'Packed and checked HERO kits: each volunteer packs 10 kits from the packing list, a second person checks each one, and you return the finished kits to ABE.',
-      'Kits HERO empacados y revisados: cada voluntario empaca 10 kits con la lista de empaque, otra persona revisa cada uno y devuelves los kits terminados a ABE.',
+      'Packed and checked sensory safety kits: each volunteer packs 10 kits from the packing list, a second person checks each one, and you return the finished kits to ABE.',
+      'Kits sensoriales de seguridad empacados y revisados: cada voluntario empaca 10 kits con la lista de empaque, otra persona revisa cada uno y devuelves los kits terminados a ABE.',
     ],
     reference: [
-      { label: ['ABE 2027 plan: HERO sensory kits', 'Plan 2027 de ABE: kits sensoriales HERO'], url: 'https://aariasblueelephant.org/events/2027/' },
+      { label: ['ABE 2027 plan: Sensory Safety Kits', 'Plan 2027 de ABE: kits sensoriales de seguridad'], url: 'https://aariasblueelephant.org/events/2027/' },
     ],
     provided: [
       ['The supplies, shipped or dropped off by ABE', 'Los materiales, enviados o entregados por ABE'],

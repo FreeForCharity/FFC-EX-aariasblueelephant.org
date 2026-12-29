@@ -123,7 +123,7 @@ const Plan2027: React.FC = () => {
             <div className="mt-8 inline-flex flex-col items-center rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg px-8 py-5">
               <span className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">{tr('Approx. cost to run the whole year', 'Costo aproximado de todo el año')}</span>
               <span className="text-4xl md:text-5xl font-black text-[#0C4A6E] dark:text-sky-300 mt-1">≈ {money(total)}</span>
-              <span className="text-sm text-slate-500 dark:text-slate-400 mt-1">{tr(`${PROGRAMS.length - 1} programs · run entirely by volunteers`, `${PROGRAMS.length - 1} programas · a cargo solo de voluntarios`)}</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400 mt-1">{tr(`${PROGRAMS.length} programs · run entirely by volunteers`, `${PROGRAMS.length} programas · a cargo solo de voluntarios`)}</span>
             </div>
           </StagedFadeIn>
         </div>
@@ -261,7 +261,11 @@ const ProgramCard: React.FC<{ p: PlanProgram; est: number; fund: FundingSource[]
       <div className="mt-2 flex items-end justify-between gap-3 border-t border-dashed border-slate-200 dark:border-slate-700 pt-4">
         <div>
           <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">{tr('Approx. cost', 'Costo aprox.')}</p>
-          <p className="text-2xl font-black text-[#0C4A6E] dark:text-sky-300">≈ {money(est)}</p>
+          {p.estNote ? (
+            p.estNote.map(n => <p key={n[0]} className="text-base font-black leading-snug text-[#0C4A6E] dark:text-sky-300">{t(n)}</p>)
+          ) : (
+            <p className="text-2xl font-black text-[#0C4A6E] dark:text-sky-300">≈ {money(est)}</p>
+          )}
         </div>
       </div>
       <p className="mt-3 text-[11px] font-black uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">{tr('How we’ll fund it', 'Cómo lo financiaremos')}</p>
