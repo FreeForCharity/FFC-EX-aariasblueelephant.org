@@ -173,8 +173,8 @@ export const PACKAGES: { key: string; emoji: string; title: L; format: Format; t
             'Tu equipo arma el plan de prácticas de un deporte, los letreros de estaciones, la lista de equipo y el paquete de bienvenida para familias, listos para los entrenadores.'],
     ids: ['T01', 'T02', 'T04', 'T05'] },
   { key: 'kit-day', emoji: '📦', title: ['Sensory kit packing', 'Armado de kits sensoriales'], format: 'half', team: ['6–20 people', '6–20 personas'],
-    blurb: ['Pack HERO sensory kits for families and first responders at your office or at home, plus cheer cards for our athletes.',
-            'Tu equipo arma kits sensoriales HERO para familias y personal de emergencias en la oficina o en casa, además de tarjetas de ánimo para nuestros atletas.'],
+    blurb: ['Pack sensory safety kits for families and first responders at your office or at home, plus cheer cards for our athletes.',
+            'Tu equipo arma kits sensoriales de seguridad para familias y personal de emergencias en la oficina o en casa, además de tarjetas de ánimo para nuestros atletas.'],
     ids: ['H01', 'H02'] },
 ];
 
@@ -187,7 +187,7 @@ export const ADOPT: { title: L; body: L; gets: L[]; gives: L[]; limits: L[]; exa
     ['Basketball Stars game squad (season starts in February)', 'Equipo del juego Basketball Stars (la temporada empieza en febrero)'],
     ['Track & field or soccer game squad', 'Equipo del juego de atletismo o de fútbol'],
     ['Grants team for the year', 'Equipo de subvenciones del año'],
-    ['HERO sensory kit drive', 'Campaña de kits sensoriales HERO'],
+    ['Sensory safety kit drive', 'Campaña de kits sensoriales de seguridad'],
   ],
   gives: [
     ['A leader who sponsors it and one contact person', 'Un líder que lo patrocina y una persona de contacto'],
@@ -296,7 +296,7 @@ export const FUNDS: { emoji: string; title: L; body: L }[] = [
     body: ['Sensory-friendly egg hunt, bike rodeo, Halloween, Christmas and our Inclusion Festival.', 'Búsqueda de huevos amigable con lo sensorial, rodeo de bicicletas, Halloween, Navidad y nuestro Festival de Inclusión.'] },
   { emoji: '🏕️', title: ['Camping, hikes and beach days', 'Campamento, caminatas y días de playa'],
     body: ['Outdoor family experiences that many of our families would not otherwise get to enjoy.', 'Experiencias familiares al aire libre que muchas de nuestras familias no podrían disfrutar de otra forma.'] },
-  { emoji: '🧸', title: ['HERO sensory kits', 'Kits sensoriales HERO'],
+  { emoji: '🧸', title: ['Sensory safety kits', 'Kits sensoriales de seguridad'],
     body: ['Calming kits for families and first responders.', 'Kits para calmarse, para familias y personal de emergencias.'] },
   { emoji: '🎮', title: ['Free learning games', 'Juegos educativos gratuitos'],
     body: ['Bilingual games that help kids practise everyday skills, with no ads and no personal data.', 'Juegos bilingües que ayudan a practicar habilidades diarias, sin anuncios ni datos personales.'] },

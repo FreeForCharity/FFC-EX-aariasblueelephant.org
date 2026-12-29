@@ -119,8 +119,8 @@ export const ADMIN: Opportunity[] = [
     emoji: '📦',
     title: ['Supplies inventory tracker', 'Control de inventario de suministros'],
     summary: [
-      'Build a sheet to track HERO kits, jerseys and art supplies, with a sample row.',
-      'Crea una hoja para controlar kits HERO, camisetas y materiales de arte, con una fila de ejemplo.',
+      'Build a sheet to track sensory safety kits, jerseys and art supplies, with a sample row.',
+      'Crea una hoja para controlar kits sensoriales de seguridad, camisetas y materiales de arte, con una fila de ejemplo.',
     ],
     format: 'sprint',
     hours: 1,
@@ -144,10 +144,10 @@ export const ADMIN: Opportunity[] = [
     ],
     provided: [
       ['A blank Google Sheet ABE shares with you', 'Una hoja de Google en blanco que ABE comparte contigo'],
-      ['The list of categories: HERO kits, jerseys, art supplies', 'La lista de categorías: kits HERO, camisetas, materiales de arte'],
+      ['The list of categories: sensory safety kits, jerseys, art supplies', 'La lista de categorías: kits sensoriales de seguridad, camisetas, materiales de arte'],
     ],
     steps: [
-      { min: 5, text: ['Read the categories ABE gives you: HERO kits, jerseys, art supplies.', 'Lee las categorías que te da ABE: kits HERO, camisetas, materiales de arte.'] },
+      { min: 5, text: ['Read the categories ABE gives you: sensory safety kits, jerseys, art supplies.', 'Lee las categorías que te da ABE: kits sensoriales de seguridad, camisetas, materiales de arte.'] },
       { min: 10, text: ['Create the columns: item, category, quantity, location, reorder level, used at event, low-stock flag.', 'Crea las columnas: artículo, categoría, cantidad, ubicación, nivel de reposición, usado en evento, alerta de poco stock.'] },
       { min: 15, text: ['Add a dropdown for category and a formula that shows "Reorder" when quantity is at or under the reorder level. Add one sample row, clearly marked "SAMPLE".', 'Agrega una lista desplegable para la categoría y una fórmula que muestre "Reponer" cuando la cantidad sea igual o menor al nivel de reposición. Agrega una fila de ejemplo, marcada claramente como "EJEMPLO".'] },
       { min: 10, text: ['Add conditional formatting so low-stock rows turn yellow. Write labels in English and Spanish.', 'Agrega formato condicional para que las filas con poco stock se vean amarillas. Escribe las etiquetas en inglés y español.'] },
