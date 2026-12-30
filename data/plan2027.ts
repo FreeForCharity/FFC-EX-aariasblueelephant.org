@@ -199,7 +199,7 @@ export const PROGRAMS: PlanProgram[] = [
   {
     key: 'hero-kits', group: 'schools', emoji: '🧸',
     title: ['Sensory Safety Kits', 'Kits sensoriales de seguridad'],
-    when: ['Year-round', 'Todo el año'],
+    when: ['Family packs from August 2027, as funding allows', 'Paquetes familiares desde agosto de 2027, según los fondos disponibles'],
     months: [],
     blurb: ['A bag of calm for children with special needs, and a way for families to tell responders what a child needs: headphones, fidget and tactile tools, visual communication cards and an emergency information magnet for the fridge. Plus kits for first responders.',
             'Una bolsa de calma para niños con necesidades especiales y una forma para que las familias les digan a los socorristas lo que un niño necesita: audífonos, herramientas sensoriales y táctiles, tarjetas de comunicación visual y un imán con información de emergencia para el refrigerador. Además, kits para socorristas.'],
