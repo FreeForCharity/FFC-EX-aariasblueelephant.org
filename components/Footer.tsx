@@ -63,8 +63,9 @@ const Footer: React.FC = () => {
                             <li><Link to="/" className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors flex items-center gap-3">{tr('Home', 'Inicio')}</Link></li>
                             <li><Link to="/about" className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors flex items-center gap-3">{tr('About Us', 'Sobre nosotros')}</Link></li>
                             <li><Link to="/events" className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors flex items-center gap-3">{tr('Events', 'Eventos')}</Link></li>
-                            <li><Link to="/volunteer" className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors flex items-center gap-3">{tr('Get Involved', 'Participa')}</Link></li>
-                            <li><a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors flex items-center gap-3">{tr('Donate', 'Dona')}</a></li>
+                            <li><Link to="/videos" className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors flex items-center gap-3">{tr('Videos', 'Videos')}</Link></li>
+                            <li><Link to="/volunteer/opportunities" className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors flex items-center gap-3">{tr('Volunteer', 'Voluntariado')}</Link></li>
+                            <li><Link to="/donate" className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors flex items-center gap-3">{tr('Donate', 'Dona')}</Link></li>
                             <li className="pt-4 border-t border-slate-200 dark:border-slate-800/50">
                                 <button
                                     onClick={() => setPoliciesExpanded(!policiesExpanded)}
@@ -118,7 +119,7 @@ const Footer: React.FC = () => {
                                         <span className="block text-[10px] uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 font-bold mb-3">{tr('Legal Identity', 'Identidad legal')}</span>
                                         <span className="text-slate-700 dark:text-slate-200 font-semibold text-sm block">{tr('501(c)(3) Nonprofit Organization', 'Organización sin fines de lucro 501(c)(3)')}</span>
                                         <span className="block text-xs text-sky-700 dark:text-sky-500/70 font-mono italic">EIN: 39-4799956</span>
-                                        <span className="block text-xs text-sky-700 dark:text-sky-500/70 font-mono italic">Entity No: B20250299015</span>
+                                        <span className="block text-xs text-sky-700 dark:text-sky-500/70 font-mono italic">{tr('Entity No', 'N.º de entidad')}: B20250299015</span>
                                     </div>
                                     <div className="hidden sm:block">
                                         <CandidSeal />
@@ -144,6 +145,12 @@ const Footer: React.FC = () => {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
                     <p className="text-slate-500 dark:text-slate-400 text-sm text-center md:text-left">
                         Copyright &copy; <span id="year">{new Date().getFullYear()}</span> Aaria's Blue Elephant. {tr('All Rights Reserved.', 'Todos los derechos reservados.')}
+                    </p>
+                    <p className="text-slate-500 dark:text-slate-400 text-sm text-center">
+                        {tr('Supported by', 'Con el apoyo de')}{' '}
+                        <a href="https://freeforcharity.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-sky-600">Free For Charity</a>
+                        {' | '}
+                        <a href="https://github.com/FreeForCharity/FFC-EX-aariasblueelephant.org#manage-this-site" rel="noopener" className="underline hover:text-sky-600">{tr('Manage this site', 'Administrar este sitio')}</a>
                     </p>
                     <p className="text-slate-500 dark:text-slate-400 gap-2 text-sm mt-4 md:mt-0 flex items-center justify-center md:justify-end">
                         <span>{tr('Designed with', 'Diseñado con')}</span>

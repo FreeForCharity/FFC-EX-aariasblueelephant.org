@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
@@ -11,9 +11,15 @@ import DonationQR from '../components/DonationQR';
 import StickerIcon from '../components/StickerIcon';
 import CardStack from '../components/ui/card-stack';
 import TestimonialSection from '../components/TestimonialSection';
-import { formatShortDateLocal, parseDateLocal } from '../lib/utils';
+import { formatShortDateLocal, parseDateLocal, formatEventDate, isEventPast, isEventOngoing, isMultiDayEvent } from '../lib/utils';
 import MediaLightbox from '../components/MediaLightbox';
 import { tr } from '../lib/lang';
+import FeaturedMessage from '../components/FeaturedMessage';
+import Recognition from '../components/Recognition';
+import GivingTuesdayBanner from '../components/GivingTuesdayBanner';
+import BugBingoCard from '../components/BugBingoCard';
+import GiveTimeStrip from '../components/GiveTimeStrip';
+import ImpactReportBanner from '../components/ImpactReportBanner';
 
 // Move static data outside to allow random initialization
 const pastEvents = [
@@ -55,6 +61,17 @@ const imagesToPreload = [
     'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=64&h=64'
 ];
 
+// Track Record images that need a local edit. The list itself lives in app_settings
+// (Dashboard), so we swap matching URLs here instead of editing the database.
+// MH Matters Nov 17, 2026, p.18: a third-party financial ad on the page is frosted out (AJ, Dec 14).
+const MEDIA_OVERRIDES: [string, string][] = [
+    ['AP1GczNIF_qXwSgfkNzeYXBianFJ0Q', '/track-record/mhmatters-2026-11-17-p18.jpg'],
+];
+// Alt text for known Track Record images (by the local file or URL fragment); others get a numbered fallback.
+const MEDIA_ALT: [string, [string, string]][] = [
+    ['/track-record/mhmatters-2026-11-17-p18.jpg', ['Mountain House Matters, Nov 17, 2026: "Aaria\u2019s Blue Elephant hosts first Inclusion Festival"', 'Mountain House Matters, 17 de nov. de 2026: "Aaria\u2019s Blue Elephant organiza su primer Festival de Inclusión"']],
+];
+
 // Track initial app load to allow animations on refresh but skip on internal navigation
 // Track initial app load to allow random initialization on refresh but skip on internal navigation
 let isAppInitialLoad = true;
@@ -63,32 +80,27 @@ const Home: React.FC = () => {
     // Animations play on full refresh (isAppInitialLoad is true)
     // but skip on internal navigation (isAppInitialLoad becomes false after first mount)
     const shouldAnimate = useRef(isAppInitialLoad).current;
-    const { events: dbEvents, isLoading, mediaAlbumUrl, carouselMode } = useData();
+    const { events: dbEvents, isLoading, mediaAlbumUrl, carouselMode, carouselSettingsReady } = useData();
     const { user } = useAuth();
     const navigate = useNavigate();
     
-    // Media Album State
-    const [albumImages, setAlbumImages] = useState<string[]>([]);
-    const [isFetchingMedia, setIsFetchingMedia] = useState(false);
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState(0);
-    
-    // Parse Media Outreach images — stored as newline-separated direct image URLs
-    useEffect(() => {
-        if (carouselMode === 'media' && mediaAlbumUrl) {
-            const urls = mediaAlbumUrl
-                .split('\n')
-                .map(u => u.trim())
-                .filter(u => u.startsWith('http'));
-            setAlbumImages(urls);
-        } else {
-            setAlbumImages([]);
-        }
-    }, [mediaAlbumUrl, carouselMode]);
+
+    // Parse Media Outreach images — stored as newline-separated direct image URLs.
+    // Derived during render (not in an effect) so the first paint already has them;
+    // an effect here meant one frame of event cards before the photos swapped in.
+    const albumImages = useMemo(() => (
+        carouselMode === 'media' && mediaAlbumUrl
+            ? mediaAlbumUrl.split('\n').map(u => u.trim()).filter(u => u.startsWith('http')).map(u => MEDIA_OVERRIDES.find(([k]) => u.includes(k))?.[1] ?? u)
+            : []
+    ), [mediaAlbumUrl, carouselMode]);
 
     const upcomingEvents = dbEvents
         .filter((e) => {
             const evDate = parseDateLocal(e.date);
+            // A season (start + end date) shows until its last day has passed
+            if (isMultiDayEvent(e)) return !isEventPast(e);
             // Hide events happened today or in the past (only show from tomorrow onwards)
             const tomorrow = new Date();
             tomorrow.setHours(23, 59, 59, 999);
@@ -102,7 +114,8 @@ const Home: React.FC = () => {
         .map(e => ({
             id: e.id,
             title: e.title,
-            date: formatShortDateLocal(e.date),
+            date: formatEventDate(e, 'short'),
+            ongoing: isEventOngoing(e),
             image: e.image || DEFAULT_EVENT_IMAGE,
             description: e.description,
             isRealEvent: true
@@ -114,6 +127,7 @@ const Home: React.FC = () => {
     const allEvents = (carouselMode === 'media' && albumImages.length > 0)
         ? albumImages.map((img, i) => ({
             id: `media-${i}`,
+            altText: (() => { const k = MEDIA_ALT.find(([f]) => img.includes(f)); return k ? tr(k[1][0], k[1][1]) : tr(`Our track record: press and community photo ${i + 1} of ${albumImages.length}`, `Nuestra trayectoria: foto de prensa y comunidad ${i + 1} de ${albumImages.length}`); })(),
             title: tr('Media Outreach', 'Alcance en medios'),
             date: tr('Community Highlight', 'Destacado comunitario'),
             image: img,
@@ -143,7 +157,14 @@ const Home: React.FC = () => {
     }, []);
 
     return (
-        <div className="flex flex-col min-h-screen pt-0 bg-slate-50 dark:bg-slate-950 font-sans transition-colors">
+        <div className="flex flex-col min-h-screen pt-0 overflow-x-clip bg-slate-50 dark:bg-slate-950 font-sans transition-colors">
+
+            {/* our First-Year Impact Report, as a flip-through book */}
+            <ImpactReportBanner />
+            {/* GivingTuesday 2026: strip to the campaign page with a countdown to Dec 31; hides itself in 2027 */}
+            <GivingTuesdayBanner />
+            {/* the other way to give: volunteer time, which employers may turn into a donation */}
+            <GiveTimeStrip />
 
             {/* Combined Hero & Track Record Section */}
             <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50/50 via-white to-sky-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-8 lg:py-12 transition-colors">
@@ -189,11 +210,11 @@ const Home: React.FC = () => {
                                         {tr('Join Now', 'Únete Ahora')} <Users className="h-5 w-5" />
                                     </button>
                                 </Link>
-                                <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="w-full sm:flex-1">
+                                <Link to="/donate" className="w-full sm:flex-1">
                                     <button className="w-full bg-white dark:bg-slate-800 border-2 border-sky-600 dark:border-slate-700 text-sky-600 dark:text-white font-bold py-3.5 sm:py-4 px-4 sm:px-6 rounded-full transition-all flex items-center justify-center gap-2 shadow-sm hover:bg-sky-50 dark:hover:bg-slate-700 hover:-translate-y-1 active:scale-95 text-base sm:text-lg whitespace-nowrap uppercase tracking-widest">
                                         {tr('Donate', 'Donar')} <HeartPulse className="h-5 w-5 text-sky-600" />
                                     </button>
-                                </a>
+                                </Link>
                             </div>
 
                             {/* Social Proof */}
@@ -220,7 +241,7 @@ const Home: React.FC = () => {
 
                             <div className={`mt-8 pt-6 border-t border-slate-200 dark:border-slate-800/60 w-full lg:w-fit text-center lg:text-left ${a("anim-bounce-left anim-delay-900")}`}>
                                 <div className="text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300 tracking-wide">
-                                    <span className="text-sky-600 dark:text-sky-400 font-black text-lg">12+</span> {tr('events hosted', 'eventos realizados')} <span className="mx-2 text-slate-300 dark:text-slate-600">&bull;</span> <span className="text-sky-600 dark:text-sky-400 font-black text-lg">45+</span> {tr('children embraced in 2025–2026', 'niños acompañados en 2025–2026')}
+                                    <span className="text-sky-600 dark:text-sky-400 font-black text-lg">150+</span> {tr('families touched', 'familias alcanzadas')} <span className="mx-2 text-slate-300 dark:text-slate-600">&bull;</span> <span className="text-sky-600 dark:text-sky-400 font-black text-lg">80+</span> {tr('children embraced in 2025–2026', 'niños acompañados en 2025–2026')}
                                 </div>
                             </div>
                         </div>
@@ -241,7 +262,7 @@ const Home: React.FC = () => {
 
                             <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] sm:aspect-[16/10] lg:aspect-[1.2] xl:aspect-[1.1] group border-4 border-white/90 dark:border-slate-800/90 sticker-shadow hover:sticker-shadow-purple transition-all duration-500 bg-slate-100 dark:bg-slate-900 w-full lg:max-w-[500px] xl:max-w-[650px]">
                                 <CardStack 
-                                    isSkeleton={isLoading && dbEvents.length === 0}
+                                    isSkeleton={!carouselSettingsReady || (isLoading && dbEvents.length === 0)}
                                     onCardClick={(card) => {
                                         if (carouselMode === 'media') {
                                             const idx = albumImages.findIndex(img => img === card.src);
@@ -255,14 +276,14 @@ const Home: React.FC = () => {
                                         allEvents.map((evt) => ({
                                             id: evt.id,
                                             src: evt.image || DEFAULT_EVENT_IMAGE,
-                                            alt: evt.title || tr('Event', 'Evento'),
+                                            alt: (evt as { altText?: string }).altText || evt.title || tr('Event', 'Evento'),
                                             title: evt.title,
-                                            description: `${(evt as any).isRealEvent ? tr('Upcoming: ', 'Próximo: ') : ''}${formatShortDateLocal(evt.date)}`,
+                                            description: `${(evt as any).isRealEvent ? ((evt as any).ongoing ? tr('Ongoing: ', 'En curso: ') : tr('Upcoming: ', 'Próximo: ')) : ''}${(evt as any).isRealEvent ? evt.date : formatShortDateLocal(evt.date)}`,
                                             isRealEvent: (evt as any).isRealEvent,
                                             dbCoords: (evt as any).isRealEvent ? {
                                                 id: String(evt.id),
-                                                table: 'events',
-                                                column: 'image'
+                                                table: 'events' as const,
+                                                column: 'image' as const
                                             } : undefined
                                         }))
                                     } 
@@ -273,6 +294,11 @@ const Home: React.FC = () => {
                     </div>
                 </div>
             </section>
+
+            {/* Recognition from elected officials — always shown, whatever the carousel mode */}
+            <div className="bg-white dark:bg-slate-900 transition-colors pt-16 pb-16">
+                <Recognition className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" />
+            </div>
 
             {/* Games — one card, and it leads with signing in.
                 This used to be two straight-to-play banners ("Keep playing…",
@@ -296,8 +322,8 @@ const Home: React.FC = () => {
                                 {user
                                     ? tr('Sky islands, a softball field, a music meadow and more — they are all waiting in your dashboard.',
                                          'Islas en el cielo, un campo de softbol, un prado musical y más — todos te esperan en tu panel.')
-                                    : tr('Free, no-fail games — sky islands, a softball field, a music meadow and more. Sign in and they are all in one place, and it is how we reach you about practice and events.',
-                                         'Juegos gratuitos y sin fallos — islas en el cielo, un campo de softbol, un prado musical y más. Inicia sesión y los tendrás todos en un solo lugar, y así podemos avisarte sobre las prácticas y los eventos.')}
+                                    : tr('Free, no-fail games — sky islands, a softball field, a music meadow and more. Play with no account. Sign in if you’d like them all in one place, and so we can reach you about practice and events.',
+                                         'Juegos gratuitos donde nadie pierde — islas en el cielo, un campo de softbol, un prado musical y más. Juega sin cuenta. Inicia sesión si quieres tenerlos todos en un solo lugar y para que podamos avisarte sobre las prácticas y los eventos.')}
                             </p>
                         </div>
                         <Link
@@ -311,6 +337,12 @@ const Home: React.FC = () => {
                     </div>
                 </div>
             </section>
+
+            {/* Volunteer program card (Bug Hunt Bingo as the team-favorite button) */}
+            <BugBingoCard />
+
+            {/* Featured message — just above the testimonials */}
+            <FeaturedMessage />
 
             {/* Voices of our Community - Testimonials */}
             <TestimonialSection />
@@ -438,15 +470,15 @@ const Home: React.FC = () => {
                     <div className="bg-white/10 backdrop-blur-md p-10 rounded-xl border border-white/20 shadow-2xl max-w-4xl lg:ml-0 lg:text-left text-center">
                         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 uppercase tracking-wider">{tr('Ready to Join Our Herd?', '¿Listo para Unirte a Nuestra Manada?')}</h2>
                         <p className="text-sky-50 mb-10 text-lg max-w-2xl mx-auto lg:mx-0">
-                        {tr("Whether you're looking for support, want to volunteer, or can help us grow with a donation, there's a place for you at", 'Ya sea que busques apoyo, quieras ser voluntario o puedas ayudarnos a crecer con una donación, hay un lugar para ti en')} <strong>Aaria's Blue Elephant</strong>. {tr('To support your records, your donations are', 'Para tus registros, tus donaciones son')} <strong>{tr('100% tax-deductible', '100% deducibles de impuestos')}</strong>; {tr('we ensure financial transparency by issuing official tax receipts and progress statements on a quarterly basis.', 'garantizamos transparencia financiera emitiendo recibos fiscales oficiales e informes de progreso de manera trimestral.')}
+                        {tr("Whether you're looking for support, want to volunteer, or can help us grow with a donation, there's a place for you at", 'Ya sea que busques apoyo, quieras ser voluntario o puedas ayudarnos a crecer con una donación, hay un lugar para ti en')} <strong>Aaria's Blue Elephant</strong>. {tr('To support your records, your donations are', 'Para tus registros, tus donaciones son')} <strong>{tr('tax-deductible to the extent allowed by law', 'deducibles de impuestos en la medida que lo permita la ley')}</strong>; {tr('we ensure financial transparency by issuing official tax receipts and progress statements on a quarterly basis.', 'garantizamos transparencia financiera emitiendo recibos fiscales oficiales e informes de progreso de manera trimestral.')}
                     </p>
 
                         <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-6">
-                            <a href="https://www.zeffy.com/en-US/donation-form/aariasblueelephant" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                            <Link to="/donate" className="w-full sm:w-auto">
                                 <button id="donate-button" className="bg-sky-500 hover:bg-sky-400 text-white font-bold py-4 px-10 rounded uppercase tracking-widest text-sm shadow-xl transition-transform hover:-translate-y-1 w-full flex items-center justify-center gap-2">
                                     {tr('Donate', 'Donar')} <HeartPulse className="h-4 w-4" />
                                 </button>
-                            </a>
+                            </Link>
                             <Link to="/signup" className="w-full sm:w-auto">
                                 <button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-sky-900 font-bold py-4 px-10 rounded uppercase tracking-widest text-sm transition-colors w-full">
                                     {tr('Get Started', 'Comenzar')}

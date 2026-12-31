@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import './lib/installPrompt'; // capture the browser's install event early
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

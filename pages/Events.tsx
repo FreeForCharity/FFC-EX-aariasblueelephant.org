@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Calendar, MapPin, Clock, Users, ChevronLeft, ChevronRight, Heart, Share2, Check, HeartHandshake, ArrowRight } from 'lucide-react';
+import { Calendar, MapPin, Clock, Users, ChevronLeft, ChevronRight, Heart, Share2, Check, HeartHandshake, ArrowRight, HandHelping, Sparkles } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/Button';
@@ -12,7 +12,7 @@ import StagedFadeIn from '../components/StagedFadeIn';
 import StickerIcon from '../components/StickerIcon';
 import EventCalendarModal from '../components/EventCalendarModal';
 import RichText from '../components/RichText';
-import { parseDateLocal, formatDateLocal } from '../lib/utils';
+import { parseDateLocal, formatEventDate, isEventPast } from '../lib/utils';
 import { Event } from '../types';
 import ResilientImage from '../components/ResilientImage';
 import { tr } from '../lib/lang';
@@ -123,9 +123,9 @@ const EventCardShort: React.FC<{
       )}
 
       {/* Left: Image */}
-      <div 
+      <div
         onClick={() => onNavigate(`/events/${event.id}`)}
-        className="relative h-40 md:h-auto md:w-56 overflow-hidden shrink-0 cursor-pointer"
+        className="relative h-40 md:h-auto md:w-56 overflow-hidden shrink-0 cursor-pointer bg-slate-900"
       >
         <ResilientImage
           id={event.id}
@@ -134,6 +134,7 @@ const EventCardShort: React.FC<{
           alt={event.title}
           className="h-full w-full"
           fallbackImage={DEFAULT_EVENT_IMAGE}
+          fit="contain"
         />
         <div className="absolute top-3 left-3 z-10">
           <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-tighter shadow-md
@@ -151,7 +152,7 @@ const EventCardShort: React.FC<{
       <div className="p-6 flex flex-col flex-grow md:justify-center">
         <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-bold text-[9px] mb-2 uppercase tracking-widest opacity-80">
           <Calendar className="w-3 h-3" />
-          <span>{event.date ? formatDateLocal(event.date) : tr('Date TBD', 'Fecha por confirmar')}</span>
+          <span>{event.date ? formatEventDate(event) : tr('Date TBD', 'Fecha por confirmar')}</span>
           <span className="text-slate-200 dark:text-slate-700 mx-1">•</span>
           <Clock className="w-3 h-3" />
           <span>{event.time || tr('Time TBD', 'Hora por confirmar')}</span>
@@ -310,7 +311,7 @@ const CardContent: React.FC<CardContentProps> = ({
   return (
     <div className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 ease-in-out ${!isPast ? 'hover:scale-[1.02] hover:border-sky-500/50 hover:shadow-sky-500/10 cursor-pointer' : ''}`}>
       <div className={`grid grid-cols-1 ${activeEvent.mediaLink ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
-        <div className="relative h-64 lg:h-auto overflow-hidden lg:col-span-1 bg-slate-100 dark:bg-slate-800">
+        <div className="relative h-64 lg:h-auto overflow-hidden lg:col-span-1 bg-slate-900">
           <ResilientImage
             id={activeEvent.id}
             table="events"
@@ -318,6 +319,7 @@ const CardContent: React.FC<CardContentProps> = ({
             alt={activeEvent.title}
             className={`h-full w-full ${isPast ? 'grayscale-[50%]' : ''}`}
             fallbackImage={DEFAULT_EVENT_IMAGE}
+            fit="contain"
           />
           <div className="absolute top-4 left-4 z-20">
             <span className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md
@@ -352,7 +354,7 @@ const CardContent: React.FC<CardContentProps> = ({
               <div className="space-y-6 mb-8">
                 <div className="flex items-center text-slate-700 dark:text-slate-300 font-bold">
                   <StickerIcon icon={Calendar} size={18} color="#00AEEF" className="mr-4" />
-                  <span>{formatDateLocal(activeEvent.date)}</span>
+                  <span>{formatEventDate(activeEvent)}</span>
                 </div>
                 <div className="flex items-center text-slate-700 dark:text-slate-300 font-bold">
                   <StickerIcon icon={Clock} size={18} color="#00AEEF" className="mr-4" />
@@ -495,13 +497,10 @@ export default function Events() {
   // Filter and sort events based on active tab - memoized to prevent lag during carousel transitions
   const filteredEvents = React.useMemo(() => {
     return events.filter(event => {
-      const eventDate = parseDateLocal(event.date);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      if (!eventDate) return activeTab === 'all';
-      if (activeTab === 'upcoming') return eventDate >= today;
-      if (activeTab === 'past') return eventDate < today;
+      // a season (start + end date) stays upcoming until its last day has passed
+      if (!parseDateLocal(event.date)) return activeTab === 'all';
+      if (activeTab === 'upcoming') return !isEventPast(event);
+      if (activeTab === 'past') return isEventPast(event);
       return true;
     }).sort((a, b) => {
       const dateA = parseDateLocal(a.date)?.getTime() || 0;
@@ -619,6 +618,67 @@ export default function Events() {
             </button>
           </div>
         </div>
+
+        {/* Circle of Friends and Get Involved used to be navbar tabs; they live
+            under Events now, beside the tentative plan for next year. */}
+        <div className="mb-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {[
+            {
+              to: '/events/2027', icon: Sparkles, color: '#00AEEF',
+              tint: 'border-sky-200 dark:border-sky-800/60 from-sky-50 to-violet-50 dark:from-sky-900/20 dark:to-violet-900/20',
+              eyebrow: tr('Coming in 2027 · tentative', 'Próximamente en 2027 · tentativo'),
+              title: tr('Our 2027 Plan', 'Nuestro plan 2027'),
+              body: tr(
+                'Special Olympics, hikes, beach days, camping and more: what each program needs and how you can help fund it.',
+                'Olimpiadas Especiales, caminatas, días de playa, campamento y más: lo que necesita cada programa y cómo puedes ayudar a financiarlo.'
+              ),
+              cta: tr('See the plan', 'Ver el plan'),
+            },
+            {
+              to: '/circle-of-friends', icon: HeartHandshake, color: '#f59e0b',
+              tint: 'border-amber-200 dark:border-amber-800/60 from-amber-50 to-sky-50 dark:from-amber-900/20 dark:to-sky-900/20',
+              eyebrow: tr('Featured from our events', 'Destacado de nuestros eventos'),
+              title: tr('Circle of Friends', 'Círculo de Amigos'),
+              body: tr(
+                'Student awards and stories from our Circle of Friends Inclusion Project, recognized by the Mountain House City Council.',
+                'Premios e historias de estudiantes de nuestro Proyecto de Inclusión Círculo de Amigos, reconocido por el Concejo Municipal de Mountain House.'
+              ),
+              cta: tr('Explore', 'Explorar'),
+            },
+            {
+              to: '/volunteer', icon: HandHelping, color: '#10b981',
+              tint: 'border-emerald-200 dark:border-emerald-800/60 from-emerald-50 to-sky-50 dark:from-emerald-900/20 dark:to-sky-900/20',
+              eyebrow: tr('Help at our events', 'Ayuda en nuestros eventos'),
+              title: tr('Get Involved', 'Participa'),
+              body: tr(
+                'Volunteer at an event, lend a skill, or partner with us so every child feels welcome.',
+                'Sé voluntario en un evento, comparte una habilidad o colabora con nosotros para que cada niño se sienta bienvenido.'
+              ),
+              cta: tr('Volunteer', 'Ser voluntario'),
+            },
+          ].map(card => (
+            <Link
+              key={card.to}
+              to={card.to}
+              className={`group flex items-center gap-4 rounded-2xl border bg-gradient-to-r ${card.tint} p-5 shadow-sm hover:shadow-md transition-all`}
+            >
+              <div className="shrink-0">
+                <StickerIcon icon={card.icon} size={28} color={card.color} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">{card.eyebrow}</p>
+                <p className="text-lg font-black text-slate-900 dark:text-white leading-tight mt-0.5">{card.title}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{card.body}</p>
+                <span className="hidden xl:inline-flex items-center gap-1.5 text-sm font-bold text-sky-700 dark:text-sky-400 group-hover:gap-2.5 transition-all mt-2">
+                  {card.cta} <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+              <span className="hidden sm:inline-flex xl:hidden items-center gap-1.5 text-sm font-bold text-sky-700 dark:text-sky-400 group-hover:gap-2.5 transition-all shrink-0">
+                {card.cta} <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          ))}
+        </div>
       </StagedFadeIn>
 
       {isLoading && events.length === 0 ? (
@@ -657,8 +717,7 @@ export default function Events() {
               onMouseLeave={() => setIsPaused(false)}
             >
               {(() => {
-                const evDate = activeEvent ? parseDateLocal(activeEvent.date) : null;
-                const isPastEvent = evDate && evDate < new Date(new Date().setHours(0, 0, 0, 0));
+                const isPastEvent = activeEvent ? isEventPast(activeEvent) : false;
                 
                 return (
                   <Link to={`/events/${activeEvent.id}`} className="block group cursor-pointer">

@@ -42,18 +42,31 @@ import {
     Magnet,
     RefreshCw,
     UserPlus,
-    Search
+    Search,
+    Ticket,
+    ClipboardList,
+    MailX
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { Link } from 'react-router-dom';
 
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import FestivalAdminPanel from '../components/festival/FestivalAdminPanel';
+import MyGiving from '../components/MyGiving';
+import BoardPlan from '../components/BoardPlan';
+import EmailOptouts from '../components/EmailOptouts';
+import GivingTuesdayStars from '../components/GivingTuesdayStars';
+import VolunteerProjects from '../components/VolunteerProjects';
+import { tr, isEs } from '../lib/lang';
+import { formatEventDate } from '../lib/utils';
+import { isFestivalAdmin } from '../lib/festival/types';
+import { festivalDb } from '../lib/festival/db';
 import { useData } from '../context/DataContext';
 import Button from '../components/Button';
 import RichText, { extractMedia } from '../components/RichText';
 import WheelOfFun from '../components/WheelOfFun';
-import { MOCK_DONATIONS, DEFAULT_EVENT_IMAGE } from '../constants';
+import { DEFAULT_EVENT_IMAGE } from '../constants';
 import { GAME_CARDS } from '../data/games';
 import { SUMMER_BUDDY_UP_ENABLED } from '../lib/features';
 import ResilientImage from '../components/ResilientImage';
@@ -74,7 +87,12 @@ type ViewState =
     | 'manage-testimonials' 
     | 'media-outreach'
     | 'game-plays'
+    | 'plan-2027'
+    | 'email-optouts'
+    | 'gt-stars'
+    | 'vol-projects'
     | 'signups'
+    | 'festival'
     | 'games'
     | 'wheel'
     | 'blockcraft'
@@ -83,6 +101,7 @@ type ViewState =
     | 'magnetblocks'
     | 'helpinghands'
     | 'elly-tubbies'
+    | 'giving'
     | 'history'
     | 'receipts' 
     | 'my-events' 
@@ -105,6 +124,14 @@ const GAME_PLAY_LABELS: Record<string, string> = {
     'rhythm': "Aaria's Rhythm & Calm 🎵",
     'flying': "Aaria's Flying Elephant 🐘",
     'softball': "Aaria's Softball Stars 🥎",
+    'card-thanksgiving': 'Thanksgiving card: visits 🦃',
+    'card-thanksgiving-open': 'Thanksgiving card: opened ✉️',
+    'card-thanksgiving-end': 'Thanksgiving card: watched to the end ⭐',
+    'gt-page': tr('GivingTuesday page: visits 💙', 'Página de GivingTuesday: visitas 💙'),
+    'gt-paypal': tr('GivingTuesday page: PayPal clicks 💛', 'Página de GivingTuesday: clics en PayPal 💛'),
+    'gt-zeffy': tr('GivingTuesday page: Zeffy clicks 💚', 'Página de GivingTuesday: clics en Zeffy 💚'),
+    'cert-volunteer': tr('Volunteer certificates downloaded 🏅', 'Certificados de voluntariado descargados 🏅'),
+    'cert-team': tr('Team (HR) certificates downloaded 🏢', 'Certificados de equipo (RR. HH.) descargados 🏢'),
 };
 
 interface GamePlayRow {
@@ -124,6 +151,9 @@ interface SignupRow {
     full_name: string;
     avatar_url: string;
     created_at: string;
+    /** what they have told us they gave, from Dashboard → My Giving (honour system) */
+    given: number;
+    gifts: number;
 }
 
 // "3h 24m" / "18m" style label for aggregate seconds
@@ -160,7 +190,14 @@ const Dashboard: React.FC = () => {
     } = useData();
     
     const navigate = useNavigate();
-    const [activeView, setActiveView] = useState<ViewState>(isBoard ? 'events' : 'overview');
+    // ?view=festival lets a link (or an old bookmark) open a section directly
+    const [activeView, setActiveView] = useState<ViewState>(() => {
+        try {
+            const want = new URLSearchParams(window.location.search).get('view');
+            if (want) return want as ViewState;
+        } catch { /* ignore */ }
+        return isBoard ? 'events' : 'overview';
+    });
     const [editingEventId, setEditingEventId] = useState<string | null>(null);
     const [editFormData, setEditFormData] = useState<Partial<Event>>({});
     const [isAddingEvent, setIsAddingEvent] = useState(false);
@@ -185,6 +222,14 @@ const Dashboard: React.FC = () => {
     const [gamePlaysLoading, setGamePlaysLoading] = useState(false);
     const [gamePlaysError, setGamePlaysError] = useState<string | null>(null);
     const [signupRows, setSignupRows] = useState<SignupRow[] | null>(null);
+    // festival shops waiting on the team: new sign-ups, waiting list, and changes asked for
+    const [festivalPending, setFestivalPending] = useState<number | null>(null);
+    useEffect(() => {
+        if (!isFestivalAdmin(user?.email)) return;
+        festivalDb.allShops().then((shops) => setFestivalPending(shops
+            ? shops.filter((s) => s.status === 'pending' || s.status === 'waitlist' || !!s.pendingChanges).length
+            : null));
+    }, [user?.email]);
     const [signupsLoading, setSignupsLoading] = useState(false);
     const [signupsError, setSignupsError] = useState<string | null>(null);
     const [signupSearch, setSignupSearch] = useState('');
@@ -198,12 +243,21 @@ const Dashboard: React.FC = () => {
                 .select('id, email, full_name, avatar_url, created_at')
                 .order('created_at', { ascending: false });
             if (error) throw error;
+            // self-reported gifts (supabase/create_donation_reports.sql); staff read all
+            const gifts = await supabase.from('donation_reports').select('user_id, amount');
+            const given = new Map<string, { sum: number; n: number }>();
+            (gifts.data || []).forEach((g: any) => {
+                const cur = given.get(String(g.user_id)) || { sum: 0, n: 0 };
+                given.set(String(g.user_id), { sum: cur.sum + Number(g.amount || 0), n: cur.n + 1 });
+            });
             setSignupRows((data || []).map((r: any) => ({
                 id: String(r.id),
                 email: String(r.email || ''),
                 full_name: String(r.full_name || ''),
                 avatar_url: String(r.avatar_url || ''),
                 created_at: String(r.created_at || ''),
+                given: given.get(String(r.id))?.sum || 0,
+                gifts: given.get(String(r.id))?.n || 0,
             })));
         } catch (err: any) {
             setSignupsError(err?.message || 'Failed to load sign-ups');
@@ -361,10 +415,6 @@ const Dashboard: React.FC = () => {
         }
     };
 
-    const handleDownloadTaxReceipt = (id: string) => {
-        alert(`Generating PDF receipt for donation ${id}... In a production environment, this would generate and download a formal 501(c)(3) tax-compliant receipt.`);
-    };
-
     const handleEditTestimonial = (testimonial: TestimonialType) => {
         setEditingTestimonialId(testimonial.id);
         setTestimonialEditForm(testimonial);
@@ -507,14 +557,18 @@ const Dashboard: React.FC = () => {
         { id: 'volunteers', label: 'Review Volunteers', icon: Heart, role: 'board' },
         { id: 'manage-testimonials', label: 'Manage Stories', icon: MessageSquare, role: 'board' },
         { id: 'signups', label: 'Sign-ups', icon: UserPlus, role: 'board' },
+        { id: 'festival', label: 'Inclusion Festival', icon: Ticket, role: 'board' },
         { id: 'game-plays', label: 'Game Plays', icon: Gamepad2, role: 'board' },
+        { id: 'plan-2027', label: tr('2027 Plan', 'Plan 2027'), icon: ClipboardList, role: 'board' },
+        { id: 'email-optouts', label: tr('Email opt-outs', 'Bajas de correo'), icon: MailX, role: 'board' },
+        { id: 'gt-stars', label: tr('GivingTuesday Stars', 'Estrellas de GivingTuesday'), icon: Star, role: 'board' },
+        { id: 'vol-projects', label: tr('Volunteer projects', 'Proyectos de voluntariado'), icon: Heart, role: 'board' },
         
         // User View (Standard)
         { id: 'my-events', label: 'My Events', icon: Calendar, role: 'user' },
         { id: 'my-volunteering', label: 'Volunteering', icon: Heart, role: 'user' },
         { id: 'testimonial', label: 'Share Story', icon: MessageSquare, role: 'user' },
-        { id: 'history', label: 'Donations', icon: TrendingUp, role: 'donor' },
-        { id: 'receipts', label: 'Tax Receipts', icon: FileText, role: 'donor' }, 
+        { id: 'giving', label: tr('My Giving', 'Mis donaciones'), icon: Heart, role: 'all' },
         
         // Always Visible (at the end)
         { id: 'buddy-up', label: SUMMER_BUDDY_UP_ENABLED ? 'Summer Buddy Up' : 'Summer Buddy Up (Ended)', icon: Users, role: 'all', path: '/circle-of-friends?tab=summer-buddy-up' },
@@ -523,6 +577,8 @@ const Dashboard: React.FC = () => {
         // Games gallery always shows; Buddy Up is board-only once the summer cohort has ended
         if (item.id === 'games') return true;
         if (item.id === 'buddy-up') return SUMMER_BUDDY_UP_ENABLED || isBoard;
+        // anyone on the organisation's domain runs the festival, board role or not
+        if (item.id === 'festival') return isBoard || isFestivalAdmin(user?.email);
 
         // For Board members: only show management tools and designated donor paths
         // For Board members: show management tools AND global views (Overview, Wheel, etc.)
@@ -560,7 +616,7 @@ const Dashboard: React.FC = () => {
             const pendingRegistrations = eventRegistrations.filter(r => r.status === 'Pending').length;
 
             return (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${festivalPending !== null ? 'lg:grid-cols-3 2xl:grid-cols-5' : 'lg:grid-cols-4'}`}>
                     <div className="bg-white dark:bg-brand-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group">
                         <div className="flex items-center gap-4 mb-4">
                             <div className="h-12 w-12 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan group-hover:scale-110 transition-transform">
@@ -636,6 +692,23 @@ const Dashboard: React.FC = () => {
                             Verify Stories <ChevronRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
                         </Button>
                     </div>
+
+                    {festivalPending !== null && (
+                        <div className={`bg-white dark:bg-brand-card p-6 rounded-2xl border shadow-sm hover:shadow-md transition-all group ${festivalPending > 0 ? 'border-amber-300 dark:border-amber-700' : 'border-slate-200 dark:border-slate-800'}`}>
+                            <div className="flex items-center gap-4 mb-4">
+                                <div className="h-12 w-12 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-600 group-hover:scale-110 transition-transform">
+                                    <Ticket className="h-6 w-6" />
+                                </div>
+                                <div>
+                                    <p className="text-slate-500 dark:text-slate-400 text-[10px] font-black uppercase tracking-widest leading-tight">{tr('Pending Festival', 'Festival')}<br/>{tr('Shops', 'Tiendas pendientes')}</p>
+                                    <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{festivalPending} {tr('Pending', 'Pendientes')}</h3>
+                                </div>
+                            </div>
+                            <Button variant="ghost" size="sm" className="w-full justify-between group/btn text-slate-500 hover:text-sky-600 hover:bg-sky-500/5" onClick={() => setActiveView('festival')}>
+                                {tr('Approve Shops', 'Aprobar tiendas')} <ChevronRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                            </Button>
+                        </div>
+                    )}
                 </div>
             );
         }
@@ -791,6 +864,17 @@ const Dashboard: React.FC = () => {
                                 </div>
                             </div>
                             <div>
+                                <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1.5 ml-1">{tr('End date (optional)', 'Fecha de fin (opcional)')}</label>
+                                <input
+                                    type="date"
+                                    className="w-full bg-white dark:bg-slate-900 rounded-xl p-3 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 outline-none"
+                                    min={editFormData.date || undefined}
+                                    value={editFormData.endDate || ''}
+                                    onChange={e => setEditFormData({...editFormData, endDate: e.target.value})}
+                                />
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 ml-1">{tr('For programs that run over a season (e.g. Jan – Dec). The event stays under Upcoming until this day.', 'Para programas que duran una temporada (p. ej., ene – dic). El evento sigue en Próximos hasta este día.')}</p>
+                            </div>
+                            <div>
                                 <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1.5 ml-1">Location</label>
                                 <input 
                                     placeholder="e.g. Central Park"
@@ -802,14 +886,16 @@ const Dashboard: React.FC = () => {
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1.5 ml-1">Already Registered</label>
+                                    <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1.5 ml-1">{tr('Walk-ins / offline', 'Sin registro en línea')}</label>
+                                    {/* online sign-ups count themselves; only people counted by hand go here */}
                                     <input 
-                                        type="number"
+                                        type="number" min={0}
                                         className="w-full bg-white dark:bg-slate-900 rounded-xl p-3 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 outline-none"
                                         placeholder="0"
-                                        value={editFormData.registered || 0}
-                                        onChange={e => setEditFormData({...editFormData, registered: parseInt(e.target.value) || 0})}
+                                        value={editFormData.offlineCount || 0}
+                                        onChange={e => setEditFormData({...editFormData, offlineCount: Math.max(0, parseInt(e.target.value) || 0)})}
                                     />
+                                    <p className="mt-1 ml-1 text-[10px] text-slate-500">{tr('Online registrations are counted automatically.', 'Los registros en línea se cuentan solos.')}</p>
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1.5 ml-1">Capacity</label>
@@ -928,6 +1014,17 @@ const Dashboard: React.FC = () => {
                                             </div>
                                         </div>
                                         <div>
+                                            <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">{tr('End date (optional)', 'Fecha de fin (opcional)')}</label>
+                                            <input
+                                                type="date"
+                                                className="w-full bg-slate-50 dark:bg-slate-800 rounded-xl p-3 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 outline-none"
+                                                min={editFormData.date || undefined}
+                                                value={editFormData.endDate || ''}
+                                                onChange={e => setEditFormData({...editFormData, endDate: e.target.value})}
+                                            />
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 ml-1">{tr('For programs that run over a season (e.g. Jan – Dec). The event stays under Upcoming until this day.', 'Para programas que duran una temporada (p. ej., ene – dic). El evento sigue en Próximos hasta este día.')}</p>
+                                        </div>
+                                        <div>
                                             <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Location</label>
                                             <input 
                                                 className="w-full bg-slate-50 dark:bg-slate-800 rounded-xl p-3 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 outline-none"
@@ -937,13 +1034,17 @@ const Dashboard: React.FC = () => {
                                         </div>
                                         <div className="grid grid-cols-2 gap-4">
                                             <div>
-                                                <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Registered</label>
+                                                <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">{tr('Walk-ins / offline', 'Sin registro en línea')}</label>
+                                                {/* online sign-ups count themselves; only people counted by hand go here */}
                                                 <input 
-                                                    type="number"
+                                                    type="number" min={0}
                                                     className="w-full bg-slate-50 dark:bg-slate-800 rounded-xl p-3 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 outline-none"
-                                                    value={editFormData.registered || 0}
-                                                    onChange={e => setEditFormData({...editFormData, registered: parseInt(e.target.value) || 0})}
+                                                    value={editFormData.offlineCount || 0}
+                                                    onChange={e => setEditFormData({...editFormData, offlineCount: Math.max(0, parseInt(e.target.value) || 0)})}
                                                 />
+                                                <p className="mt-1 ml-1 text-[10px] text-slate-500">
+                                                    {tr(`Online: ${Math.max(0, (editFormData.registered || 0) - (editFormData.offlineCount || 0))} (counted automatically)`, `En línea: ${Math.max(0, (editFormData.registered || 0) - (editFormData.offlineCount || 0))} (se cuentan solos)`)}
+                                                </p>
                                             </div>
                                             <div>
                                                 <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Capacity</label>
@@ -1044,7 +1145,7 @@ const Dashboard: React.FC = () => {
                                     <div className="space-y-1">
                                         <h4 className="text-slate-900 dark:text-white font-black text-lg leading-tight">{event.title}</h4>
                                         <div className="flex items-center gap-3 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
-                                            <span>{event.date}</span>
+                                            <span>{formatEventDate(event, 'short')}</span>
                                             <span className="h-1 w-1 rounded-full bg-slate-300"></span>
                                             <span className="text-brand-purple">{event.time}</span>
                                             <span className="h-1 w-1 rounded-full bg-slate-300"></span>
@@ -1508,80 +1609,33 @@ const Dashboard: React.FC = () => {
         </div>
     );
 
-    const renderHistorySection = () => (
-        <div className="bg-white dark:bg-brand-card rounded-xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm dark:shadow-lg">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Donation History</h2>
-            <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
-                <table className="min-w-full text-left text-sm whitespace-nowrap">
-                    <thead className="bg-slate-50 dark:bg-slate-800/50">
-                        <tr className="text-slate-500 dark:text-slate-400">
-                            <th className="py-3 px-4 font-medium">Campaign</th>
-                            <th className="py-3 px-4 font-medium">Date</th>
-                            <th className="py-3 px-4 font-medium text-right">Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-800/20">
-                        {MOCK_DONATIONS.map((donation) => (
-                            <tr key={donation.id} className="group hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
-                                <td className="py-3 px-4 text-slate-900 dark:text-white font-medium">{donation.campaign}</td>
-                                <td className="py-3 px-4 text-slate-500 dark:text-slate-400">{donation.date}</td>
-                                <td className="py-3 px-4 text-right text-brand-cyan font-bold">${donation.amount}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    );
-
-    const renderReceiptsSection = () => (
-        <div className="bg-white dark:bg-brand-card rounded-xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm dark:shadow-lg">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Tax Receipts</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {MOCK_DONATIONS.map(donation => (
-                    <div key={donation.id} className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-200 dark:border-slate-700/50 hover:border-slate-300 dark:hover:border-slate-600 transition-colors group">
-                        <div className="flex items-center gap-4">
-                            <div className="h-10 w-10 rounded-lg bg-brand-purple/10 flex items-center justify-center text-brand-purple">
-                                <FileText className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <p className="text-slate-900 dark:text-white text-sm font-bold">Receipt #{donation.id.toUpperCase()}</p>
-                                <p className="text-slate-500 dark:text-slate-400 text-xs">{donation.date} • ${donation.amount}</p>
-                            </div>
-                        </div>
-                        <Button variant="ghost" size="sm" onClick={() => handleDownloadTaxReceipt(donation.id)} className="text-slate-400 hover:text-slate-600 dark:hover:text-white">
-                            <Download className="h-4 w-4" />
-                        </Button>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
 
     const renderMyEventsSection = () => {
-        const myRegistrations = eventRegistrations.filter(r => r.userId === user.email);
+        // same rule as the Overview card: your account id, or your email for older registrations
+        const myRegistrations = userRegs;
 
         return (
             <div className="bg-white dark:bg-brand-card rounded-xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm dark:shadow-lg">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">My Registered Events</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">{tr('My Registered Events', 'Mis eventos registrados')}</h2>
                 <div className="space-y-4">
                     {myRegistrations.length === 0 ? (
                         <div className="text-center py-10 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-200 dark:border-slate-700/50">
                             <Calendar className="h-10 w-10 text-slate-400 dark:text-slate-500 mx-auto mb-3 opacity-50" />
-                            <p className="text-slate-500 dark:text-slate-400">You haven't registered for any events yet.</p>
+                            <p className="text-slate-500 dark:text-slate-400">{tr("You haven't registered for any events yet.", 'Todavía no te has registrado en ningún evento.')}</p>
                             <Link to="/events" className="mt-4 inline-block text-brand-cyan hover:underline text-sm">
-                                Explore Events
+                                {tr('Explore Events', 'Explorar eventos')}
                             </Link>
                         </div>
                     ) : (
-                        userRegs.map((reg: EventRegistration) => {
+                        myRegistrations.map((reg: EventRegistration) => {
                             const evt = events.find((e: Event) => e.id === reg.eventId);
                             if (!evt) return null;
                             return (
-                                <div key={reg.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-5 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-200 dark:border-slate-700/50 hover:border-slate-300 dark:hover:border-slate-600 transition-all">
+                                <Link key={reg.id} to={`/events/${evt.id}`} className="flex flex-col sm:flex-row sm:items-center justify-between p-5 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-200 dark:border-slate-700/50 hover:border-slate-300 dark:hover:border-slate-600 transition-all">
                                     <div className="flex items-center">
                                         <div className="h-14 w-14 rounded-xl bg-brand-cyan/10 dark:bg-brand-cyan/20 flex flex-col items-center justify-center text-brand-cyan font-bold border border-brand-cyan/20 flex-shrink-0">
-                                            <span className="text-xs uppercase">{new Date(evt.date).toLocaleString('default', { month: 'short' })}</span>
+                                            {/* a calendar date: read at local noon, so "2026-11-01" is never turned into Oct 31 by the UTC offset */}
+                                            <span className="text-xs uppercase">{new Date(evt.date.slice(0, 10) + 'T12:00:00').toLocaleString(isEs() ? 'es-US' : 'en-US', { month: 'short' })}</span>
                                             <span className="text-xl leading-none">{evt.date.split('-')[2]}</span>
                                         </div>
                                         <div className="ml-4">
@@ -1600,7 +1654,7 @@ const Dashboard: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </Link>
                             );
                         })
                     )}
@@ -2296,8 +2350,8 @@ const Dashboard: React.FC = () => {
            take out of this screen */
         const downloadCsv = () => {
             const esc = (v: string) => `"${String(v).replace(/"/g, '""')}"`;
-            const csv = ['Name,Email,Joined']
-                .concat(rows.map(r => [esc(r.full_name), esc(r.email), esc(r.created_at)].join(',')))
+            const csv = ['Name,Email,Joined,Reported gifts (USD)']
+                .concat(rows.map(r => [esc(r.full_name), esc(r.email), esc(r.created_at), esc(r.given ? r.given.toFixed(2) : '')].join(',')))
                 .join('\n');
             const a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
@@ -2345,12 +2399,18 @@ const Dashboard: React.FC = () => {
                     </div>
                 )}
 
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
                     <Stat label="Total sign-ups" value={rows.length} />
                     <Stat label="Last 24 hours" value={n24} />
                     <Stat label="Last 7 days" value={n7} />
                     <Stat label="Last 30 days" value={n30} />
+                    <Stat label={tr('Reported gifts', 'Donaciones reportadas')}
+                          value={`$${rows.reduce((n, r) => n + r.given, 0).toLocaleString()} · ${rows.filter(r => r.given > 0).length} 💙`} />
                 </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {tr('Reported gifts are what people noted themselves in My Giving — a thank-you list, not your books. Zeffy has the real figures.',
+                        'Las donaciones reportadas son las que cada persona anotó en Mis donaciones: una lista para agradecer, no la contabilidad. Zeffy tiene las cifras reales.')}
+                </p>
 
                 <div className="relative">
                     <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -2392,6 +2452,12 @@ const Dashboard: React.FC = () => {
                                         <p className="font-bold text-slate-900 dark:text-white truncate">{r.full_name || '—'}</p>
                                         <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{r.email}</p>
                                     </div>
+                                    {r.given > 0 && (
+                                        <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-black text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
+                                              title={tr(`${r.gifts} gift(s) reported`, `${r.gifts} donación(es) reportada(s)`)}>
+                                            💙 ${r.given.toLocaleString()}
+                                        </span>
+                                    )}
                                     <span className="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">{fmt(r.created_at)}</span>
                                 </div>
                             ))}
@@ -2403,7 +2469,8 @@ const Dashboard: React.FC = () => {
     };
 
     const renderGamePlaysSection = () => {
-        const rows = gamePlayRows || [];
+        // volunteer-page counts (vol-*) have their own card in Volunteer projects
+        const rows = (gamePlayRows || []).filter(r => !r.game.startsWith('vol-'));
 
         const gameLabel = (slug: string) => GAME_PLAY_LABELS[slug] || slug;
 
@@ -2650,7 +2717,8 @@ const Dashboard: React.FC = () => {
                             {userRegs.slice(0, 3).map((reg: any) => {
                                 const event = events.find(e => e.id === reg.eventId);
                                 return (
-                                    <div key={reg.id} className="flex items-center gap-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+                                    // opens the event's own page, so the details are one tap away
+                                    <Link key={reg.id} to={`/events/${reg.eventId}`} className="flex items-center gap-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50 transition hover:border-brand-purple/40 hover:bg-white dark:hover:bg-slate-800">
                                         <div className="h-10 w-10 rounded-lg bg-brand-purple/10 flex items-center justify-center text-brand-purple">
                                             <Calendar className="h-5 w-5" />
                                         </div>
@@ -2659,7 +2727,7 @@ const Dashboard: React.FC = () => {
                                             <p className="text-[10px] text-slate-500 mt-0.5">{event?.date} at {event?.time}</p>
                                         </div>
                                         <ChevronRight className="ml-auto h-4 w-4 text-slate-300" />
-                                    </div>
+                                    </Link>
                                 );
                             })}
                         </div>
@@ -2708,7 +2776,12 @@ const Dashboard: React.FC = () => {
             case 'manage-testimonials': return renderManageTestimonialsSection();
             case 'media-outreach': return renderMediaOutreachSection();
             case 'signups': return renderSignupsSection();
+            case 'festival': return <FestivalAdminPanel />;
             case 'game-plays': return renderGamePlaysSection();
+            case 'plan-2027': return <BoardPlan />;
+            case 'email-optouts': return <EmailOptouts />;
+            case 'gt-stars': return <GivingTuesdayStars />;
+            case 'vol-projects': return <VolunteerProjects />;
             case 'games': return renderGamesGallerySection();
             case 'wheel': return renderWheelSection();
             case 'blockcraft': return renderBlockCraftSection();
@@ -2718,8 +2791,9 @@ const Dashboard: React.FC = () => {
             case 'magnetblocks': return renderMagnetBlocksSection();
             case 'helpinghands': return renderHelpingHandsSection();
 
-            case 'history': return renderHistorySection();
-            case 'receipts': return renderReceiptsSection();
+            case 'giving': return <MyGiving />;
+            // the old donor tabs showed sample data; My Giving replaced them
+            case 'history': case 'receipts': return <MyGiving />;
             case 'my-events': return renderMyEventsSection();
             case 'my-volunteering': return renderMyVolunteeringSection();
             case 'testimonial': return renderTestimonialSection();

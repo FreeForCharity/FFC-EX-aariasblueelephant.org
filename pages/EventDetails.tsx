@@ -4,14 +4,27 @@ import { useNavigate, useParams, Navigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
-import { Calendar, Clock, MapPin, Users, ArrowLeft, Share2, Heart, Check, HeartHandshake } from 'lucide-react';
+import { Calendar, Clock, MapPin, Users, ArrowLeft, Share2, Heart, Check, HeartHandshake, ZoomIn, X } from 'lucide-react';
 import Button from '../components/Button';
 import { DEFAULT_EVENT_IMAGE, DEFAULT_LOCAL_FALLBACK } from '../constants';
 import RichText from '../components/RichText';
-import { formatDateLocal } from '../lib/utils';
+import { formatEventDate, isEventPast } from '../lib/utils';
 import { Event } from '../types';
 import ResilientImage from '../components/ResilientImage';
 import { tr } from '../lib/lang';
+import { usePageTitle } from '../lib/usePageTitle';
+import { FESTIVAL_EVENT_ID } from '../lib/festival/store';
+
+/** the festival's "show this to redeem" card — registered participants only */
+const PerksCard: React.FC<{ name?: string }> = ({ name }) => (
+  <div className="rounded-2xl border-4 border-[#F5C542] bg-[#0C4A6E] p-5 text-center text-white">
+    {name && <p className="text-sm font-semibold text-sky-200">{name}</p>}
+    <p className="mt-1 text-base font-black uppercase tracking-wide text-[#F5C542]">🎁 {tr('Show this screen to redeem your perks', 'Muestra esta pantalla para recibir tus beneficios')}</p>
+    <p className="mt-3 text-xl font-black">🍕 {tr('Free Pizza & Drinks', 'Pizza y bebidas gratis')}</p>
+    <p className="mt-1 text-xl font-black">👜 {tr('Patriot Tote Bag', 'Bolsa tote Patriot')} <span className="text-sm font-semibold text-sky-200">· {tr('limited edition', 'edición limitada')}</span></p>
+    <p className="mt-3 text-xs text-sky-200">{tr('Perks for registered participants only', 'Beneficios solo para participantes registrados')}</p>
+  </div>
+);
 
 
 export default function EventDetails() {
@@ -27,8 +40,11 @@ export default function EventDetails() {
   const [registrationSubmitted, setRegistrationSubmitted] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isFetchingDetails, setIsFetchingDetails] = useState(false);
+  const [showFullFlyer, setShowFullFlyer] = useState(false);
 
   const { fetchEventDetails } = useData();
+  const titleEvent = fullEvent || eventFromContext;
+  usePageTitle(titleEvent?.title ? `${titleEvent.title} | Aaria's Blue Elephant` : undefined);
 
   useEffect(() => {
     const getDetails = async () => {
@@ -58,7 +74,58 @@ export default function EventDetails() {
 
   // Use fullEvent if available, fallback to context version
   const event = fullEvent || eventFromContext;
-  
+
+  // Hooks must run on every render, so these live above the early returns below.
+  const userRegistration = React.useMemo(() => {
+    if (!user || !eventRegistrations) return null;
+    return [...eventRegistrations].reverse().find(r =>
+      r.eventId === (event?.id || id) &&
+      (
+        r.userId === user.id ||
+        r.userEmail === user.email ||
+        (r.userId && user.email && r.userId.toLowerCase().trim() === user.email.toLowerCase().trim()) ||
+        (r.userEmail && user.email && r.userEmail.toLowerCase().trim() === user.email.toLowerCase().trim())
+      )
+    );
+  }, [user, eventRegistrations, event?.id, id]);
+
+  const isRegistered = !!userRegistration;
+  const registrationStatus = userRegistration?.status;
+
+  useEffect(() => {
+    const handleAutoRegister = async (pendingEventId: string, pendingAccommodation: string | null) => {
+      if (user && event && !isLoading && !isRegistered) {
+        if (pendingEventId === event.id && pendingAccommodation !== null) {
+          // Clear pending items
+          localStorage.removeItem('pendingEventId');
+          localStorage.removeItem('pendingAccommodation');
+
+          // Auto-register
+          const result = await registerForEvent({
+            eventId: event.id,
+            userId: user.id,
+            userName: user.name,
+            userEmail: user.email,
+            specialNeeds: pendingAccommodation === 'true',
+          });
+
+          if (result.success) {
+            setRegistrationSubmitted(true);
+          } else {
+            console.error("Auto-registration failed:", result.error);
+            alert("Registration failed: " + result.error + "\n\nIf you see a permission error, please contact the administrator.");
+          }
+        }
+      }
+    };
+
+    const pendingEventId = localStorage.getItem('pendingEventId');
+    const pendingAccommodation = localStorage.getItem('pendingAccommodation');
+    if (pendingEventId) {
+      handleAutoRegister(pendingEventId, pendingAccommodation);
+    }
+  }, [user, event, isLoading, isRegistered, registerForEvent]);
+
   if (isLoading || (isFetchingDetails && !event)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-brand-dark">
@@ -75,27 +142,16 @@ export default function EventDetails() {
         </div>
       );
     }
+    // A link cut short or with stray punctuation when it was pasted (WhatsApp,
+    // a post) still names one event: open that event, not the list.
+    const partial = (id || '').toLowerCase().replace(/[^0-9a-f-]/g, '');
+    const matches = partial.length >= 8 ? events.filter(e => String(e.id).toLowerCase().startsWith(partial)) : [];
+    if (matches.length === 1) return <Navigate to={`/events/${matches[0].id}`} replace />;
     return <Navigate to="/events" replace />;
   }
 
-  const eventDate = new Date(event.date.replace(/-/g, '/'));
-  const isPastEvent = eventDate < new Date(new Date().setHours(0, 0, 0, 0));
-  
-  const userRegistration = React.useMemo(() => {
-    if (!user || !eventRegistrations) return null;
-    return [...eventRegistrations].reverse().find(r => 
-      r.eventId === (event?.id || id) && 
-      (
-        r.userId === user.id || 
-        r.userEmail === user.email ||
-        (r.userId && user.email && r.userId.toLowerCase().trim() === user.email.toLowerCase().trim()) ||
-        (r.userEmail && user.email && r.userEmail.toLowerCase().trim() === user.email.toLowerCase().trim())
-      )
-    );
-  }, [user, eventRegistrations, event?.id, id]);
-  
-  const isRegistered = !!userRegistration;
-  const registrationStatus = userRegistration?.status;
+  // a season (start + end date) stays open for sign-ups until its last day has passed
+  const isPastEvent = isEventPast(event);
 
   const handleRegister = async (pref: boolean) => {
     if (!user) {
@@ -129,40 +185,6 @@ export default function EventDetails() {
 
   const showAccommodationQuestion = event.type === 'Event' || event.type === 'Class';
 
-  useEffect(() => {
-    const handleAutoRegister = async (pendingEventId: string, pendingAccommodation: string | null) => {
-      if (user && event && !isLoading && !isRegistered) {
-        if (pendingEventId === event.id && pendingAccommodation !== null) {
-          // Clear pending items
-          localStorage.removeItem('pendingEventId');
-          localStorage.removeItem('pendingAccommodation');
-          
-          // Auto-register
-          const result = await registerForEvent({
-            eventId: event.id,
-            userId: user.id,
-            userName: user.name,
-            userEmail: user.email,
-            specialNeeds: pendingAccommodation === 'true',
-          });
-          
-          if (result.success) {
-            setRegistrationSubmitted(true);
-          } else {
-            console.error("Auto-registration failed:", result.error);
-            alert("Registration failed: " + result.error + "\n\nIf you see a permission error, please contact the administrator.");
-          }
-        }
-      }
-    };
-
-    const pendingEventId = localStorage.getItem('pendingEventId');
-    const pendingAccommodation = localStorage.getItem('pendingAccommodation');
-    if (pendingEventId) {
-      handleAutoRegister(pendingEventId, pendingAccommodation);
-    }
-  }, [user, event, isLoading, isRegistered, registerForEvent]);
-
   const handleShare = async () => {
     if (typeof window === 'undefined') return;
     const shareUrl = window.location.href;
@@ -178,8 +200,12 @@ export default function EventDetails() {
   return (
     <div className="min-h-screen pb-20 bg-slate-50 dark:bg-brand-dark pt-20">
       {/* Hero Image with Overlay */}
-      <div className="relative h-[40vh] w-full overflow-hidden lg:h-[50vh]">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white dark:via-brand-dark/50 dark:to-brand-dark z-10" />
+      <div
+        className="relative h-[65vh] w-full overflow-hidden lg:h-[85vh] bg-slate-900 cursor-zoom-in"
+        onClick={() => setShowFullFlyer(true)}
+        role="button"
+        aria-label={tr('View full flyer', 'Ver folleto completo')}
+      >
         <ResilientImage
           id={event.id}
           table="events"
@@ -188,15 +214,48 @@ export default function EventDetails() {
           className="h-full w-full"
           fallbackImage={DEFAULT_EVENT_IMAGE}
           onLoad={() => setImageLoaded(true)}
+          fit="contain"
         />
+        {/* Bottom fade so the flyer blends into the content card below, without washing out the whole image */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white dark:to-brand-dark z-10 pointer-events-none" />
         <div className="absolute top-4 left-4 z-20">
           <Link to="/events"
+            onClick={(e) => e.stopPropagation()}
             className="flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-sm font-medium text-white backdrop-blur-md hover:bg-black/70 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" /> {tr('Back', 'Volver')}
           </Link>
         </div>
+        <div className="absolute bottom-6 right-4 z-20 flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">
+          <ZoomIn className="h-4 w-4" /> {tr('Tap to enlarge', 'Toca para ampliar')}
+        </div>
       </div>
+
+      {/* Full-size flyer lightbox */}
+      {showFullFlyer && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
+          onClick={() => setShowFullFlyer(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setShowFullFlyer(false)}
+            aria-label={tr('Close', 'Cerrar')}
+            className="absolute top-4 right-4 z-10 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 transition-colors"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          <ResilientImage
+            id={event.id}
+            table="events"
+            column="image"
+            alt={event.title}
+            className="h-full w-full max-w-4xl"
+            fallbackImage={DEFAULT_EVENT_IMAGE}
+            fit="contain"
+          />
+        </div>
+      )}
 
       {/* Content Container */}
       <div className="relative z-20 mx-auto -mt-20 max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -209,8 +268,11 @@ export default function EventDetails() {
               {tr('Registration Successful!', '¡Registro Exitoso!')}
             </h2>
             <p className="text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-8">
-              {tr('Thank you for registering for', 'Gracias por registrarte para')} <span className="font-bold text-brand-cyan">{event.title}</span>. {tr('Your registration is currently', 'Tu registro está actualmente')} <span className="font-bold text-amber-500">{tr('Pending Approval', 'Pendiente de Aprobación')}</span>. {tr('You will receive an update once our team reviews your request.', 'Recibirás una actualización en cuanto nuestro equipo revise tu solicitud.')}
+              {tr('Thank you for registering for', 'Gracias por registrarte para')} <span className="font-bold text-brand-cyan">{event.title}</span>. {event?.id === FESTIVAL_EVENT_ID
+                ? tr('You\'re all set! We also emailed you this confirmation.', '¡Todo listo! También te enviamos esta confirmación por correo.')
+                : <>{tr('Your registration is currently', 'Tu registro está actualmente')} <span className="font-bold text-amber-500">{tr('Pending Approval', 'Pendiente de Aprobación')}</span>. {tr('You will receive an update once our team reviews your request.', 'Recibirás una actualización en cuanto nuestro equipo revise tu solicitud.')}</>}
             </p>
+            {event?.id === FESTIVAL_EVENT_ID && <div className="mb-8"><PerksCard name={user?.name} /></div>}
             <div className="bg-sky-50 dark:bg-sky-900/20 rounded-xl p-6 mb-8 border border-sky-100 dark:border-sky-800/50">
               <p className="text-sky-800 dark:text-sky-300 font-medium mb-3">{tr('Want to amplify your impact right now?', '¿Quieres amplificar tu impacto ahora mismo?')}</p>
               <p className="text-sky-600 dark:text-sky-400 text-sm mb-4">
@@ -311,11 +373,14 @@ export default function EventDetails() {
                           </div>
                         </Button>
                       ) : (
+                        <>
                         <Button fullWidth size="lg" variant="primary" className="bg-green-600 hover:bg-green-700 text-white border-none shadow-lg shadow-green-500/20" disabled>
                           <div className="flex items-center gap-2 justify-center">
                             <Check className="h-5 w-5" /> {tr('JOINED', 'CONFIRMADO')}
                           </div>
                         </Button>
+                        {event?.id === FESTIVAL_EVENT_ID && <div className="mt-4"><PerksCard name={userRegistration?.userName} /></div>}
+                        </>
                       )
                     ) : isPastEvent ? (
                       <div className="space-y-4">
@@ -393,7 +458,7 @@ export default function EventDetails() {
                     <div>
                       <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{tr('Date', 'Fecha')}</p>
                       <div className="text-lg font-semibold text-slate-900 dark:text-white">
-                        {formatDateLocal(event.date)}
+                        {formatEventDate(event)}
                       </div>
                     </div>
                   </div>

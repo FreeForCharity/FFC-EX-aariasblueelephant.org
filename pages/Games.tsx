@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { GAME_CARDS, GameCard } from '../data/games';
 import { useAuth } from '../context/AuthContext';
 import { tr, isEs } from '../lib/lang';
+import InstallGamesTip from '../components/InstallGamesTip';
 
 // In the NATIVE APP, the launcher refreshes itself from the live site's
 // /games-catalog.json — a game shipped to the website appears here the same
@@ -172,16 +173,23 @@ const SignInNudge: React.FC = () => {
    disclaimer checkpoint, not an access gate, so it only blocks the landing
    page once per device (localStorage), never individual game URLs. */
 const DISCLAIMER_KEY = 'abe.games.disclaimerAck';
+const VOLUNTEER_ACK_KEY = 'abe.games.disclaimerAck.volunteer';
+/** Volunteers arriving from /volunteer/... (links carry ?from=volunteer) always see the
+ *  notice, even if this device accepted it before; once per browser session. */
+const fromVolunteer = () => { try { return new URLSearchParams(window.location.search).get('from') === 'volunteer'; } catch { return false; } };
 const DisclaimerGate: React.FC = () => {
   const [accepted, setAccepted] = useState(() => {
-    try { return localStorage.getItem(DISCLAIMER_KEY) === '1'; } catch { return true; }
+    try {
+      if (fromVolunteer()) return sessionStorage.getItem(VOLUNTEER_ACK_KEY) === '1';
+      return localStorage.getItem(DISCLAIMER_KEY) === '1';
+    } catch { return true; }
   });
   const [checked, setChecked] = useState(false);
 
   if (accepted) return null;
 
   const acknowledge = () => {
-    try { localStorage.setItem(DISCLAIMER_KEY, '1'); } catch { /* private mode */ }
+    try { localStorage.setItem(DISCLAIMER_KEY, '1'); if (fromVolunteer()) sessionStorage.setItem(VOLUNTEER_ACK_KEY, '1'); } catch { /* private mode */ }
     setAccepted(true);
   };
 
@@ -239,6 +247,7 @@ const Games: React.FC = () => {
         )}
       </p>
     </div>
+    <InstallGamesTip />
     <SignInNudge />
     <NiluPostcard />
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">

@@ -356,7 +356,7 @@ export default function BelusWorldGame() {
     try {
       if (!sessionStorage.getItem('abe_played_nilus-world')) {
         sessionStorage.setItem('abe_played_nilus-world', '1');
-        void supabase.rpc('record_game_play', { g: 'nilus-world' });
+        supabase.rpc('record_game_play', { g: 'nilus-world' }).then(() => {}, () => {}); // .then() is what sends it
       }
     } catch { /* ignore */ }
   }, []);

@@ -38,8 +38,9 @@ export class SupabaseProvider implements IDatabaseProvider {
   }
 
   async getUserCount() {
-    const { count } = await supabase.from('profiles').select('*', { count: 'exact', head: true });
-    return count || 0;
+    // just the number: the sign-up list itself is staff-only
+    const { data } = await supabase.rpc('abe_member_count');
+    return Number(data) || 0;
   }
 
   getUserAvatar(name: string) {
@@ -54,12 +55,14 @@ export class SupabaseProvider implements IDatabaseProvider {
       id: e.id,
       title: e.title,
       date: e.date,
+      endDate: e.end_date || undefined,
       time: e.time,
       location: e.location,
       description: e.description,
       type: e.type,
       capacity: e.capacity,
       registered: e.registered || 0,
+      offlineCount: e.offline_count || 0,
       initialLikes: e.initial_likes || 0,
       image: e.image,
       mediaLink: e.media_link,
@@ -72,8 +75,15 @@ export class SupabaseProvider implements IDatabaseProvider {
       ...event,
       initial_likes: event.initialLikes,
       media_link: event.mediaLink,
-      duration: event.hours
+      duration: event.hours,
+      offline_count: event.offlineCount || 0,
+      // only sent when set, so saving still works before the end_date column exists
+      ...(event.endDate ? { end_date: event.endDate } : {})
     };
+    delete (payload as any).endDate;
+    // the database works out registered from online sign-ups + offline_count
+    delete (payload as any).registered;
+    delete (payload as any).offlineCount;
     delete (payload as any).initialLikes;
     delete (payload as any).mediaLink;
     delete (payload as any).hours;
@@ -88,8 +98,13 @@ export class SupabaseProvider implements IDatabaseProvider {
       ...data,
       ...(data.initialLikes !== undefined && { initial_likes: data.initialLikes }),
       ...(data.mediaLink !== undefined && { media_link: data.mediaLink }),
-      ...(data.hours !== undefined && { duration: data.hours })
+      ...(data.hours !== undefined && { duration: data.hours }),
+      ...(data.offlineCount !== undefined && { offline_count: data.offlineCount }),
+      ...(data.endDate !== undefined && { end_date: data.endDate || null })
     };
+    delete (payload as any).endDate;
+    delete (payload as any).registered;
+    delete (payload as any).offlineCount;
     delete (payload as any).initialLikes;
     delete (payload as any).mediaLink;
     delete (payload as any).hours;
@@ -111,11 +126,23 @@ export class SupabaseProvider implements IDatabaseProvider {
   }
 
   async getTestimonials() {
-    const { data, error } = await supabase.from('testimonials')
+    // Published stories come from a view with no author email or account id.
+    // Signed in, the table adds the person's own stories (pending ones too) —
+    // and everything, for staff — with the private columns intact.
+    const pub = await supabase.from('testimonials_public')
       .select('*')
       .order('rank', { ascending: true, nullsFirst: false })
       .order('date', { ascending: false });
-    if (error) throw error;
+    if (pub.error) throw pub.error;
+    const { data: session } = await supabase.auth.getSession();
+    const mine = session?.session
+      ? (await supabase.from('testimonials').select('*')).data || []
+      : [];
+    const byId = new Map<string, any>();
+    (pub.data || []).forEach((t: any) => byId.set(String(t.id), t));
+    mine.forEach((t: any) => byId.set(String(t.id), t));
+    const data = [...byId.values()].sort((a, b) =>
+      (a.rank ?? 1e9) - (b.rank ?? 1e9) || String(b.date || '').localeCompare(String(a.date || '')));
     return (data || []).map((t: any) => ({
       id: t.id,
       author: t.author,
@@ -240,8 +267,13 @@ export class SupabaseProvider implements IDatabaseProvider {
     delete payload.userEmail;
     delete payload.specialNeeds;
 
-    const { error } = await supabase.from('event_registrations').insert([payload]);
+    // Mint the id here so the confirmation email can be keyed on it. Asking
+    // the insert to return it would need SELECT rights the registrant might
+    // not have under RLS.
+    const id = (payload as any).id || crypto.randomUUID();
+    const { error } = await supabase.from('event_registrations').insert([{ ...payload, id }]);
     if (error) throw error;
+    return id as string;
   }
 
   async updateEventRegistration(id: string, data: Partial<EventRegistration>) {
@@ -277,7 +309,12 @@ export class SupabaseProvider implements IDatabaseProvider {
   }
 
   async getFriendEntries() {
-    const { data, error } = await supabase.from('circle_of_friends')
+    // Children are published as "First L." with school and grade — no
+    // teacher — through circle_of_friends_public. Staff read the full table
+    // (it is staff-only) so the edit form has the real details.
+    const { data: session } = await supabase.auth.getSession();
+    const staff = (session?.session?.user?.email || '').toLowerCase().endsWith('@aariasblueelephant.org');
+    const { data, error } = await supabase.from(staff ? 'circle_of_friends' : 'circle_of_friends_public')
       .select('*')
       .order('priority', { ascending: false })
       .order('created_at', { ascending: false });
