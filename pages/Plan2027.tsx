@@ -261,7 +261,8 @@ const ProgramCard: React.FC<{ p: PlanProgram; est: number; fund: FundingSource[]
       <div className="mt-2 flex items-end justify-between gap-3 border-t border-dashed border-slate-200 dark:border-slate-700 pt-4">
         <div>
           <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">{tr('Approx. cost', 'Costo aprox.')}</p>
-          {p.estNote ? (
+          {/* the breakdown only while it still adds up to the current (live) estimate */}
+          {p.estNote && est === p.est ? (
             p.estNote.map(n => <p key={n[0]} className="text-base font-black leading-snug text-[#0C4A6E] dark:text-sky-300">{t(n)}</p>)
           ) : (
             <p className="text-2xl font-black text-[#0C4A6E] dark:text-sky-300">≈ {money(est)}</p>

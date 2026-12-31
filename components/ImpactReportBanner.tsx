@@ -1,17 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, CalendarDays } from 'lucide-react';
 import { tr } from '../lib/lang';
 import { thumbSrc } from '../data/impactReport';
 
-/** Home page, top: our First-Year Impact Report, opened as a flip-through book at /impact-report. */
+/** Home page, top: our First-Year Impact Report (a flip-through book at /impact-report) and our 2027 plan. */
 const ImpactReportBanner: React.FC = () => (
-  <Link
-    to="/impact-report"
-    className="group relative block overflow-hidden px-4 py-3 text-white sm:py-4"
+  <div
+    className="relative overflow-hidden px-4 py-3 text-white sm:py-4"
     style={{ background: 'radial-gradient(600px 200px at 10% 0%, #2563eb 0%, rgba(37,99,235,0) 70%), radial-gradient(500px 200px at 95% 100%, #db2777 0%, rgba(219,39,119,0) 70%), #0b1736' }}
   >
-    <span className="mx-auto flex max-w-5xl items-center justify-center gap-3 sm:gap-5">
+    <span className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-5">
+      <Link to="/impact-report" className="group flex min-w-0 items-center gap-3 sm:gap-5">
       <img
         src={thumbSrc(0)}
         alt=""
@@ -32,8 +32,15 @@ const ImpactReportBanner: React.FC = () => (
           <BookOpen className="h-4 w-4" /> {tr('Flip through it →', 'Hojéalo →')}
         </span>
       </span>
+      </Link>
+      <Link
+        to="/events/2027"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-amber-300/80 px-3.5 py-1 text-xs font-black text-amber-200 transition hover:bg-white/10 sm:text-sm"
+      >
+        <CalendarDays className="h-4 w-4" /> {tr('See our 2027 plan →', 'Ver nuestro plan 2027 →')}
+      </Link>
     </span>
-  </Link>
+  </div>
 );
 
 export default ImpactReportBanner;
